@@ -1,0 +1,232 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Funções",
+  "en": "Functions"
+ },
+ "descricao": {
+  "pt": "Receitas que você escreve uma vez",
+  "en": "Recipes you write once"
+ },
+ "licoes": [
+  {
+   "id": "j8a",
+   "titulo": {
+    "pt": "Criar e chamar",
+    "en": "Create and call"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma FUNÇÃO é um trecho de código com nome, que roda quando você a chama. Recebe PARÂMETROS (entradas) e pode devolver um valor com return.",
+      "en": "A FUNCTION is a named piece of code that runs when you call it. It takes PARAMETERS (inputs) and can give back a value with return."
+     },
+     "codigo": "function variacao(antes, agora) {\n  return (agora - antes) / antes * 100;\n}\nconsole.log(variacao(80, 100));   // 25\nconsole.log(variacao(200, 150));  // -25"
+    },
+    {
+     "texto": {
+      "pt": "return devolve o valor E encerra a função; o que vem depois dele não roda. Sem return, a função devolve undefined. Escrever o nome sem parênteses não chama: só se refere à função.",
+      "en": "return gives the value back AND ends the function; anything after it doesn’t run. Without return, the function returns undefined. Writing the name without parentheses doesn’t call it: it just refers to it."
+     },
+     "codigo": "function dobro(n) {\n  return n * 2;\n  console.log(\"nunca roda\");\n}\nconsole.log(dobro(4));   // 8"
+    },
+    {
+     "titulo": {
+      "pt": "Por que funções",
+      "en": "Why functions"
+     },
+     "texto": {
+      "pt": "Funções evitam repetição: a regra de formatar dinheiro, de calcular a margem ou de escolher a cor fica num lugar só. Mudou a regra? Muda em um lugar.",
+      "en": "Functions avoid repetition: the rule for formatting money, computing margin or picking a color lives in one place. Rule changed? Change it in one place."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j8a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function dobro(n) {\n  return n * 2;\n}\nconsole.log(dobro(4));",
+     "resposta": "8",
+     "explicacao": {
+      "pt": "dobro(4) devolve 4 * 2.",
+      "en": "dobro(4) returns 4 * 2."
+     }
+    },
+    {
+     "id": "j8a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "function soma(a, b) {\n  a + b;\n}\nconsole.log(soma(3, 4));",
+     "opcoes": [
+      "undefined",
+      "7",
+      "erro",
+      "soma"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Sem return, a função devolve undefined.",
+      "en": "Without return, the function returns undefined."
+     }
+    },
+    {
+     "id": "j8a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function saudar(nome) {\n  return `Olá, ${nome}!`;\n}\nconsole.log(saudar(\"Ana\"));",
+     "resposta": "Olá, Ana!",
+     "explicacao": {
+      "pt": "O parâmetro nome recebe \"Ana\".",
+      "en": "The nome parameter receives \"Ana\"."
+     }
+    },
+    {
+     "id": "j8a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function variacao(antes, agora) {\n  return (agora - antes) / antes * 100;\n}\nconsole.log(variacao(200, 150));",
+     "resposta": "-25",
+     "explicacao": {
+      "pt": "(150 - 200) / 200 * 100.",
+      "en": "(150 - 200) / 200 * 100."
+     }
+    },
+    {
+     "id": "j8a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ margem(receita, custo) {\n  ___ (receita - custo) / receita;\n}",
+     "lacunas": [
+      "function",
+      "return"
+     ],
+     "extras": [
+      "def",
+      "print"
+     ],
+     "explicacao": {
+      "pt": "function cria, return devolve.",
+      "en": "function creates, return gives back."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j8b",
+   "titulo": {
+    "pt": "Arrow functions, padrão e escopo",
+    "en": "Arrow functions, defaults and scope"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Arrow function é um jeito curto de escrever funções, muito usado em código moderno. Se o corpo é uma expressão só, o return é implícito.",
+      "en": "An arrow function is a short way to write functions, very common in modern code. If the body is a single expression, the return is implicit."
+     },
+     "codigo": "const dobro = n => n * 2;\nconst soma = (a, b) => a + b;\nconst agora = () => \"agora\";\nconsole.log(dobro(5), soma(2, 3));   // 10 5"
+    },
+    {
+     "texto": {
+      "pt": "Parâmetro com valor PADRÃO: usado quando ninguém passa nada. function fmt(v, casas = 2).",
+      "en": "A parameter with a DEFAULT value: used when nothing is passed. function fmt(v, casas = 2)."
+     },
+     "codigo": "function fmt(v, casas = 2) {\n  return v.toFixed(casas);\n}\nconsole.log(fmt(3.14159));     // 3.14\nconsole.log(fmt(3.14159, 0));  // 3"
+    },
+    {
+     "texto": {
+      "pt": "ESCOPO: uma variável criada dentro de uma função (ou de qualquer { }) só existe ali dentro. Fora, dá ReferenceError. Isso evita que funções baguncem as variáveis umas das outras.",
+      "en": "SCOPE: a variable created inside a function (or any { }) only exists in there. Outside, you get a ReferenceError. That keeps functions from messing with each other’s variables."
+     },
+     "codigo": "function f() {\n  const segredo = 42;\n}\nf();\nconsole.log(typeof segredo);   // undefined (não existe aqui)"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j8b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const dobro = n => n * 2;\nconsole.log(dobro(5));",
+     "resposta": "10",
+     "explicacao": {
+      "pt": "Arrow com return implícito: 5 * 2.",
+      "en": "Arrow with implicit return: 5 * 2."
+     }
+    },
+    {
+     "id": "j8b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const soma = (a, b) => a + b;\nconsole.log(soma(3, 4));",
+     "resposta": "7",
+     "explicacao": {
+      "pt": "(a, b) => a + b.",
+      "en": "(a, b) => a + b."
+     }
+    },
+    {
+     "id": "j8b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function fmt(v, casas = 2) {\n  return v.toFixed(casas);\n}\nconsole.log(fmt(3.14159));",
+     "resposta": "3.14",
+     "explicacao": {
+      "pt": "Sem o segundo argumento, casas vale 2.",
+      "en": "Without the second argument, casas is 2."
+     }
+    },
+    {
+     "id": "j8b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "function f() {\n  const segredo = 42;\n}\nf();\nconsole.log(typeof segredo);",
+     "opcoes": [
+      "42",
+      "undefined",
+      "erro",
+      "segredo"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "segredo só existe dentro de f; typeof de algo inexistente dá \"undefined\".",
+      "en": "segredo only exists inside f; typeof of something missing gives \"undefined\"."
+     }
+    },
+    {
+     "id": "j8b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const pct = (parte, todo) ___ parte / todo * 100;\nconsole.log(pct(1, 4));",
+     "lacunas": [
+      "=>"
+     ],
+     "extras": [
+      "->",
+      "=="
+     ],
+     "explicacao": {
+      "pt": "Arrow function usa =>.",
+      "en": "Arrow functions use =>."
+     },
+     "saida": "25"
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj08",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Função de dinheiro",
+   "en": "Money function"
+  },
+  "enunciado": {
+   "pt": "Escreva a função reais(v) que devolve o número no formato \"R$ 1234.50\" (com 2 casas, ponto decimal). Ela já é chamada para dois valores; a saída deve ser:\nR$ 1234.50\nR$ 7.00",
+   "en": "Write the function reais(v) that returns the number as \"R$ 1234.50\" (2 decimals, dot as decimal). It is already called for two values; the output must be:\nR$ 1234.50\nR$ 7.00"
+  },
+  "inicial": "function reais(v) {\n  // devolva o texto formatado\n}\nconsole.log(reais(1234.5));\nconsole.log(reais(7));\n",
+  "solucao": "function reais(v) {\n  return `R$ ${v.toFixed(2)}`;\n}\nconsole.log(reais(1234.5));\nconsole.log(reais(7));\n",
+  "saida": "R$ 1234.50\nR$ 7.00"
+ }
+}

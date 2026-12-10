@@ -1,0 +1,29 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere a estrutura do conteúdo das duas trilhas e
+# roda de verdade o JavaScript de cada exercício e desafio, para nenhuma resposta errada ir ao ar.
+# (Os desafios de página são conferidos no navegador, em testes/desafios.html.)
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sintaxe do JavaScript
+        run: node --check js/jogo.js && node --check js/js-worker.js && node --check sw.js
+      - name: Estrutura do conteúdo
+        run: python testes/verificar_conteudo.py
+      - name: Respostas de JavaScript conferidas rodando o código
+        run: node testes/verificar_js.mjs

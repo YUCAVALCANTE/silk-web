@@ -1,0 +1,335 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Grid",
+  "en": "Grid"
+ },
+ "descricao": {
+  "pt": "Linhas e colunas de verdade",
+  "en": "Real rows and columns"
+ },
+ "licoes": [
+  {
+   "id": "h14a",
+   "titulo": {
+    "pt": "Colunas com grid",
+    "en": "Columns with grid"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Flexbox arruma numa direção; GRID arruma em duas, linhas e colunas. grid-template-columns diz quantas colunas e de que largura.",
+      "en": "Flexbox arranges in one direction; GRID arranges in two, rows and columns. grid-template-columns says how many columns and how wide."
+     },
+     "codigo": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: 1fr 1fr 1fr;\">\n  <div>1</div><div>2</div><div>3</div>\n  <div>4</div><div>5</div><div>6</div>\n</div>",
+     "previa": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: 1fr 1fr 1fr;\">\n  <div>1</div><div>2</div><div>3</div>\n  <div>4</div><div>5</div><div>6</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "fr é uma FRAÇÃO do espaço livre. 1fr 2fr: a segunda coluna tem o dobro da primeira. repeat(4, 1fr) = quatro colunas iguais. Dá para misturar: 200px 1fr (barra lateral fixa + conteúdo).",
+      "en": "fr is a FRACTION of the free space. 1fr 2fr: the second column is twice the first. repeat(4, 1fr) = four equal columns. You can mix: 200px 1fr (fixed sidebar + content)."
+     },
+     "codigo": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: 1fr 2fr;\">\n  <div>1fr</div><div>2fr</div>\n</div>",
+     "previa": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: 1fr 2fr;\">\n  <div>1fr</div><div>2fr</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "Os filhos vão preenchendo as células na ordem do código, da esquerda para a direita, linha por linha. Não precisa dizer onde cada um fica.",
+      "en": "Children fill the cells in code order, left to right, row by row. You don’t need to say where each one goes."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h14a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Três colunas iguais:",
+      "en": "Three equal columns:"
+     },
+     "opcoes": [
+      "grid-template-columns: repeat(3, 1fr)",
+      "grid-columns: 3",
+      "columns: 1fr",
+      "display: 3"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "repeat(3, 1fr) = 1fr 1fr 1fr.",
+      "en": "repeat(3, 1fr) = 1fr 1fr 1fr."
+     }
+    },
+    {
+     "id": "h14a.2",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Numa grade de 3 colunas com 7 itens, quantas linhas há?",
+      "en": "In a 3-column grid with 7 items, how many rows are there?"
+     },
+     "resposta": "3",
+     "explicacao": {
+      "pt": "3 + 3 + 1 = três linhas.",
+      "en": "3 + 3 + 1 = three rows."
+     }
+    },
+    {
+     "id": "h14a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Em 1fr 3fr, a segunda coluna é…",
+      "en": "In 1fr 3fr, the second column is…"
+     },
+     "opcoes": [
+      {
+       "pt": "3 vezes a primeira",
+       "en": "3 times the first"
+      },
+      {
+       "pt": "3px",
+       "en": "3px"
+      },
+      {
+       "pt": "igual",
+       "en": "equal"
+      },
+      {
+       "pt": "um terço",
+       "en": "a third"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "fr divide o espaço proporcionalmente.",
+      "en": "fr splits space proportionally."
+     }
+    },
+    {
+     "id": "h14a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".painel {\n  display: ___;\n  grid-template-columns: ___(4, 1fr);\n}",
+     "lacunas": [
+      "grid",
+      "repeat"
+     ],
+     "extras": [
+      "flex",
+      "columns"
+     ],
+     "explicacao": {
+      "pt": "display: grid e repeat.",
+      "en": "display: grid and repeat."
+     }
+    },
+    {
+     "id": "h14a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Flex ou grid para um painel com linhas E colunas alinhadas?",
+      "en": "Flex or grid for a dashboard with aligned rows AND columns?"
+     },
+     "opcoes": [
+      "grid",
+      "flex",
+      "table",
+      "float"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Duas dimensões: grid.",
+      "en": "Two dimensions: grid."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h14b",
+   "titulo": {
+    "pt": "Ocupar mais de uma célula e minmax",
+    "en": "Spanning cells and minmax"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "grid-column: span 2 faz um filho ocupar duas colunas. Ótimo para um gráfico grande no topo e cartões pequenos embaixo.",
+      "en": "grid-column: span 2 makes a child take two columns. Great for a big chart on top and small cards below."
+     },
+     "codigo": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: repeat(3, 1fr);\">\n  <div style=\"grid-column: span 3;\">gráfico (3 colunas)</div>\n  <div>a</div><div>b</div><div>c</div>\n</div>",
+     "previa": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: repeat(3, 1fr);\">\n  <div style=\"grid-column: span 3;\">gráfico (3 colunas)</div>\n  <div>a</div><div>b</div><div>c</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "repeat(auto-fit, minmax(160px, 1fr)): \"quantas colunas couberem, cada uma com no mínimo 160px\". É o truque de grade responsiva sem nenhuma media query.",
+      "en": "repeat(auto-fit, minmax(160px, 1fr)): \"as many columns as fit, each at least 160px\". It’s the responsive grid trick with no media query at all."
+     },
+     "codigo": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\">\n  <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>\n</div>",
+     "previa": "<style>\n  .g { display: grid; gap: 8px; background: #eee; padding: 8px; }\n  .g div { background: #9ec5ff; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"g\" style=\"grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\">\n  <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Lendo layouts prontos",
+      "en": "Reading finished layouts"
+     },
+     "texto": {
+      "pt": "Ao ler o CSS de um painel pronto, procure display: grid e grid-template-columns no contêiner: dali sai o desenho inteiro da página.",
+      "en": "When reading a finished dashboard’s CSS, look for display: grid and grid-template-columns on the container: the whole page layout comes from there."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h14b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um item que ocupa 2 colunas:",
+      "en": "An item spanning 2 columns:"
+     },
+     "opcoes": [
+      "grid-column: span 2",
+      "colspan: 2",
+      "grid-width: 2",
+      "span: 2"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "grid-column: span N.",
+      "en": "grid-column: span N."
+     }
+    },
+    {
+     "id": "h14b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "repeat(auto-fit, minmax(200px, 1fr)) numa tela de 700px dá quantas colunas?",
+      "en": "repeat(auto-fit, minmax(200px, 1fr)) on a 700px screen gives how many columns?"
+     },
+     "opcoes": [
+      "2",
+      "3",
+      "4",
+      "7"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Cabem 3 de 200 (600); a quarta não cabe.",
+      "en": "3 of 200 fit (600); a fourth doesn’t."
+     }
+    },
+    {
+     "id": "h14b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "minmax(160px, 1fr) quer dizer…",
+      "en": "minmax(160px, 1fr) means…"
+     },
+     "opcoes": [
+      {
+       "pt": "no mínimo 160px, no máximo uma fração",
+       "en": "at least 160px, at most one fraction"
+      },
+      {
+       "pt": "exatamente 160px",
+       "en": "exactly 160px"
+      },
+      {
+       "pt": "no máximo 160px",
+       "en": "at most 160px"
+      },
+      {
+       "pt": "160 colunas",
+       "en": "160 columns"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Mínimo e máximo da coluna.",
+      "en": "The column’s minimum and maximum."
+     }
+    },
+    {
+     "id": "h14b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Complete: grid-column: ___ 2 (só a palavra)",
+      "en": "Complete: grid-column: ___ 2 (just the word)"
+     },
+     "resposta": "span",
+     "explicacao": {
+      "pt": "span = atravessar.",
+      "en": "span = stretch across."
+     }
+    },
+    {
+     "id": "h14b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".cartoes {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, ___(180px, 1fr));\n}",
+     "lacunas": [
+      "minmax"
+     ],
+     "extras": [
+      "min",
+      "max"
+     ],
+     "explicacao": {
+      "pt": "minmax(mínimo, máximo).",
+      "en": "minmax(min, max)."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh14",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Painel em grade",
+   "en": "Grid dashboard"
+  },
+  "enunciado": {
+   "pt": "Transforme .painel numa grade de 3 colunas iguais com gap de 12px, e faça o .grafico ocupar as 3 colunas.",
+   "en": "Turn .painel into a grid of 3 equal columns with a 12px gap, and make .grafico span all 3 columns."
+  },
+  "inicial": "<style>\n  .painel {  }\n  .painel > div { border: 3px solid #111; padding: 12px; }\n  .grafico {  }\n</style>\n<div class=\"painel\">\n  <div class=\"grafico\">Gráfico</div>\n  <div>Receita</div>\n  <div>Custo</div>\n  <div>Lucro</div>\n</div>\n",
+  "solucao": "<style>\n  .painel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }\n  .painel > div { border: 3px solid #111; padding: 12px; }\n  .grafico { grid-column: span 3; }\n</style>\n<div class=\"painel\">\n  <div class=\"grafico\">Gráfico</div>\n  <div>Receita</div>\n  <div>Custo</div>\n  <div>Lucro</div>\n</div>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": ".painel é grid",
+     "en": ".painel is grid"
+    },
+    "sel": ".painel",
+    "css": {
+     "display": "grid"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "gap de 12px",
+     "en": "12px gap"
+    },
+    "sel": ".painel",
+    "css": {
+     "row-gap": "12px"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Os 3 cartões ficam lado a lado (3 colunas)",
+     "en": "The 3 cards sit side by side (3 columns)"
+    },
+    "sel": ".painel",
+    "colunas": 3
+   },
+   {
+    "descricao": {
+     "pt": ".grafico ocupa as 3 colunas",
+     "en": ".grafico spans 3 columns"
+    },
+    "sel": ".grafico",
+    "cheio": true
+   }
+  ]
+ }
+}

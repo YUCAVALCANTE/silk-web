@@ -1,0 +1,359 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Texto",
+  "en": "Text"
+ },
+ "descricao": {
+  "pt": "Títulos, parágrafos, ênfase e comentários",
+  "en": "Headings, paragraphs, emphasis and comments"
+ },
+ "licoes": [
+  {
+   "id": "h2a",
+   "titulo": {
+    "pt": "Títulos e parágrafos",
+    "en": "Headings and paragraphs"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Há seis níveis de título: <h1> é o mais importante, <h6> o menos. Pense no sumário de um documento: h1 é o título do relatório, h2 as seções, h3 as subseções.",
+      "en": "There are six heading levels: <h1> is the most important, <h6> the least. Think of a document outline: h1 is the report title, h2 the sections, h3 the subsections."
+     },
+     "codigo": "<h1>Relatório de vendas</h1>\n<h2>Resumo</h2>\n<h3>Por região</h3>",
+     "previa": "<h1>Relatório de vendas</h1>\n<h2>Resumo</h2>\n<h3>Por região</h3>"
+    },
+    {
+     "titulo": {
+      "pt": "Título é hierarquia, não tamanho",
+      "en": "A heading is hierarchy, not size"
+     },
+     "texto": {
+      "pt": "O tamanho grande é só o estilo padrão. O que importa é a HIERARQUIA: leitores de tela, buscadores e o próprio \"sumário\" do navegador usam os títulos para entender a página. Não use <h1> só porque quer letra grande; isso é trabalho do CSS.",
+      "en": "The big size is just the default style. What matters is the HIERARCHY: screen readers, search engines and the browser’s own outline use headings to understand the page. Don’t use <h1> just to get big text; that’s CSS’s job."
+     }
+    },
+    {
+     "texto": {
+      "pt": "<p> é um parágrafo. O navegador IGNORA quebras de linha e espaços extras do código: vários espaços viram um só. Para separar blocos de texto, use parágrafos.",
+      "en": "<p> is a paragraph. The browser IGNORES line breaks and extra spaces in the code: many spaces become one. To separate blocks of text, use paragraphs."
+     },
+     "codigo": "<p>Muitos     espaços\ne uma quebra\nviram uma linha só.</p>\n<p>Outro parágrafo.</p>",
+     "previa": "<p>Muitos     espaços\ne uma quebra\nviram uma linha só.</p>\n<p>Outro parágrafo.</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h2a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual título deve ser o nome principal do relatório?",
+      "en": "Which heading should be the report’s main title?"
+     },
+     "opcoes": [
+      "<h6>",
+      "<h1>",
+      "<header>",
+      "<title>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "h1 é o título mais importante da página; normalmente só há um.",
+      "en": "h1 is the most important heading on the page; usually there is only one."
+     }
+    },
+    {
+     "id": "h2a.2",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<p>A\nB</p>",
+     "opcoes": [
+      {
+       "pt": "Duas linhas: \"A\" e \"B\"",
+       "en": "Two lines: \"A\" and \"B\""
+      },
+      {
+       "pt": "Uma linha: \"A B\"",
+       "en": "One line: \"A B\""
+      },
+      {
+       "pt": "Uma linha: \"AB\"",
+       "en": "One line: \"AB\""
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Dentro de um parágrafo, a quebra de linha do código vira um espaço.",
+      "en": "Inside a paragraph, the line break in the code becomes a space."
+     }
+    },
+    {
+     "id": "h2a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você quer o texto maior. O certo é…",
+      "en": "You want bigger text. The right way is…"
+     },
+     "opcoes": [
+      {
+       "pt": "trocar <p> por <h1>",
+       "en": "swap <p> for <h1>"
+      },
+      {
+       "pt": "mudar o tamanho com CSS",
+       "en": "change the size with CSS"
+      },
+      {
+       "pt": "repetir o texto",
+       "en": "repeat the text"
+      },
+      {
+       "pt": "usar vários <br>",
+       "en": "use many <br>"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Tag diz o que o conteúdo É. Tamanho é aparência: CSS.",
+      "en": "A tag says what the content IS. Size is appearance: CSS."
+     }
+    },
+    {
+     "id": "h2a.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Quantos níveis de título (h1, h2...) existem?",
+      "en": "How many heading levels (h1, h2...) are there?"
+     },
+     "resposta": "6",
+     "explicacao": {
+      "pt": "De <h1> a <h6>.",
+      "en": "From <h1> to <h6>."
+     }
+    },
+    {
+     "id": "h2a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<___>Resumo</h2>\n<p>Vendas subiram.</___>",
+     "lacunas": [
+      "h2",
+      "p"
+     ],
+     "extras": [
+      "h1",
+      "br"
+     ],
+     "explicacao": {
+      "pt": "Cada elemento abre e fecha com o mesmo nome.",
+      "en": "Each element opens and closes with the same name."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h2b",
+   "titulo": {
+    "pt": "Ênfase, quebras e comentários",
+    "en": "Emphasis, breaks and comments"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<strong> marca algo IMPORTANTE (aparece em negrito). <em> marca ÊNFASE, o jeito de falar (aparece em itálico). Existem também <b> e <i>, que só mudam a aparência, sem dizer por quê.",
+      "en": "<strong> marks something IMPORTANT (shown bold). <em> marks EMPHASIS, the way you’d say it (shown italic). There are also <b> and <i>, which only change looks, without saying why."
+     },
+     "codigo": "<p><strong>Atenção:</strong> o prazo é <em>amanhã</em>.</p>",
+     "previa": "<p><strong>Atenção:</strong> o prazo é <em>amanhã</em>.</p>"
+    },
+    {
+     "texto": {
+      "pt": "<br> quebra a linha dentro do mesmo bloco (bom para endereços). <hr> é uma mudança de assunto e aparece como uma linha.",
+      "en": "<br> breaks the line inside the same block (good for addresses). <hr> is a change of topic and shows as a line."
+     },
+     "codigo": "<p>Rua A, 10<br>São Paulo</p>\n<hr>\n<p>Outro assunto</p>",
+     "previa": "<p>Rua A, 10<br>São Paulo</p>\n<hr>\n<p>Outro assunto</p>"
+    },
+    {
+     "titulo": {
+      "pt": "Comentários: invisíveis, mas públicos",
+      "en": "Comments: invisible, but public"
+     },
+     "texto": {
+      "pt": "Comentários ficam entre <!-- e -->. O navegador não mostra, mas QUALQUER pessoa vê no código-fonte. Nunca deixe senha ou informação sigilosa em comentário de relatório!",
+      "en": "Comments go between <!-- and -->. The browser doesn’t show them, but ANYONE can see them in the source. Never leave a password or confidential info in a report comment!"
+     },
+     "codigo": "<!-- versão 2: números de março -->\n<p>Relatório</p>",
+     "previa": "<!-- versão 2: números de março -->\n<p>Relatório</p>"
+    },
+    {
+     "texto": {
+      "pt": "Para mostrar < e > como texto, use ENTIDADES: &lt; e &gt;. E & vira &amp;. Senão o navegador acha que é uma tag.",
+      "en": "To show < and > as text, use ENTITIES: &lt; and &gt;. And & becomes &amp;. Otherwise the browser thinks it’s a tag."
+     },
+     "codigo": "<p>Se x &lt; 10 &amp; y &gt; 2</p>",
+     "previa": "<p>Se x &lt; 10 &amp; y &gt; 2</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h2b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para dizer que um aviso é importante, a melhor tag é…",
+      "en": "To say a warning is important, the best tag is…"
+     },
+     "opcoes": [
+      "<strong>",
+      "<b>",
+      "<i>",
+      "<hr>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "<strong> diz \"isto é importante\", inclusive para leitores de tela. <b> só deixa em negrito.",
+      "en": "<strong> says \"this is important\", including to screen readers. <b> only makes it bold."
+     }
+    },
+    {
+     "id": "h2b.2",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<!-- rascunho -->",
+     "opcoes": [
+      {
+       "pt": "Nada aparece",
+       "en": "Nothing shows"
+      },
+      {
+       "pt": "O texto \"rascunho\"",
+       "en": "The text \"rascunho\""
+      },
+      {
+       "pt": "Um erro",
+       "en": "An error"
+      },
+      {
+       "pt": "<!-- rascunho -->",
+       "en": "<!-- rascunho -->"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Comentários não aparecem na página (mas estão no código-fonte).",
+      "en": "Comments don’t show on the page (but are in the source)."
+     }
+    },
+    {
+     "id": "h2b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como escrever o símbolo < como texto?",
+      "en": "How do you write the < symbol as text?"
+     },
+     "opcoes": [
+      "&lt;",
+      "&gt;",
+      "<lt>",
+      "\\<"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "&lt; vem de \"less than\" (menor que).",
+      "en": "&lt; stands for \"less than\"."
+     }
+    },
+    {
+     "id": "h2b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual tag quebra a linha sem começar um novo parágrafo? (só o nome, sem < >)",
+      "en": "Which tag breaks the line without starting a new paragraph? (just the name, no < >)"
+     },
+     "resposta": "br",
+     "explicacao": {
+      "pt": "<br> = break, quebra de linha.",
+      "en": "<br> = break, a line break."
+     }
+    },
+    {
+     "id": "h2b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um colega deixou a senha do banco num comentário do relatório. O problema é…",
+      "en": "A colleague left the database password in a report comment. The problem is…"
+     },
+     "opcoes": [
+      {
+       "pt": "nenhum: comentário não aparece",
+       "en": "none: comments don’t show"
+      },
+      {
+       "pt": "qualquer um vê no código-fonte",
+       "en": "anyone can see it in the source"
+      },
+      {
+       "pt": "o relatório fica mais lento",
+       "en": "the report gets slower"
+      },
+      {
+       "pt": "o navegador apaga o comentário",
+       "en": "the browser deletes the comment"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Comentário só some da tela. O arquivo inteiro vai junto para quem recebe.",
+      "en": "A comment only disappears from the screen. The whole file goes to whoever receives it."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh02",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Um aviso bem marcado",
+   "en": "A clearly marked notice"
+  },
+  "enunciado": {
+   "pt": "Crie um título <h2> \"Aviso\" e, abaixo, um parágrafo que comece com \"Importante:\" dentro de <strong> e tenha a palavra \"hoje\" dentro de <em>.",
+   "en": "Create an <h2> heading \"Aviso\" and, below it, a paragraph that starts with \"Importante:\" inside <strong> and has the word \"hoje\" inside <em>."
+  },
+  "inicial": "<h2>...</h2>\n<p>...</p>\n",
+  "solucao": "<h2>Aviso</h2>\n<p><strong>Importante:</strong> o sistema para <em>hoje</em> às 18h.</p>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Existe um <h2> \"Aviso\"",
+     "en": "There is an <h2> \"Aviso\""
+    },
+    "sel": "h2",
+    "texto": "Aviso"
+   },
+   {
+    "descricao": {
+     "pt": "\"Importante:\" está em <strong> dentro do <p>",
+     "en": "\"Importante:\" is in <strong> inside the <p>"
+    },
+    "sel": "p strong",
+    "texto": "Importante:"
+   },
+   {
+    "descricao": {
+     "pt": "\"hoje\" está em <em> dentro do <p>",
+     "en": "\"hoje\" is in <em> inside the <p>"
+    },
+    "sel": "p em",
+    "texto": "hoje"
+   }
+  ]
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Texto e unidades",
+  "en": "Text and units"
+ },
+ "descricao": {
+  "pt": "Fontes, tamanhos, px, rem, em e %",
+  "en": "Fonts, sizes, px, rem, em and %"
+ },
+ "licoes": [
+  {
+   "id": "h12a",
+   "titulo": {
+    "pt": "Fontes e texto",
+    "en": "Fonts and text"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "font-family escolhe a fonte, com alternativas separadas por vírgula; a última é um tipo genérico (sans-serif, serif, monospace), caso nenhuma exista no computador.",
+      "en": "font-family picks the font, with fallbacks separated by commas; the last is a generic family (sans-serif, serif, monospace), in case none is installed."
+     },
+     "codigo": "<p style=\"font-family: Georgia, serif;\">Serifada</p>\n<p style=\"font-family: Arial, sans-serif;\">Sem serifa</p>\n<p style=\"font-family: Consolas, monospace;\">Monoespaçada 0123</p>",
+     "previa": "<p style=\"font-family: Georgia, serif;\">Serifada</p>\n<p style=\"font-family: Arial, sans-serif;\">Sem serifa</p>\n<p style=\"font-family: Consolas, monospace;\">Monoespaçada 0123</p>"
+    },
+    {
+     "texto": {
+      "pt": "font-size: tamanho. font-weight: espessura (400 normal, 700 negrito). line-height: altura da linha (1.5 = uma vez e meia). text-align: left, center, right. Em tabelas de números, alinhe à DIREITA: as casas decimais ficam umas sobre as outras.",
+      "en": "font-size: size. font-weight: thickness (400 normal, 700 bold). line-height: line height (1.5 = one and a half). text-align: left, center, right. In tables of numbers, align RIGHT: decimals line up."
+     },
+     "codigo": "<style>\n  td { text-align: right; font-variant-numeric: tabular-nums; padding: 2px 8px; }\n</style>\n<table>\n  <tr><td>1.250,00</td></tr>\n  <tr><td>87,50</td></tr>\n  <tr><td>12.000,10</td></tr>\n</table>",
+     "previa": "<style>\n  td { text-align: right; font-variant-numeric: tabular-nums; padding: 2px 8px; }\n</style>\n<table>\n  <tr><td>1.250,00</td></tr>\n  <tr><td>87,50</td></tr>\n  <tr><td>12.000,10</td></tr>\n</table>"
+    },
+    {
+     "texto": {
+      "pt": "text-transform: uppercase deixa maiúsculo (só na tela: o texto no código continua igual). text-decoration: underline sublinha. letter-spacing espaça as letras.",
+      "en": "text-transform: uppercase makes text upper case (only on screen: the code text stays the same). text-decoration: underline underlines. letter-spacing spaces letters."
+     },
+     "codigo": "<p style=\"text-transform: uppercase; letter-spacing: 3px;\">resumo executivo</p>",
+     "previa": "<p style=\"text-transform: uppercase; letter-spacing: 3px;\">resumo executivo</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h12a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para negrito com CSS:",
+      "en": "For bold with CSS:"
+     },
+     "opcoes": [
+      "font-weight: 700",
+      "font-style: bold",
+      "text-bold: true",
+      "font-size: bold"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "font-weight; 700 é negrito.",
+      "en": "font-weight; 700 is bold."
+     }
+    },
+    {
+     "id": "h12a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Por que alinhar números à direita numa tabela?",
+      "en": "Why right-align numbers in a table?"
+     },
+     "opcoes": [
+      {
+       "pt": "Fica mais bonito",
+       "en": "It looks nicer"
+      },
+      {
+       "pt": "As casas (unidades, dezenas...) ficam alinhadas e dá para comparar",
+       "en": "Places (units, tens...) line up so you can compare"
+      },
+      {
+       "pt": "É obrigatório",
+       "en": "It’s mandatory"
+      },
+      {
+       "pt": "O navegador exige",
+       "en": "The browser requires it"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Alinhados à direita, os números se comparam de relance.",
+      "en": "Right-aligned, numbers can be compared at a glance."
+     }
+    },
+    {
+     "id": "h12a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Por que terminar font-family com sans-serif?",
+      "en": "Why end font-family with sans-serif?"
+     },
+     "opcoes": [
+      {
+       "pt": "É a fonte mais bonita",
+       "en": "It’s the prettiest font"
+      },
+      {
+       "pt": "É a reserva caso as outras não existam no aparelho",
+       "en": "It’s the fallback if the others aren’t on the device"
+      },
+      {
+       "pt": "Para ficar em negrito",
+       "en": "To make it bold"
+      },
+      {
+       "pt": "Não precisa",
+       "en": "It isn’t needed"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Fonte que não existe no computador de quem abre é ignorada.",
+      "en": "A font missing from the viewer’s computer is ignored."
+     }
+    },
+    {
+     "id": "h12a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "h1 {\n  text-___: center;\n  font-___: 700;\n}",
+     "lacunas": [
+      "align",
+      "weight"
+     ],
+     "extras": [
+      "size",
+      "style"
+     ],
+     "explicacao": {
+      "pt": "text-align centraliza; font-weight engrossa.",
+      "en": "text-align centers; font-weight thickens."
+     }
+    },
+    {
+     "id": "h12a.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual propriedade define a altura da linha? (só o nome)",
+      "en": "Which property sets line height? (just the name)"
+     },
+     "resposta": "line-height",
+     "explicacao": {
+      "pt": "line-height: 1.5 é confortável para leitura.",
+      "en": "line-height: 1.5 is comfortable to read."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h12b",
+   "titulo": {
+    "pt": "px, rem, em, % e vw",
+    "en": "px, rem, em, % and vw"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "px é um tamanho fixo. rem é relativo ao tamanho da fonte da raiz (normalmente 16px): 1.5rem = 24px. Se a pessoa aumenta a fonte do navegador, rem cresce junto; px não.",
+      "en": "px is a fixed size. rem is relative to the root font size (usually 16px): 1.5rem = 24px. If the person enlarges the browser font, rem grows too; px doesn’t."
+     },
+     "codigo": "<p style=\"font-size: 16px;\">16px</p>\n<p style=\"font-size: 1.5rem;\">1.5rem (24px)</p>",
+     "previa": "<p style=\"font-size: 16px;\">16px</p>\n<p style=\"font-size: 1.5rem;\">1.5rem (24px)</p>"
+    },
+    {
+     "texto": {
+      "pt": "em é relativo à fonte do PRÓPRIO elemento (ou do pai, no font-size). % é relativo ao pai: width: 50% = metade do pai. vw e vh são porcentagens da janela: 100vw = largura toda da tela.",
+      "en": "em is relative to the element’s OWN font (or the parent’s, for font-size). % is relative to the parent: width: 50% = half the parent. vw and vh are percentages of the window: 100vw = the full screen width."
+     },
+     "codigo": "<div style=\"width: 300px; background: #eee;\">\n  <div style=\"width: 50%; background: #f4c20d;\">50% de 300 = 150px</div>\n</div>",
+     "previa": "<div style=\"width: 300px; background: #eee;\">\n  <div style=\"width: 50%; background: #f4c20d;\">50% de 300 = 150px</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Qual usar",
+      "en": "Which to use"
+     },
+     "texto": {
+      "pt": "Regra prática: rem para textos e espaços, % ou fr para larguras, px para bordas finas. Assim o relatório se adapta a telas e a quem precisa de letra maior.",
+      "en": "Rule of thumb: rem for text and spacing, % or fr for widths, px for thin borders. That way the report adapts to screens and to people who need bigger text."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h12b.1",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Com a raiz em 16px, quantos px são 2rem?",
+      "en": "With the root at 16px, how many px is 2rem?"
+     },
+     "resposta": "32",
+     "explicacao": {
+      "pt": "2 × 16 = 32.",
+      "en": "2 × 16 = 32."
+     }
+    },
+    {
+     "id": "h12b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O pai tem 400px. Um filho com width: 25% tem…",
+      "en": "The parent is 400px. A child with width: 25% is…"
+     },
+     "opcoes": [
+      "25px",
+      "100px",
+      "400px",
+      "75px"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "25% de 400 = 100.",
+      "en": "25% of 400 = 100."
+     }
+    },
+    {
+     "id": "h12b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quem cresce quando a pessoa aumenta a fonte padrão do navegador?",
+      "en": "What grows when the person raises the browser’s default font?"
+     },
+     "opcoes": [
+      "px",
+      "rem",
+      "as duas",
+      "nenhuma"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "rem acompanha a fonte da raiz; px é fixo.",
+      "en": "rem follows the root font; px is fixed."
+     }
+    },
+    {
+     "id": "h12b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "100vw é…",
+      "en": "100vw is…"
+     },
+     "opcoes": [
+      {
+       "pt": "100 pixels",
+       "en": "100 pixels"
+      },
+      {
+       "pt": "a largura toda da janela",
+       "en": "the full window width"
+      },
+      {
+       "pt": "a altura da janela",
+       "en": "the window height"
+      },
+      {
+       "pt": "100% do pai",
+       "en": "100% of the parent"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "vw = viewport width.",
+      "en": "vw = viewport width."
+     }
+    },
+    {
+     "id": "h12b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Raiz 16px. Quantos rem dão 8px?",
+      "en": "Root 16px. How many rem make 8px?"
+     },
+     "resposta": "0.5",
+     "explicacao": {
+      "pt": "8 ÷ 16 = 0.5rem.",
+      "en": "8 ÷ 16 = 0.5rem."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh12",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Tabela de números legível",
+   "en": "A readable number table"
+  },
+  "enunciado": {
+   "pt": "Estilize a tabela: as células <td> alinhadas à direita; o cabeçalho <th> em maiúsculas (text-transform) e a fonte da tabela em 1rem (16px).",
+   "en": "Style the table: <td> cells right-aligned; the <th> header in upper case (text-transform) and the table font at 1rem (16px)."
+  },
+  "inicial": "<style>\n  \n</style>\n<table>\n  <tr><th>mês</th><th>receita</th></tr>\n  <tr><td>jan</td><td>1.250,00</td></tr>\n  <tr><td>fev</td><td>87,50</td></tr>\n</table>\n",
+  "solucao": "<style>\n  table { font-size: 1rem; }\n  td { text-align: right; }\n  th { text-transform: uppercase; }\n</style>\n<table>\n  <tr><th>mês</th><th>receita</th></tr>\n  <tr><td>jan</td><td>1.250,00</td></tr>\n  <tr><td>fev</td><td>87,50</td></tr>\n</table>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Células à direita",
+     "en": "Cells right-aligned"
+    },
+    "sel": "td",
+    "css": {
+     "text-align": "right"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Cabeçalho em maiúsculas",
+     "en": "Header in upper case"
+    },
+    "sel": "th",
+    "css": {
+     "text-transform": "uppercase"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Fonte da tabela em 16px",
+     "en": "Table font at 16px"
+    },
+    "sel": "table",
+    "css": {
+     "font-size": "16px"
+    }
+   }
+  ]
+ }
+}

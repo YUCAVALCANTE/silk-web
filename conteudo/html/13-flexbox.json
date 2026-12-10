@@ -1,0 +1,348 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Flexbox",
+  "en": "Flexbox"
+ },
+ "descricao": {
+  "pt": "Alinhar coisas em linha ou coluna",
+  "en": "Lining things up in a row or column"
+ },
+ "licoes": [
+  {
+   "id": "h13a",
+   "titulo": {
+    "pt": "display: flex",
+    "en": "display: flex"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Com display: flex no PAI, os filhos se alinham numa linha. gap põe espaço entre eles. É assim que se fazem barras de cartões de indicadores, menus e cabeçalhos.",
+      "en": "With display: flex on the PARENT, the children line up in a row. gap adds space between them. That’s how rows of metric cards, menus and headers are made."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>Receita</div>\n  <div>Custo</div>\n  <div>Lucro</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>Receita</div>\n  <div>Custo</div>\n  <div>Lucro</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "flex-direction escolhe o eixo: row (linha, o padrão) ou column (coluna). Repare: o flex vai no PAI (o contêiner); os filhos é que se arrumam.",
+      "en": "flex-direction picks the axis: row (the default) or column. Note: flex goes on the PARENT (the container); the children are what get arranged."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-direction: column;\">\n  <div>1</div>\n  <div>2</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-direction: column;\">\n  <div>1</div>\n  <div>2</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "flex: 1 num filho faz ele crescer para ocupar o espaço que sobra. Com todos em flex: 1, eles dividem o espaço igualmente.",
+      "en": "flex: 1 on a child makes it grow to fill the leftover space. With all of them at flex: 1, they split the space equally."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>fixo</div>\n  <div style=\"flex: 1;\">cresce</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>fixo</div>\n  <div style=\"flex: 1;\">cresce</div>\n</div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h13a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde vai o display: flex?",
+      "en": "Where does display: flex go?"
+     },
+     "opcoes": [
+      {
+       "pt": "Em cada filho",
+       "en": "On each child"
+      },
+      {
+       "pt": "No pai (contêiner)",
+       "en": "On the parent (container)"
+      },
+      {
+       "pt": "No body sempre",
+       "en": "Always on the body"
+      },
+      {
+       "pt": "No head",
+       "en": "In the head"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O pai vira flex; os filhos se arrumam.",
+      "en": "The parent becomes flex; the children arrange themselves."
+     }
+    },
+    {
+     "id": "h13a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para empilhar os filhos em coluna:",
+      "en": "To stack the children in a column:"
+     },
+     "opcoes": [
+      "flex-direction: column",
+      "display: column",
+      "flex: column",
+      "align: column"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "flex-direction muda o eixo.",
+      "en": "flex-direction changes the axis."
+     }
+    },
+    {
+     "id": "h13a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para pôr 12px de espaço ENTRE os itens:",
+      "en": "To put 12px of space BETWEEN items:"
+     },
+     "opcoes": [
+      "gap: 12px",
+      "space: 12px",
+      "margin: 12px",
+      "padding: 12px"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "gap só põe espaço entre os itens, não nas bordas.",
+      "en": "gap only adds space between items, not at the edges."
+     }
+    },
+    {
+     "id": "h13a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".cartoes {\n  ___: flex;\n  ___: 16px;\n}",
+     "lacunas": [
+      "display",
+      "gap"
+     ],
+     "extras": [
+      "flex",
+      "margin"
+     ],
+     "explicacao": {
+      "pt": "display: flex; gap: 16px;",
+      "en": "display: flex; gap: 16px;"
+     }
+    },
+    {
+     "id": "h13a.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que valor de flex faz um filho crescer e ocupar o espaço livre? (só o número)",
+      "en": "What flex value makes a child grow into free space? (just the number)"
+     },
+     "resposta": "1",
+     "explicacao": {
+      "pt": "flex: 1.",
+      "en": "flex: 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h13b",
+   "titulo": {
+    "pt": "Alinhar e quebrar",
+    "en": "Aligning and wrapping"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "justify-content alinha no eixo PRINCIPAL (na linha, horizontal): flex-start, center, flex-end, space-between (espalha, com as pontas encostadas).",
+      "en": "justify-content aligns on the MAIN axis (in a row, horizontal): flex-start, center, flex-end, space-between (spreads out, ends touching the edges)."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"justify-content: space-between;\">\n  <div>logo</div>\n  <div>menu</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"justify-content: space-between;\">\n  <div>logo</div>\n  <div>menu</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "align-items alinha no eixo CRUZADO (na linha, vertical): stretch (padrão, estica), center, flex-start, flex-end. Centralizar algo de verdade: justify-content: center + align-items: center.",
+      "en": "align-items aligns on the CROSS axis (in a row, vertical): stretch (default), center, flex-start, flex-end. To truly center something: justify-content: center + align-items: center."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"height: 100px; justify-content: center; align-items: center;\">\n  <div>no meio</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"height: 100px; justify-content: center; align-items: center;\">\n  <div>no meio</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "flex-wrap: wrap deixa os itens descerem para a linha de baixo quando não cabem. Sem ele, eles espremem. Com wrap, os cartões de um painel se reorganizam sozinhos no celular.",
+      "en": "flex-wrap: wrap lets items move to the next line when they don’t fit. Without it, they squeeze. With wrap, a dashboard’s cards rearrange themselves on phones."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-wrap: wrap; width: 220px;\">\n  <div>um</div><div>dois</div><div>três</div><div>quatro</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-wrap: wrap; width: 220px;\">\n  <div>um</div><div>dois</div><div>três</div><div>quatro</div>\n</div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h13b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Logo à esquerda e menu à direita, na mesma linha:",
+      "en": "Logo on the left and menu on the right, same row:"
+     },
+     "opcoes": [
+      "justify-content: space-between",
+      "align-items: space-between",
+      "text-align: justify",
+      "flex-wrap: wrap"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "space-between joga os extremos para as pontas.",
+      "en": "space-between pushes the ends to the edges."
+     }
+    },
+    {
+     "id": "h13b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Numa linha flex, align-items: center centraliza…",
+      "en": "In a flex row, align-items: center centers…"
+     },
+     "opcoes": [
+      {
+       "pt": "na horizontal",
+       "en": "horizontally"
+      },
+      {
+       "pt": "na vertical",
+       "en": "vertically"
+      },
+      {
+       "pt": "o texto",
+       "en": "the text"
+      },
+      {
+       "pt": "nada",
+       "en": "nothing"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "align-items cuida do eixo cruzado; numa linha, é o vertical.",
+      "en": "align-items handles the cross axis; in a row, that’s vertical."
+     }
+    },
+    {
+     "id": "h13b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Os cartões se espremem no celular. Falta…",
+      "en": "The cards squeeze on phones. Missing…"
+     },
+     "opcoes": [
+      "flex-wrap: wrap",
+      "display: block",
+      "gap: 0",
+      "flex: none"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "wrap deixa os itens quebrarem a linha.",
+      "en": "wrap lets items break onto a new line."
+     }
+    },
+    {
+     "id": "h13b.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".centro {\n  display: flex;\n  justify-content: ___;\n  align-items: ___;\n}",
+     "lacunas": [
+      "center",
+      "center"
+     ],
+     "extras": [
+      "middle",
+      "left"
+     ],
+     "explicacao": {
+      "pt": "As duas propriedades em center: centro perfeito.",
+      "en": "Both properties at center: perfectly centered."
+     }
+    },
+    {
+     "id": "h13b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a regra de uma barra que quebra linha",
+      "en": "Build the rule for a bar that wraps"
+     },
+     "blocos": [
+      ".barra {",
+      "display: flex;",
+      "flex-wrap: wrap;",
+      "}"
+     ],
+     "extras": [
+      "wrap: flex;"
+     ],
+     "explicacao": {
+      "pt": "display: flex e flex-wrap: wrap.",
+      "en": "display: flex and flex-wrap: wrap."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh13",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Barra de indicadores",
+   "en": "Metrics bar"
+  },
+  "enunciado": {
+   "pt": "Faça a .barra virar flex, com gap de 16px, itens centralizados na vertical (align-items: center) e quebrando linha (flex-wrap: wrap).",
+   "en": "Make .barra a flex container, with a 16px gap, items vertically centered (align-items: center) and wrapping (flex-wrap: wrap)."
+  },
+  "inicial": "<style>\n  .barra {  }\n  .kpi { border: 3px solid #111; padding: 12px; }\n</style>\n<div class=\"barra\">\n  <div class=\"kpi\">Receita<br><b>1,2 mi</b></div>\n  <div class=\"kpi\">Margem<br><b>18%</b></div>\n  <div class=\"kpi\">Clientes<br><b>4.210</b></div>\n</div>\n",
+  "solucao": "<style>\n  .barra { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }\n  .kpi { border: 3px solid #111; padding: 12px; }\n</style>\n<div class=\"barra\">\n  <div class=\"kpi\">Receita<br><b>1,2 mi</b></div>\n  <div class=\"kpi\">Margem<br><b>18%</b></div>\n  <div class=\"kpi\">Clientes<br><b>4.210</b></div>\n</div>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": ".barra é flex",
+     "en": ".barra is flex"
+    },
+    "sel": ".barra",
+    "css": {
+     "display": "flex"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "gap de 16px",
+     "en": "16px gap"
+    },
+    "sel": ".barra",
+    "css": {
+     "column-gap": "16px"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Itens centralizados na vertical",
+     "en": "Items vertically centered"
+    },
+    "sel": ".barra",
+    "css": {
+     "align-items": "center"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Quebra linha",
+     "en": "Wraps"
+    },
+    "sel": ".barra",
+    "css": {
+     "flex-wrap": "wrap"
+    }
+   }
+  ]
+ }
+}

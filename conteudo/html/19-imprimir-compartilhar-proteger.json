@@ -1,0 +1,400 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Imprimir, compartilhar e proteger",
+  "en": "Print, share and protect"
+ },
+ "descricao": {
+  "pt": "Relatórios que viajam bem e não vazam dados",
+  "en": "Reports that travel well and don’t leak data"
+ },
+ "licoes": [
+  {
+   "id": "h19a",
+   "titulo": {
+    "pt": "Relatórios para imprimir e enviar",
+    "en": "Reports to print and send"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Com @media print você muda o relatório só no papel (ou no PDF): esconde botões e filtros, tira fundos escuros, evita cortar uma tabela no meio.",
+      "en": "With @media print you change the report only on paper (or PDF): hide buttons and filters, drop dark backgrounds, avoid splitting a table in half."
+     },
+     "codigo": "@media print {\n  .filtros, button { display: none; }\n  body { color: black; background: white; }\n  table, figure { break-inside: avoid; }\n  thead { display: table-header-group; }\n}"
+    },
+    {
+     "texto": {
+      "pt": "break-inside: avoid tenta não partir o bloco entre duas páginas. thead com display: table-header-group repete o cabeçalho da tabela em cada página impressa. @page { size: A4; margin: 15mm; } ajusta o papel.",
+      "en": "break-inside: avoid tries not to split the block across two pages. thead with display: table-header-group repeats the table header on each printed page. @page { size: A4; margin: 15mm; } sets the paper."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Um arquivo só",
+      "en": "One single file"
+     },
+     "texto": {
+      "pt": "Para mandar por e-mail, o relatório precisa ser autossuficiente: CSS no <style>, imagens embutidas (data:), scripts embutidos. Link para um arquivo da sua máquina (C:\\Users\\...) quebra na máquina dos outros. Abra o arquivo enviado sem internet para testar.",
+      "en": "To email it, the report must be self-contained: CSS in <style>, embedded images (data:), embedded scripts. A link to a file on your machine (C:\\Users\\...) breaks on everyone else’s. Open the sent file offline to test."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h19a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para esconder os botões só na impressão:",
+      "en": "To hide buttons only when printing:"
+     },
+     "opcoes": [
+      "@media print { button { display: none; } }",
+      "button { display: none; }",
+      "@print button { hide: true; }",
+      "<button print=\"no\">"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Dentro do @media print, só vale no papel.",
+      "en": "Inside @media print, it only applies on paper."
+     }
+    },
+    {
+     "id": "h19a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para o cabeçalho da tabela repetir em cada página impressa:",
+      "en": "To repeat the table header on every printed page:"
+     },
+     "opcoes": [
+      "thead { display: table-header-group; }",
+      "th { repeat: yes; }",
+      "table { page: all; }",
+      "<thead repeat>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "table-header-group faz o thead repetir.",
+      "en": "table-header-group makes the thead repeat."
+     }
+    },
+    {
+     "id": "h19a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório tem <img src=\"C:\\Users\\ana\\grafico.png\">. Enviado por e-mail, o gráfico…",
+      "en": "The report has <img src=\"C:\\Users\\ana\\grafico.png\">. Emailed, the chart…"
+     },
+     "opcoes": [
+      {
+       "pt": "aparece normalmente",
+       "en": "shows normally"
+      },
+      {
+       "pt": "quebra: o arquivo só existe no computador da Ana",
+       "en": "breaks: the file only exists on Ana’s computer"
+      },
+      {
+       "pt": "vira texto",
+       "en": "turns into text"
+      },
+      {
+       "pt": "vai anexado sozinho",
+       "en": "gets attached automatically"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Caminho local só funciona naquela máquina.",
+      "en": "A local path only works on that machine."
+     }
+    },
+    {
+     "id": "h19a.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual valor de break-inside evita partir uma tabela entre páginas?",
+      "en": "Which break-inside value avoids splitting a table across pages?"
+     },
+     "resposta": "avoid",
+     "explicacao": {
+      "pt": "break-inside: avoid.",
+      "en": "break-inside: avoid."
+     }
+    },
+    {
+     "id": "h19a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ print {\n  .filtros { display: ___; }\n}",
+     "lacunas": [
+      "@media",
+      "none"
+     ],
+     "extras": [
+      "@page",
+      "hidden"
+     ],
+     "explicacao": {
+      "pt": "@media print e display: none.",
+      "en": "@media print and display: none."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h19b",
+   "titulo": {
+    "pt": "Segurança: o que o arquivo revela",
+    "en": "Security: what the file reveals"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "Escondido não é apagado",
+      "en": "Hidden isn’t deleted"
+     },
+     "texto": {
+      "pt": "Esconder com CSS NÃO apaga. Uma coluna de CPF com display: none, um comentário <!-- -->, um data-cpf=\"...\" ou um JSON num script vão JUNTO no arquivo. Qualquer pessoa abre o código-fonte e lê.",
+      "en": "Hiding with CSS does NOT delete. A CPF column with display: none, a <!-- --> comment, a data-cpf=\"...\" or a JSON in a script all travel WITH the file. Anyone can open the source and read it."
+     },
+     "codigo": "<td style=\"display: none;\">123.456.789-00</td>\n<!-- senha do banco: ... -->\n<tr data-salario=\"12000\">\n<script>const todos = [{\"nome\": \"Ana\", \"salario\": 12000}];</script>"
+    },
+    {
+     "texto": {
+      "pt": "Regra de ouro: tire os dados sensíveis ANTES de gerar o HTML (no pandas, no SQL, na planilha). Se o relatório tem filtro por área feito em JavaScript, os dados de TODAS as áreas estão no arquivo.",
+      "en": "Golden rule: remove sensitive data BEFORE generating the HTML (in pandas, SQL, the spreadsheet). If the report filters by department in JavaScript, data for ALL departments is in the file."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "HTML também roda código",
+      "en": "HTML runs code too"
+     },
+     "texto": {
+      "pt": "Um .html é um programa: ao abrir, os scripts rodam no seu navegador. Desconfie de anexos .html de fora da empresa; páginas de \"login\" falsas chegam assim (phishing). E evite relatórios que puxam scripts de sites desconhecidos.",
+      "en": "An .html file is a program: when you open it, its scripts run in your browser. Be wary of .html attachments from outside the company; fake \"login\" pages arrive that way (phishing). And avoid reports that pull scripts from unknown sites."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h19b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma coluna de salário com display: none no relatório enviado…",
+      "en": "A salary column with display: none in the sent report…"
+     },
+     "opcoes": [
+      {
+       "pt": "foi apagada",
+       "en": "was deleted"
+      },
+      {
+       "pt": "continua no arquivo, visível no código-fonte",
+       "en": "is still in the file, visible in the source"
+      },
+      {
+       "pt": "fica criptografada",
+       "en": "is encrypted"
+      },
+      {
+       "pt": "some ao enviar por e-mail",
+       "en": "disappears when emailed"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "CSS só muda o que aparece; o dado continua lá.",
+      "en": "CSS only changes what shows; the data is still there."
+     }
+    },
+    {
+     "id": "h19b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório filtra por gerente usando JavaScript. Cada gerente recebe o mesmo arquivo. Risco:",
+      "en": "The report filters by manager with JavaScript. Every manager gets the same file. Risk:"
+     },
+     "opcoes": [
+      {
+       "pt": "nenhum",
+       "en": "none"
+      },
+      {
+       "pt": "cada gerente pode ver os dados de todos no código",
+       "en": "each manager can see everyone’s data in the code"
+      },
+      {
+       "pt": "o filtro fica lento",
+       "en": "the filter gets slow"
+      },
+      {
+       "pt": "o gráfico some",
+       "en": "the chart disappears"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Filtro no navegador não protege nada. Gere um arquivo por gerente.",
+      "en": "A browser filter protects nothing. Generate one file per manager."
+     }
+    },
+    {
+     "id": "h19b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde remover os dados sensíveis?",
+      "en": "Where should sensitive data be removed?"
+     },
+     "opcoes": [
+      {
+       "pt": "No CSS",
+       "en": "In the CSS"
+      },
+      {
+       "pt": "Antes de gerar o HTML",
+       "en": "Before generating the HTML"
+      },
+      {
+       "pt": "Num comentário",
+       "en": "In a comment"
+      },
+      {
+       "pt": "No título",
+       "en": "In the title"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O que não entra no arquivo não vaza.",
+      "en": "What never enters the file can’t leak."
+     }
+    },
+    {
+     "id": "h19b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Chegou um anexo fatura.html de um remetente desconhecido pedindo login. O certo é…",
+      "en": "An attachment fatura.html from an unknown sender asks you to log in. The right move is…"
+     },
+     "opcoes": [
+      {
+       "pt": "abrir e entrar",
+       "en": "open it and log in"
+      },
+      {
+       "pt": "não abrir e avisar a segurança",
+       "en": "don’t open it; report it to security"
+      },
+      {
+       "pt": "encaminhar aos colegas",
+       "en": "forward it to colleagues"
+      },
+      {
+       "pt": "abrir no celular",
+       "en": "open it on the phone"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "HTML anexado é um clássico de phishing.",
+      "en": "An HTML attachment is a classic phishing trick."
+     }
+    },
+    {
+     "id": "h19b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quais destes vão junto no arquivo e podem ser lidos?",
+      "en": "Which of these travel with the file and can be read?"
+     },
+     "opcoes": [
+      {
+       "pt": "Só o que aparece na tela",
+       "en": "Only what shows on screen"
+      },
+      {
+       "pt": "Comentários, atributos data-, elementos escondidos e JSON em scripts",
+       "en": "Comments, data- attributes, hidden elements and JSON in scripts"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      },
+      {
+       "pt": "Só as imagens",
+       "en": "Only the images"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Tudo que está no arquivo pode ser lido.",
+      "en": "Everything in the file can be read."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh19",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Limpe antes de enviar",
+   "en": "Clean it before sending"
+  },
+  "enunciado": {
+   "pt": "Este relatório vai para fora da empresa. A coluna CPF está só escondida com CSS, e há um comentário com a senha. Remova DE VERDADE: a coluna CPF (cabeçalho e células) e o comentário. A tabela deve continuar com Nome e Compras.",
+   "en": "This report is going outside the company. The CPF column is only hidden with CSS, and there’s a comment with the password. Truly remove: the CPF column (header and cells) and the comment. The table must keep Nome and Compras."
+  },
+  "inicial": "<style>\n  .oculto { display: none; }\n</style>\n<!-- senha do banco: 1234 -->\n<table>\n  <tr><th>Nome</th><th class=\"oculto\">CPF</th><th>Compras</th></tr>\n  <tr><td>Ana</td><td class=\"oculto\">123.456.789-00</td><td>12</td></tr>\n  <tr><td>Bruno</td><td class=\"oculto\">987.654.321-00</td><td>7</td></tr>\n</table>\n",
+  "solucao": "<table>\n  <tr><th>Nome</th><th>Compras</th></tr>\n  <tr><td>Ana</td><td>12</td></tr>\n  <tr><td>Bruno</td><td>7</td></tr>\n</table>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Nenhuma célula com CPF",
+     "en": "No CPF cell"
+    },
+    "sel": "th, td",
+    "texto": "CPF",
+    "nao": true
+   },
+   {
+    "descricao": {
+     "pt": "Nenhum número de CPF no arquivo",
+     "en": "No CPF number in the file"
+    },
+    "sel": "td",
+    "texto": "123.456",
+    "nao": true
+   },
+   {
+    "descricao": {
+     "pt": "O comentário com a senha sumiu",
+     "en": "The password comment is gone"
+    },
+    "sel": "*",
+    "comentario": "senha",
+    "nao": true
+   },
+   {
+    "descricao": {
+     "pt": "A tabela mantém Nome e Compras",
+     "en": "The table keeps Nome and Compras"
+    },
+    "sel": "th",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "As 2 pessoas continuam lá",
+     "en": "Both people are still there"
+    },
+    "sel": "td",
+    "texto": "Bruno"
+   }
+  ]
+ }
+}

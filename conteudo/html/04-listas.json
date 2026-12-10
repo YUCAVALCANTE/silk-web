@@ -1,0 +1,352 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Listas",
+  "en": "Lists"
+ },
+ "descricao": {
+  "pt": "Itens, passos e definições",
+  "en": "Items, steps and definitions"
+ },
+ "licoes": [
+  {
+   "id": "h4a",
+   "titulo": {
+    "pt": "Listas com e sem ordem",
+    "en": "Unordered and ordered lists"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<ul> é uma lista sem ordem (bolinhas). <ol> é uma lista numerada. Cada item é um <li>, sempre dentro de uma das duas.",
+      "en": "<ul> is an unordered list (bullets). <ol> is a numbered list. Each item is an <li>, always inside one of the two."
+     },
+     "codigo": "<ul>\n  <li>Receita</li>\n  <li>Custo</li>\n</ul>\n<ol>\n  <li>Baixe os dados</li>\n  <li>Gere o relatório</li>\n</ol>",
+     "previa": "<ul>\n  <li>Receita</li>\n  <li>Custo</li>\n</ul>\n<ol>\n  <li>Baixe os dados</li>\n  <li>Gere o relatório</li>\n</ol>"
+    },
+    {
+     "texto": {
+      "pt": "Use <ol> quando a ordem importa (passos, ranking de produtos). Use <ul> quando não importa. Os números do <ol> são automáticos: tire um item e o resto renumera sozinho.",
+      "en": "Use <ol> when order matters (steps, a product ranking). Use <ul> when it doesn’t. <ol> numbers are automatic: remove an item and the rest renumber themselves."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para uma sublista, coloque outra <ul> DENTRO de um <li>.",
+      "en": "For a sublist, put another <ul> INSIDE an <li>."
+     },
+     "codigo": "<ul>\n  <li>Sudeste\n    <ul>\n      <li>SP</li>\n      <li>RJ</li>\n    </ul>\n  </li>\n  <li>Sul</li>\n</ul>",
+     "previa": "<ul>\n  <li>Sudeste\n    <ul>\n      <li>SP</li>\n      <li>RJ</li>\n    </ul>\n  </li>\n  <li>Sul</li>\n</ul>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h4a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Passos de um procedimento, em ordem, pedem…",
+      "en": "Steps of a procedure, in order, call for…"
+     },
+     "opcoes": [
+      "<ul>",
+      "<ol>",
+      "<li>",
+      "<dl>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "ol = ordered list, lista ordenada.",
+      "en": "ol = ordered list."
+     }
+    },
+    {
+     "id": "h4a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Cada item de lista usa a tag…",
+      "en": "Each list item uses the tag…"
+     },
+     "opcoes": [
+      "<item>",
+      "<li>",
+      "<ul>",
+      "<p>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "li = list item.",
+      "en": "li = list item."
+     }
+    },
+    {
+     "id": "h4a.3",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<ol>\n  <li>A</li>\n  <li>B</li>\n</ol>",
+     "opcoes": [
+      {
+       "pt": "1. A  2. B",
+       "en": "1. A  2. B"
+      },
+      {
+       "pt": "• A  • B",
+       "en": "• A  • B"
+      },
+      {
+       "pt": "A B",
+       "en": "A B"
+      },
+      {
+       "pt": "Um erro",
+       "en": "An error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "ol numera os itens automaticamente.",
+      "en": "ol numbers items automatically."
+     }
+    },
+    {
+     "id": "h4a.4",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte uma lista com bolinhas de dois itens",
+      "en": "Build a bulleted list with two items"
+     },
+     "blocos": [
+      "<ul>",
+      "<li>Norte</li>",
+      "<li>Sul</li>",
+      "</ul>"
+     ],
+     "extras": [
+      "<ol>",
+      "</li>"
+     ],
+     "explicacao": {
+      "pt": "ul por fora, li por dentro.",
+      "en": "ul outside, li inside."
+     }
+    },
+    {
+     "id": "h4a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde fica uma sublista?",
+      "en": "Where does a sublist go?"
+     },
+     "opcoes": [
+      {
+       "pt": "Entre dois <li>",
+       "en": "Between two <li>"
+      },
+      {
+       "pt": "Dentro de um <li>",
+       "en": "Inside an <li>"
+      },
+      {
+       "pt": "Fora da <ul>",
+       "en": "Outside the <ul>"
+      },
+      {
+       "pt": "No <head>",
+       "en": "In the <head>"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "A sublista pertence a um item; por isso fica dentro do <li>.",
+      "en": "The sublist belongs to an item, so it goes inside the <li>."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h4b",
+   "titulo": {
+    "pt": "Listas de definição e listas de verdade",
+    "en": "Definition lists and real-world lists"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<dl> é uma lista de termos e definições: <dt> é o termo, <dd> é a explicação. Ótima para glossários e para \"indicador: valor\" em relatórios.",
+      "en": "<dl> is a list of terms and definitions: <dt> is the term, <dd> the explanation. Great for glossaries and \"metric: value\" in reports."
+     },
+     "codigo": "<dl>\n  <dt>Receita</dt>\n  <dd>R$ 1,2 milhão</dd>\n  <dt>Margem</dt>\n  <dd>18%</dd>\n</dl>",
+     "previa": "<dl>\n  <dt>Receita</dt>\n  <dd>R$ 1,2 milhão</dd>\n  <dt>Margem</dt>\n  <dd>18%</dd>\n</dl>"
+    },
+    {
+     "texto": {
+      "pt": "Muito do que parece \"menu\", \"abas\" ou \"cartões\" é, por baixo, uma lista estilizada com CSS. Ao ler um HTML, procure as listas: elas mostram como o autor agrupou as coisas.",
+      "en": "Much of what looks like a \"menu\", \"tabs\" or \"cards\" is, underneath, a list styled with CSS. When reading HTML, look for lists: they show how the author grouped things."
+     },
+     "codigo": "<nav>\n  <ul>\n    <li><a href=\"#resumo\">Resumo</a></li>\n    <li><a href=\"#tabela\">Tabela</a></li>\n  </ul>\n</nav>",
+     "previa": "<nav>\n  <ul>\n    <li><a href=\"#resumo\">Resumo</a></li>\n    <li><a href=\"#tabela\">Tabela</a></li>\n  </ul>\n</nav>"
+    },
+    {
+     "texto": {
+      "pt": "<ol> aceita atributos: start=\"5\" começa no 5; reversed conta para trás. Útil num \"top 10\".",
+      "en": "<ol> takes attributes: start=\"5\" starts at 5; reversed counts down. Handy for a \"top 10\"."
+     },
+     "codigo": "<ol reversed>\n  <li>Bronze</li>\n  <li>Prata</li>\n  <li>Ouro</li>\n</ol>",
+     "previa": "<ol reversed>\n  <li>Bronze</li>\n  <li>Prata</li>\n  <li>Ouro</li>\n</ol>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h4b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Num glossário, o termo vai em…",
+      "en": "In a glossary, the term goes in…"
+     },
+     "opcoes": [
+      "<dd>",
+      "<dt>",
+      "<li>",
+      "<dl>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "dt = definition term; dd = definition description.",
+      "en": "dt = definition term; dd = definition description."
+     }
+    },
+    {
+     "id": "h4b.2",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<dl>\n  <___>Ticket médio</dt>\n  <___>R$ 85</dd>\n</dl>",
+     "lacunas": [
+      "dt",
+      "dd"
+     ],
+     "extras": [
+      "li",
+      "ul"
+     ],
+     "explicacao": {
+      "pt": "Termo em dt, valor em dd.",
+      "en": "Term in dt, value in dd."
+     }
+    },
+    {
+     "id": "h4b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um menu de navegação, por baixo, costuma ser…",
+      "en": "A navigation menu is usually, underneath…"
+     },
+     "opcoes": [
+      {
+       "pt": "uma tabela",
+       "en": "a table"
+      },
+      {
+       "pt": "uma lista de links",
+       "en": "a list of links"
+      },
+      {
+       "pt": "uma imagem",
+       "en": "an image"
+      },
+      {
+       "pt": "um formulário",
+       "en": "a form"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "nav > ul > li > a é o padrão mais comum.",
+      "en": "nav > ul > li > a is the most common pattern."
+     }
+    },
+    {
+     "id": "h4b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que atributo faz um <ol> começar no número 5? (só o nome)",
+      "en": "Which attribute makes an <ol> start at 5? (just the name)"
+     },
+     "resposta": "start",
+     "explicacao": {
+      "pt": "<ol start=\"5\">.",
+      "en": "<ol start=\"5\">."
+     }
+    },
+    {
+     "id": "h4b.5",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<ol reversed>\n  <li>a</li>\n  <li>b</li>\n  <li>c</li>\n</ol>",
+     "opcoes": [
+      {
+       "pt": "3, 2, 1",
+       "en": "3, 2, 1"
+      },
+      {
+       "pt": "1, 2, 3",
+       "en": "1, 2, 3"
+      },
+      {
+       "pt": "• • •",
+       "en": "• • •"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "reversed conta de trás para frente.",
+      "en": "reversed counts backwards."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh04",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Passo a passo",
+   "en": "Step by step"
+  },
+  "enunciado": {
+   "pt": "Escreva uma lista numerada com 3 passos para gerar um relatório, e abaixo uma <dl> com o termo \"Prazo\" e a definição \"sexta-feira\".",
+   "en": "Write a numbered list with 3 steps to produce a report, and below it a <dl> with the term \"Prazo\" and the definition \"sexta-feira\"."
+  },
+  "inicial": "<ol>\n  \n</ol>\n",
+  "solucao": "<ol>\n  <li>Baixar os dados</li>\n  <li>Montar a tabela</li>\n  <li>Enviar ao time</li>\n</ol>\n<dl>\n  <dt>Prazo</dt>\n  <dd>sexta-feira</dd>\n</dl>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Uma <ol> com pelo menos 3 itens",
+     "en": "An <ol> with at least 3 items"
+    },
+    "sel": "ol > li",
+    "conta": 3
+   },
+   {
+    "descricao": {
+     "pt": "Um termo <dt> \"Prazo\"",
+     "en": "A <dt> term \"Prazo\""
+    },
+    "sel": "dl dt",
+    "texto": "Prazo"
+   },
+   {
+    "descricao": {
+     "pt": "Uma definição <dd> \"sexta-feira\"",
+     "en": "A <dd> definition \"sexta-feira\""
+    },
+    "sel": "dl dd",
+    "texto": "sexta-feira"
+   }
+  ]
+ }
+}

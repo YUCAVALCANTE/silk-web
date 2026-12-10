@@ -1,0 +1,254 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Comparações e lógica",
+  "en": "Comparisons and logic"
+ },
+ "descricao": {
+  "pt": "===, &&, ||, verdadeiro e falso",
+  "en": "===, &&, ||, truthy and falsy"
+ },
+ "licoes": [
+  {
+   "id": "j5a",
+   "titulo": {
+    "pt": "Comparar",
+    "en": "Comparing"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Comparações dão true ou false: > maior, < menor, >= maior ou igual, <= menor ou igual, === igual, !== diferente.",
+      "en": "Comparisons give true or false: > greater, < less, >= greater or equal, <= less or equal, === equal, !== not equal."
+     },
+     "codigo": "const vendas = 950, meta = 1000;\nconsole.log(vendas >= meta);   // false\nconsole.log(vendas !== meta);  // true"
+    },
+    {
+     "titulo": {
+      "pt": "Três iguais",
+      "en": "Three equals"
+     },
+     "texto": {
+      "pt": "Use SEMPRE === (três iguais). O == (dois) converte os tipos antes de comparar e dá surpresas: \"5\" == 5 é true, 0 == \"\" é true. Com ===, tipo diferente já é false.",
+      "en": "ALWAYS use === (three equals). == (two) converts types before comparing and surprises you: \"5\" == 5 is true, 0 == \"\" is true. With ===, a different type is already false."
+     },
+     "codigo": "console.log(\"5\" == 5);    // true  (converteu)\nconsole.log(\"5\" === 5);   // false (tipos diferentes)"
+    },
+    {
+     "texto": {
+      "pt": "Textos também se comparam: \"Sul\" === \"sul\" é false (maiúscula importa). E lembre: = guarda, === compara. Escrever if (x = 5) é um erro clássico.",
+      "en": "Strings compare too: \"Sul\" === \"sul\" is false (case matters). And remember: = stores, === compares. Writing if (x = 5) is a classic mistake."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j5a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"5\" === 5);",
+     "opcoes": [
+      "true",
+      "false",
+      "5",
+      "erro"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "=== não converte: texto ≠ número.",
+      "en": "=== doesn’t convert: text ≠ number."
+     }
+    },
+    {
+     "id": "j5a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"5\" == 5);",
+     "opcoes": [
+      "true",
+      "false",
+      "undefined",
+      "erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "== converte \"5\" em 5 antes de comparar.",
+      "en": "== converts \"5\" to 5 before comparing."
+     }
+    },
+    {
+     "id": "j5a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(1000 >= 1000);",
+     "resposta": "true",
+     "explicacao": {
+      "pt": "1000 >= 1000 é verdadeiro.",
+      "en": "1000 >= 1000 is true."
+     }
+    },
+    {
+     "id": "j5a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"Sul\" === \"sul\");",
+     "opcoes": [
+      "true",
+      "false",
+      "Sul",
+      "erro"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Maiúscula e minúscula são diferentes.",
+      "en": "Upper and lower case differ."
+     }
+    },
+    {
+     "id": "j5a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual operador usar para \"igual\"?",
+      "en": "Which operator to use for \"equal\"?"
+     },
+     "opcoes": [
+      "=",
+      "==",
+      "===",
+      "=>"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "=== compara valor e tipo.",
+      "en": "=== compares value and type."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j5b",
+   "titulo": {
+    "pt": "E, ou, não",
+    "en": "And, or, not"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "&& (E): true só se os dois lados forem true. || (OU): true se pelo menos um for. ! (NÃO): inverte.",
+      "en": "&& (AND): true only if both sides are true. || (OR): true if at least one is. ! (NOT): flips it."
+     },
+     "codigo": "const bateuMeta = true, semAtraso = false;\nconsole.log(bateuMeta && semAtraso);  // false\nconsole.log(bateuMeta || semAtraso);  // true\nconsole.log(!semAtraso);              // true"
+    },
+    {
+     "texto": {
+      "pt": "Valores \"falsy\" contam como false numa condição: false, 0, \"\" (texto vazio), null, undefined e NaN. Todo o resto é \"truthy\", inclusive \"0\" e \"false\" como TEXTO.",
+      "en": "\"Falsy\" values count as false in a condition: false, 0, \"\" (empty text), null, undefined and NaN. Everything else is \"truthy\", including \"0\" and \"false\" as TEXT."
+     },
+     "codigo": "console.log(Boolean(0));      // false\nconsole.log(Boolean(\"0\"));    // true\nconsole.log(Boolean(\"\"));     // false"
+    },
+    {
+     "titulo": {
+      "pt": "Valor padrão: || ou ??",
+      "en": "Default value: || or ??"
+     },
+     "texto": {
+      "pt": "|| e ?? servem para valor padrão. x || \"padrão\" usa o padrão se x for QUALQUER falsy (até 0). x ?? \"padrão\" só usa se x for null ou undefined. Para números, onde 0 é válido, prefira ??.",
+      "en": "|| and ?? provide a default. x || \"default\" uses the default if x is ANY falsy (even 0). x ?? \"default\" only uses it if x is null or undefined. For numbers, where 0 is valid, prefer ??."
+     },
+     "codigo": "const desconto = 0;\nconsole.log(desconto || 10);   // 10 (opa!)\nconsole.log(desconto ?? 10);   // 0"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j5b.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(true && false);",
+     "opcoes": [
+      "true",
+      "false",
+      "undefined",
+      "erro"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "&& precisa dos dois verdadeiros.",
+      "en": "&& needs both to be true."
+     }
+    },
+    {
+     "id": "j5b.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(false || true);",
+     "opcoes": [
+      "true",
+      "false",
+      "1",
+      "erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "|| precisa de pelo menos um.",
+      "en": "|| needs at least one."
+     }
+    },
+    {
+     "id": "j5b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(Boolean(\"0\"));",
+     "opcoes": [
+      "true",
+      "false",
+      "0",
+      "erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "\"0\" é um texto não vazio: truthy.",
+      "en": "\"0\" is non-empty text: truthy."
+     }
+    },
+    {
+     "id": "j5b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const q = 0;\nconsole.log(q ?? 5);",
+     "resposta": "0",
+     "explicacao": {
+      "pt": "?? só troca null ou undefined; 0 fica.",
+      "en": "?? only replaces null or undefined; 0 stays."
+     }
+    },
+    {
+     "id": "j5b.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const q = 0;\nconsole.log(q || 5);",
+     "resposta": "5",
+     "explicacao": {
+      "pt": "|| troca qualquer falsy, inclusive 0.",
+      "en": "|| replaces any falsy, including 0."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj05",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Quem ganha bônus?",
+   "en": "Who gets a bonus?"
+  },
+  "enunciado": {
+   "pt": "Uma pessoa ganha bônus se vendeu pelo menos 1000 E não teve reclamações (reclamacoes === 0). Para os dados abaixo, mostre:\nbonus: true",
+   "en": "A person gets a bonus if they sold at least 1000 AND had no complaints (reclamacoes === 0). For the data below, log:\nbonus: true"
+  },
+  "inicial": "const vendas = 1200;\nconst reclamacoes = 0;\nconst bonus = false; // troque por uma comparação\nconsole.log(\"bonus:\", bonus);\n",
+  "solucao": "const vendas = 1200;\nconst reclamacoes = 0;\nconst bonus = vendas >= 1000 && reclamacoes === 0;\nconsole.log(\"bonus:\", bonus);\n",
+  "saida": "bonus: true"
+ }
+}

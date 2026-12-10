@@ -1,0 +1,344 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Responsivo e posição",
+  "en": "Responsive and position"
+ },
+ "descricao": {
+  "pt": "Celular, media queries e position",
+  "en": "Phones, media queries and position"
+ },
+ "licoes": [
+  {
+   "id": "h15a",
+   "titulo": {
+    "pt": "Media queries",
+    "en": "Media queries"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma media query aplica CSS só em certas condições. A mais comum: largura da tela. Abaixo de 600px, as colunas viram uma só.",
+      "en": "A media query applies CSS only under certain conditions. The most common: screen width. Below 600px, the columns become one."
+     },
+     "codigo": ".painel { display: grid; grid-template-columns: repeat(3, 1fr); }\n\n@media (max-width: 600px) {\n  .painel { grid-template-columns: 1fr; }\n}"
+    },
+    {
+     "texto": {
+      "pt": "Comece pelo celular (mobile first): o CSS básico é para tela pequena e as media queries com min-width ACRESCENTAM colunas quando há espaço. E não esqueça a meta viewport no head; sem ela, o celular finge ser uma tela grande e encolhe tudo.",
+      "en": "Start with phones (mobile first): the base CSS is for small screens, and min-width media queries ADD columns when there’s room. And don’t forget the viewport meta in the head; without it, phones pretend to be a big screen and shrink everything."
+     },
+     "codigo": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n.painel { display: grid; gap: 12px; }\n@media (min-width: 800px) {\n  .painel { grid-template-columns: repeat(3, 1fr); }\n}"
+    },
+    {
+     "texto": {
+      "pt": "Outras condições úteis: @media print (só na impressão), (prefers-color-scheme: dark) (modo escuro do sistema), (prefers-reduced-motion: reduce) (pessoa pediu menos animação).",
+      "en": "Other useful conditions: @media print (only when printing), (prefers-color-scheme: dark) (system dark mode), (prefers-reduced-motion: reduce) (the person asked for less motion)."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h15a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quando vale o CSS dentro de @media (max-width: 600px)?",
+      "en": "When does CSS inside @media (max-width: 600px) apply?"
+     },
+     "opcoes": [
+      {
+       "pt": "Telas de até 600px",
+       "en": "Screens up to 600px"
+      },
+      {
+       "pt": "Telas maiores que 600px",
+       "en": "Screens wider than 600px"
+      },
+      {
+       "pt": "Sempre",
+       "en": "Always"
+      },
+      {
+       "pt": "Só ao imprimir",
+       "en": "Only when printing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "max-width: até essa largura.",
+      "en": "max-width: up to that width."
+     }
+    },
+    {
+     "id": "h15a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No celular, a página aparece minúscula, como se fosse de computador. Falta…",
+      "en": "On a phone, the page looks tiny, like a desktop page. Missing…"
+     },
+     "opcoes": [
+      "a meta viewport",
+      "o charset",
+      "o title",
+      "um media print"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+      "en": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">."
+     }
+    },
+    {
+     "id": "h15a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "CSS que só vale na impressão:",
+      "en": "CSS that only applies when printing:"
+     },
+     "opcoes": [
+      "@media print",
+      "@print",
+      "@media paper",
+      "@page-only"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "@media print { ... }.",
+      "en": "@media print { ... }."
+     }
+    },
+    {
+     "id": "h15a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ (min-width: 800px) {\n  .painel { grid-template-columns: repeat(3, 1fr); }\n}",
+     "lacunas": [
+      "@media"
+     ],
+     "extras": [
+      "@screen",
+      "media"
+     ],
+     "explicacao": {
+      "pt": "@media (condição) { regras }.",
+      "en": "@media (condition) { rules }."
+     }
+    },
+    {
+     "id": "h15a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "\"Mobile first\" significa…",
+      "en": "\"Mobile first\" means…"
+     },
+     "opcoes": [
+      {
+       "pt": "o CSS base é para celular e as media queries acrescentam para telas grandes",
+       "en": "base CSS is for phones and media queries add for big screens"
+      },
+      {
+       "pt": "só funciona no celular",
+       "en": "it only works on phones"
+      },
+      {
+       "pt": "usar app",
+       "en": "using an app"
+      },
+      {
+       "pt": "esconder o site no computador",
+       "en": "hiding the site on desktop"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Começar pelo menor e crescer com min-width.",
+      "en": "Start small and grow with min-width."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h15b",
+   "titulo": {
+    "pt": "position e z-index",
+    "en": "position and z-index"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "position muda como a caixa se posiciona:\nstatic: o normal.\nrelative: anda a partir de onde estaria (e vira referência para os filhos absolute).\nabsolute: sai do fluxo e se posiciona em relação ao pai com position.\nfixed: presa na janela, mesmo rolando.\nsticky: rola junto até encostar e então gruda.",
+      "en": "position changes how the box is placed:\nstatic: normal.\nrelative: moves from where it would be (and becomes the reference for absolute children).\nabsolute: leaves the flow and is placed relative to the positioned parent.\nfixed: stuck to the window, even when scrolling.\nsticky: scrolls along until it hits the edge, then sticks."
+     },
+     "codigo": "<div style=\"position: relative; height: 90px; background: #eee;\">\n  pai relative\n  <span style=\"position: absolute; top: 8px; right: 8px; background: #d62828; color: #fff; padding: 2px 6px;\">NOVO</span>\n</div>",
+     "previa": "<div style=\"position: relative; height: 90px; background: #eee;\">\n  pai relative\n  <span style=\"position: absolute; top: 8px; right: 8px; background: #d62828; color: #fff; padding: 2px 6px;\">NOVO</span>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Cabeçalho que gruda",
+      "en": "A header that sticks"
+     },
+     "texto": {
+      "pt": "Em relatórios longos, o cabeçalho da tabela com position: sticky; top: 0 fica visível enquanto você rola as linhas. É uma linha de CSS que muda a leitura.",
+      "en": "In long reports, a table header with position: sticky; top: 0 stays visible while you scroll the rows. One line of CSS that changes how it reads."
+     },
+     "codigo": "<style>\n  .rolagem { height: 110px; overflow: auto; border: 2px solid #111; }\n  th { position: sticky; top: 0; background: #f4c20d; }\n</style>\n<div class=\"rolagem\">\n<table>\n  <tr><th>Loja</th><th>Vendas</th></tr>\n  <tr><td>1</td><td>10</td></tr><tr><td>2</td><td>20</td></tr><tr><td>3</td><td>30</td></tr><tr><td>4</td><td>40</td></tr><tr><td>5</td><td>50</td></tr><tr><td>6</td><td>60</td></tr>\n</table>\n</div>",
+     "previa": "<style>\n  .rolagem { height: 110px; overflow: auto; border: 2px solid #111; }\n  th { position: sticky; top: 0; background: #f4c20d; }\n</style>\n<div class=\"rolagem\">\n<table>\n  <tr><th>Loja</th><th>Vendas</th></tr>\n  <tr><td>1</td><td>10</td></tr><tr><td>2</td><td>20</td></tr><tr><td>3</td><td>30</td></tr><tr><td>4</td><td>40</td></tr><tr><td>5</td><td>50</td></tr><tr><td>6</td><td>60</td></tr>\n</table>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "z-index decide quem fica na frente quando caixas se sobrepõem: o maior fica por cima. Só vale em elementos com position diferente de static.",
+      "en": "z-index decides who’s in front when boxes overlap: the higher one is on top. It only works on elements with a position other than static."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h15b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Cabeçalho de tabela que fica visível ao rolar:",
+      "en": "A table header that stays visible while scrolling:"
+     },
+     "opcoes": [
+      "position: sticky; top: 0",
+      "position: fixed",
+      "position: absolute",
+      "display: sticky"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "sticky gruda quando encosta no topo.",
+      "en": "sticky sticks when it reaches the top."
+     }
+    },
+    {
+     "id": "h15b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um selo absolute aparece no canto da PÁGINA, não do cartão. Falta no cartão…",
+      "en": "An absolute badge appears in the corner of the PAGE, not the card. The card is missing…"
+     },
+     "opcoes": [
+      "position: relative",
+      "display: flex",
+      "z-index: 1",
+      "overflow: hidden"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "absolute se posiciona no ancestral com position; sem ele, usa a página.",
+      "en": "absolute positions against the positioned ancestor; without one, it uses the page."
+     }
+    },
+    {
+     "id": "h15b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quem fica por cima?",
+      "en": "Which one is on top?"
+     },
+     "codigo": ".a { position: absolute; z-index: 5; }\n.b { position: absolute; z-index: 10; }",
+     "opcoes": [
+      "A (z-index 5)",
+      "B (z-index 10)",
+      "os dois",
+      "nenhum"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Maior z-index na frente.",
+      "en": "Higher z-index in front."
+     }
+    },
+    {
+     "id": "h15b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que valor de position prende algo na janela mesmo ao rolar? (só o valor)",
+      "en": "Which position value pins something to the window even when scrolling? (just the value)"
+     },
+     "resposta": "fixed",
+     "explicacao": {
+      "pt": "position: fixed.",
+      "en": "position: fixed."
+     }
+    },
+    {
+     "id": "h15b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".selo {\n  position: ___;\n  top: 8px;\n  right: 8px;\n}\n.cartao { position: ___; }",
+     "lacunas": [
+      "absolute",
+      "relative"
+     ],
+     "extras": [
+      "fixed",
+      "static"
+     ],
+     "explicacao": {
+      "pt": "Filho absolute dentro de pai relative.",
+      "en": "Absolute child inside a relative parent."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh15",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Selo no cartão",
+   "en": "Badge on the card"
+  },
+  "enunciado": {
+   "pt": "Faça o .selo ficar no canto superior direito do .cartao: o cartão com position: relative e o selo com position: absolute, top: 0 e right: 0.",
+   "en": "Put .selo in the top-right corner of .cartao: the card with position: relative and the badge with position: absolute, top: 0 and right: 0."
+  },
+  "inicial": "<style>\n  .cartao { border: 3px solid #111; padding: 24px; width: 220px; }\n  .selo { background: #d62828; color: #fff; padding: 2px 6px; }\n</style>\n<div class=\"cartao\">\n  <span class=\"selo\">NOVO</span>\n  Relatório de abril\n</div>\n",
+  "solucao": "<style>\n  .cartao { border: 3px solid #111; padding: 24px; width: 220px; position: relative; }\n  .selo { background: #d62828; color: #fff; padding: 2px 6px; position: absolute; top: 0; right: 0; }\n</style>\n<div class=\"cartao\">\n  <span class=\"selo\">NOVO</span>\n  Relatório de abril\n</div>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": ".cartao é relative",
+     "en": ".cartao is relative"
+    },
+    "sel": ".cartao",
+    "css": {
+     "position": "relative"
+    }
+   },
+   {
+    "descricao": {
+     "pt": ".selo é absolute",
+     "en": ".selo is absolute"
+    },
+    "sel": ".selo",
+    "css": {
+     "position": "absolute"
+    }
+   },
+   {
+    "descricao": {
+     "pt": ".selo no topo (top: 0)",
+     "en": ".selo at the top (top: 0)"
+    },
+    "sel": ".selo",
+    "css": {
+     "top": "0px"
+    }
+   },
+   {
+    "descricao": {
+     "pt": ".selo à direita (right: 0)",
+     "en": ".selo on the right (right: 0)"
+    },
+    "sel": ".selo",
+    "css": {
+     "right": "0px"
+    }
+   }
+  ]
+ }
+}

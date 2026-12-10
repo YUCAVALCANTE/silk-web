@@ -1,0 +1,348 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Estrutura semântica",
+  "en": "Semantic structure"
+ },
+ "descricao": {
+  "pt": "header, main, section, div e span",
+  "en": "header, main, section, div and span"
+ },
+ "licoes": [
+  {
+   "id": "h6a",
+   "titulo": {
+    "pt": "Tags que dizem o que é cada parte",
+    "en": "Tags that say what each part is"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "HTML moderno tem tags para as grandes partes da página. Elas não mudam a aparência, mas dizem o PAPEL de cada parte.",
+      "en": "Modern HTML has tags for the big parts of a page. They don’t change the look, but they state each part’s ROLE."
+     },
+     "codigo": "<header>logo e título</header>\n<nav>menu</nav>\n<main>\n  <section>\n    <h2>Resumo</h2>\n  </section>\n  <article>uma notícia</article>\n</main>\n<aside>observações</aside>\n<footer>fonte dos dados</footer>"
+    },
+    {
+     "texto": {
+      "pt": "header: topo. nav: navegação. main: o conteúdo principal (um por página). section: uma seção com título. article: algo que faz sentido sozinho (um post, um cartão). aside: complemento. footer: rodapé.",
+      "en": "header: top. nav: navigation. main: the main content (one per page). section: a section with a heading. article: something that stands on its own (a post, a card). aside: a side note. footer: bottom."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Por que não é só enfeite",
+      "en": "Why it isn’t just decoration"
+     },
+     "texto": {
+      "pt": "Por que importa: leitores de tela pulam direto para o main ou o nav; buscadores entendem a página; e quem lê o código entende na hora o que é cada bloco. Um relatório feito só de <div> é uma caixa de sapatos sem etiquetas.",
+      "en": "Why it matters: screen readers jump straight to main or nav; search engines understand the page; and anyone reading the code instantly knows what each block is. A report made only of <div> is a shoebox with no labels."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h6a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O conteúdo principal da página vai em…",
+      "en": "The page’s main content goes in…"
+     },
+     "opcoes": [
+      "<main>",
+      "<body>",
+      "<section>",
+      "<header>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "main marca o conteúdo principal; deve haver um só.",
+      "en": "main marks the main content; there should be only one."
+     }
+    },
+    {
+     "id": "h6a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "\"Fonte: IBGE, 2026\" no fim do relatório combina com…",
+      "en": "\"Source: IBGE, 2026\" at the end of the report fits…"
+     },
+     "opcoes": [
+      "<header>",
+      "<nav>",
+      "<footer>",
+      "<aside>"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "Créditos e fontes costumam ir no rodapé.",
+      "en": "Credits and sources usually go in the footer."
+     }
+    },
+    {
+     "id": "h6a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O menu com links para as seções é um…",
+      "en": "The menu with links to sections is a…"
+     },
+     "opcoes": [
+      "<nav>",
+      "<menu-bar>",
+      "<header>",
+      "<links>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "nav = navegação.",
+      "en": "nav = navigation."
+     }
+    },
+    {
+     "id": "h6a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Tags semânticas mudam a aparência da página?",
+      "en": "Do semantic tags change how the page looks?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim, cada uma tem um estilo forte",
+       "en": "Yes, each has a strong style"
+      },
+      {
+       "pt": "Quase nada: elas dizem o papel, o visual é do CSS",
+       "en": "Hardly: they state the role; looks are CSS’s job"
+      },
+      {
+       "pt": "Só no celular",
+       "en": "Only on phones"
+      },
+      {
+       "pt": "Só se tiverem id",
+       "en": "Only if they have an id"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Elas são para significado. A aparência continua no CSS.",
+      "en": "They are about meaning. Looks remain in CSS."
+     }
+    },
+    {
+     "id": "h6a.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte uma seção com título",
+      "en": "Build a section with a heading"
+     },
+     "blocos": [
+      "<section>",
+      "<h2>Vendas</h2>",
+      "<p>Subiram.</p>",
+      "</section>"
+     ],
+     "extras": [
+      "<main>",
+      "</div>"
+     ],
+     "explicacao": {
+      "pt": "section agrupa um tema; normalmente começa com um título.",
+      "en": "section groups a topic; it usually starts with a heading."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h6b",
+   "titulo": {
+    "pt": "div, span, bloco e linha",
+    "en": "div, span, block and inline"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<div> e <span> não significam nada: são caixas neutras para agrupar e estilizar. div é de BLOCO (ocupa a linha inteira, empilha). span é de LINHA (fica no meio do texto).",
+      "en": "<div> and <span> mean nothing: they are neutral boxes for grouping and styling. div is BLOCK (takes the whole line, stacks). span is INLINE (sits inside text)."
+     },
+     "codigo": "<div style=\"background:#f4c20d\">um bloco</div>\n<div style=\"background:#9ec5ff\">outro bloco</div>\n<p>Meta: <span style=\"background:#f4c20d\">batida</span> em março.</p>",
+     "previa": "<div style=\"background:#f4c20d\">um bloco</div>\n<div style=\"background:#9ec5ff\">outro bloco</div>\n<p>Meta: <span style=\"background:#f4c20d\">batida</span> em março.</p>"
+    },
+    {
+     "texto": {
+      "pt": "Elementos de bloco: div, p, h1–h6, ul, table, section... Elementos de linha: span, a, strong, em, img, code... Um bloco começa em linha nova; uma linha flui com o texto.",
+      "en": "Block elements: div, p, h1–h6, ul, table, section... Inline elements: span, a, strong, em, img, code... A block starts on a new line; an inline element flows with the text."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Quando usar div",
+      "en": "When to use div"
+     },
+     "texto": {
+      "pt": "Regra prática: se existe uma tag com significado (p, section, nav, button), use ela. div e span são para quando nenhuma serve, quase sempre por causa do CSS.",
+      "en": "Rule of thumb: if a tag with meaning exists (p, section, nav, button), use it. div and span are for when none fits, almost always for CSS reasons."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h6b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para pintar UMA palavra no meio de uma frase, você usa…",
+      "en": "To color ONE word in the middle of a sentence, you use…"
+     },
+     "opcoes": [
+      "<div>",
+      "<span>",
+      "<section>",
+      "<p>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "span é de linha: não quebra o texto.",
+      "en": "span is inline: it doesn’t break the text."
+     }
+    },
+    {
+     "id": "h6b.2",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<div>A</div><div>B</div>",
+     "opcoes": [
+      {
+       "pt": "A e B na mesma linha",
+       "en": "A and B on the same line"
+      },
+      {
+       "pt": "A e B em linhas separadas",
+       "en": "A and B on separate lines"
+      },
+      {
+       "pt": "Só A",
+       "en": "Only A"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "div é de bloco: cada um começa numa linha nova.",
+      "en": "div is block: each starts on a new line."
+     }
+    },
+    {
+     "id": "h6b.3",
+     "tipo": "escolha",
+     "pergunta": "tela",
+     "codigo": "<span>A</span><span>B</span>",
+     "opcoes": [
+      {
+       "pt": "A e B na mesma linha",
+       "en": "A and B on the same line"
+      },
+      {
+       "pt": "A e B em linhas separadas",
+       "en": "A and B on separate lines"
+      },
+      {
+       "pt": "Só B",
+       "en": "Only B"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "span é de linha: ficam lado a lado.",
+      "en": "span is inline: they sit side by side."
+     }
+    },
+    {
+     "id": "h6b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destes é de LINHA?",
+      "en": "Which of these is INLINE?"
+     },
+     "opcoes": [
+      "<p>",
+      "<a>",
+      "<ul>",
+      "<section>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Links ficam no meio do texto.",
+      "en": "Links sit inside text."
+     }
+    },
+    {
+     "id": "h6b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual é a caixa neutra de BLOCO? (só o nome)",
+      "en": "What is the neutral BLOCK box? (just the name)"
+     },
+     "resposta": "div",
+     "explicacao": {
+      "pt": "div = division.",
+      "en": "div = division."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh06",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Esqueleto de relatório",
+   "en": "Report skeleton"
+  },
+  "enunciado": {
+   "pt": "Monte: um <header> com um <h1>, um <main> com duas <section> (cada uma com um <h2>) e um <footer> com a fonte dos dados.",
+   "en": "Build: a <header> with an <h1>, a <main> with two <section> (each with an <h2>) and a <footer> with the data source."
+  },
+  "inicial": "<!-- header, main com 2 sections, footer -->\n",
+  "solucao": "<header>\n  <h1>Relatório de vendas</h1>\n</header>\n<main>\n  <section>\n    <h2>Resumo</h2>\n    <p>Vendas subiram 12%.</p>\n  </section>\n  <section>\n    <h2>Detalhes</h2>\n    <p>Sudeste lidera.</p>\n  </section>\n</main>\n<footer>Fonte: sistema de vendas</footer>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Um <h1> dentro do <header>",
+     "en": "An <h1> inside the <header>"
+    },
+    "sel": "header h1"
+   },
+   {
+    "descricao": {
+     "pt": "Duas <section> dentro do <main>",
+     "en": "Two <section> inside the <main>"
+    },
+    "sel": "main > section",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "Cada seção tem um <h2>",
+     "en": "Each section has an <h2>"
+    },
+    "sel": "main section h2",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "Existe um <footer>",
+     "en": "There is a <footer>"
+    },
+    "sel": "footer"
+   }
+  ]
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Números e contas",
+  "en": "Numbers and math"
+ },
+ "descricao": {
+  "pt": "Operações, arredondamento e formatação",
+  "en": "Operations, rounding and formatting"
+ },
+ "licoes": [
+  {
+   "id": "j4a",
+   "titulo": {
+    "pt": "Operações",
+    "en": "Operations"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "+ - * / fazem o óbvio. % é o RESTO da divisão: 7 % 2 dá 1 (ímpar), 8 % 2 dá 0 (par). ** é potência: 2 ** 3 = 8. A ordem é a da matemática: * e / antes de + e -; use parênteses para mudar.",
+      "en": "+ - * / do the obvious. % is the REMAINDER: 7 % 2 gives 1 (odd), 8 % 2 gives 0 (even). ** is power: 2 ** 3 = 8. The order is math’s: * and / before + and -; use parentheses to change it."
+     },
+     "codigo": "console.log(2 + 3 * 4);     // 14\nconsole.log((2 + 3) * 4);   // 20\nconsole.log(10 % 3);        // 1"
+    },
+    {
+     "titulo": {
+      "pt": "A conta do relatório",
+      "en": "The report formula"
+     },
+     "texto": {
+      "pt": "Variação percentual, a conta mais comum de relatório: (novo - antigo) / antigo * 100. De 80 para 100: (100 - 80) / 80 * 100 = 25%.",
+      "en": "Percent change, the most common report calculation: (new - old) / old * 100. From 80 to 100: (100 - 80) / 80 * 100 = 25%."
+     },
+     "codigo": "const antes = 80, agora = 100;\nconsole.log((agora - antes) / antes * 100);   // 25"
+    },
+    {
+     "texto": {
+      "pt": "Dividir por zero não trava: dá Infinity. 0 / 0 dá NaN. E NaN contamina: qualquer conta com NaN dá NaN. Se um total aparece como NaN, algum valor não era número.",
+      "en": "Dividing by zero doesn’t crash: it gives Infinity. 0 / 0 gives NaN. And NaN spreads: any math with NaN gives NaN. If a total shows NaN, some value wasn’t a number."
+     },
+     "codigo": "console.log(5 / 0);           // Infinity\nconsole.log(10 + Number(\"x\")); // NaN"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j4a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(2 + 3 * 4);",
+     "resposta": "14",
+     "explicacao": {
+      "pt": "Multiplicação primeiro: 3 * 4 = 12, mais 2.",
+      "en": "Multiplication first: 3 * 4 = 12, plus 2."
+     }
+    },
+    {
+     "id": "j4a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(7 % 2);",
+     "resposta": "1",
+     "explicacao": {
+      "pt": "7 dividido por 2 dá 3 e sobra 1.",
+      "en": "7 divided by 2 is 3 remainder 1."
+     }
+    },
+    {
+     "id": "j4a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const antes = 100;\nconst agora = 150;\nconsole.log((agora - antes) / antes * 100);",
+     "resposta": "50",
+     "explicacao": {
+      "pt": "(150 - 100) / 100 * 100 = 50.",
+      "en": "(150 - 100) / 100 * 100 = 50."
+     }
+    },
+    {
+     "id": "j4a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(100 + Number(\"abc\"));",
+     "opcoes": [
+      "NaN",
+      "0",
+      "100",
+      "undefined"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Number(\"abc\") é NaN, e NaN contamina a soma.",
+      "en": "Number(\"abc\") is NaN, and NaN spreads through the sum."
+     }
+    },
+    {
+     "id": "j4a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(2 ** 3);",
+     "resposta": "8",
+     "explicacao": {
+      "pt": "2 elevado a 3.",
+      "en": "2 to the power of 3."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j4b",
+   "titulo": {
+    "pt": "Arredondar e formatar",
+    "en": "Rounding and formatting"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O computador guarda decimais em binário, então 0.1 + 0.2 dá 0.30000000000000004. Não é bug do JS: acontece no Excel e no Python também. Por isso se ARREDONDA na hora de mostrar.",
+      "en": "Computers store decimals in binary, so 0.1 + 0.2 gives 0.30000000000000004. It’s not a JS bug: it happens in Excel and Python too. That’s why you ROUND when displaying."
+     },
+     "codigo": "console.log(0.1 + 0.2);   // 0.30000000000000004"
+    },
+    {
+     "texto": {
+      "pt": "Math.round arredonda para o inteiro mais próximo; Math.floor para baixo; Math.ceil para cima. toFixed(2) devolve um TEXTO com 2 casas: (3.14159).toFixed(2) dá \"3.14\".",
+      "en": "Math.round rounds to the nearest whole; Math.floor down; Math.ceil up. toFixed(2) returns TEXT with 2 decimals: (3.14159).toFixed(2) gives \"3.14\"."
+     },
+     "codigo": "console.log(Math.round(2.5));        // 3\nconsole.log(Math.floor(2.9));        // 2\nconsole.log((0.1 + 0.2).toFixed(2)); // 0.30"
+    },
+    {
+     "texto": {
+      "pt": "Para mostrar no padrão brasileiro, use toLocaleString(\"pt-BR\"): 1234.5 vira \"1.234,5\". Com opções, vira dinheiro ou porcentagem. Também Math.max e Math.min acham o maior e o menor.",
+      "en": "To display in Brazilian format, use toLocaleString(\"pt-BR\"): 1234.5 becomes \"1.234,5\". With options, it becomes money or a percentage. Also, Math.max and Math.min find the largest and smallest."
+     },
+     "codigo": "const v = 1234.5;\nconsole.log(v.toLocaleString(\"pt-BR\"));   // 1.234,5\nconsole.log(v.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }));\n// R$ 1.234,50\nconsole.log(Math.max(3, 9, 4));   // 9"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j4b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(Math.round(2.5));",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "Math.round(2.5) arredonda para cima.",
+      "en": "Math.round(2.5) rounds up."
+     }
+    },
+    {
+     "id": "j4b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(Math.floor(2.9));",
+     "resposta": "2",
+     "explicacao": {
+      "pt": "floor sempre para baixo.",
+      "en": "floor always rounds down."
+     }
+    },
+    {
+     "id": "j4b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log((12.3456).toFixed(2));",
+     "resposta": "12.35",
+     "explicacao": {
+      "pt": "toFixed(2) arredonda para duas casas.",
+      "en": "toFixed(2) rounds to two decimals."
+     }
+    },
+    {
+     "id": "j4b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log((1234.5).toLocaleString(\"pt-BR\"));",
+     "opcoes": [
+      "1.234,5",
+      "1234.5",
+      "1,234.5",
+      "1234,5"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "pt-BR: ponto de milhar, vírgula decimal.",
+      "en": "pt-BR: dot for thousands, comma for decimals."
+     }
+    },
+    {
+     "id": "j4b.5",
+     "tipo": "escolha",
+     "pergunta": "tp",
+     "codigo": "(3.14159).toFixed(2)",
+     "opcoes": [
+      "number",
+      "string",
+      "boolean",
+      "object"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "toFixed devolve texto pronto para exibir.",
+      "en": "toFixed returns display-ready text."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj04",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Crescimento do mês",
+   "en": "Month-over-month growth"
+  },
+  "enunciado": {
+   "pt": "As vendas foram de 840 em fevereiro para 1050 em março. Mostre a variação percentual com uma casa decimal e o símbolo %. Saída esperada:\nCrescimento: 25.0%",
+   "en": "Sales went from 840 in February to 1050 in March. Log the percent change with one decimal and the % sign. Expected output:\nCrescimento: 25.0%"
+  },
+  "inicial": "const fev = 840;\nconst mar = 1050;\n",
+  "solucao": "const fev = 840;\nconst mar = 1050;\nconst pct = (mar - fev) / fev * 100;\nconsole.log(`Crescimento: ${pct.toFixed(1)}%`);\n",
+  "saida": "Crescimento: 25.0%"
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Olá, console",
+  "en": "Hello, console"
+ },
+ "descricao": {
+  "pt": "Onde o JavaScript fala com você",
+  "en": "Where JavaScript talks to you"
+ },
+ "licoes": [
+  {
+   "id": "j1a",
+   "titulo": {
+    "pt": "O que é JavaScript",
+    "en": "What JavaScript is"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "A linguagem que age",
+      "en": "The language that acts"
+     },
+     "texto": {
+      "pt": "HTML diz o que existe na página. CSS diz como parece. JavaScript diz o que ACONTECE: filtrar uma tabela, desenhar um gráfico, calcular um total, reagir a um clique.",
+      "en": "HTML says what’s on the page. CSS says how it looks. JavaScript says what HAPPENS: filtering a table, drawing a chart, computing a total, reacting to a click."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A primeira ferramenta é console.log: ela escreve no CONSOLE, a área de mensagens do navegador (F12 > Console). Nada aparece na página; é um bloco de notas para quem programa.",
+      "en": "The first tool is console.log: it writes to the CONSOLE, the browser’s message area (F12 > Console). Nothing shows on the page; it’s a notepad for whoever is programming."
+     },
+     "codigo": "console.log(\"Olá, relatório!\");\nconsole.log(42);"
+    },
+    {
+     "texto": {
+      "pt": "Textos (strings) vão entre aspas: \"assim\", 'assim' ou `assim`. Números vão sem aspas. Cada instrução costuma terminar com ponto e vírgula; e o código roda de cima para baixo, uma linha por vez.",
+      "en": "Text (strings) goes in quotes: \"like this\", 'like this' or `like this`. Numbers go without quotes. Each statement usually ends with a semicolon; and code runs top to bottom, one line at a time."
+     },
+     "codigo": "console.log(\"primeiro\");\nconsole.log(\"segundo\");\nconsole.log(10 + 5);"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j1a.1",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"Oi\");",
+     "opcoes": [
+      "Oi",
+      "\"Oi\"",
+      "console.log",
+      "nada"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "As aspas só marcam o texto; não aparecem.",
+      "en": "Quotes only mark the text; they don’t show."
+     }
+    },
+    {
+     "id": "j1a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(10 + 5);",
+     "resposta": "15",
+     "explicacao": {
+      "pt": "Sem aspas, 10 + 5 é uma conta.",
+      "en": "Without quotes, 10 + 5 is a sum."
+     }
+    },
+    {
+     "id": "j1a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"10 + 5\");",
+     "resposta": "10 + 5",
+     "explicacao": {
+      "pt": "Entre aspas, é só texto.",
+      "en": "In quotes, it’s just text."
+     }
+    },
+    {
+     "id": "j1a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde aparece o console.log?",
+      "en": "Where does console.log show up?"
+     },
+     "opcoes": [
+      {
+       "pt": "Na página",
+       "en": "On the page"
+      },
+      {
+       "pt": "No console do navegador (F12)",
+       "en": "In the browser console (F12)"
+      },
+      {
+       "pt": "Na barra de título",
+       "en": "In the title bar"
+      },
+      {
+       "pt": "Numa janela de alerta",
+       "en": "In an alert box"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O console é das ferramentas do desenvolvedor.",
+      "en": "The console is part of the developer tools."
+     }
+    },
+    {
+     "id": "j1a.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que escreve Olá no console",
+      "en": "Build the line that logs Olá"
+     },
+     "blocos": [
+      "console",
+      ".log(",
+      "\"Olá\"",
+      ");"
+     ],
+     "extras": [
+      "print(",
+      "echo"
+     ],
+     "explicacao": {
+      "pt": "console.log(\"Olá\");",
+      "en": "console.log(\"Olá\");"
+     }
+    }
+   ]
+  },
+  {
+   "id": "j1b",
+   "titulo": {
+    "pt": "Vários valores, comentários e erros",
+    "en": "Several values, comments and errors"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "console.log aceita vários valores separados por vírgula e os escreve com um espaço entre eles.",
+      "en": "console.log takes several values separated by commas and writes them with a space between."
+     },
+     "codigo": "console.log(\"Total:\", 120);\n// Total: 120"
+    },
+    {
+     "texto": {
+      "pt": "// começa um comentário de uma linha; /* ... */ comenta um trecho. O computador ignora; é recado para pessoas. Relatórios gerados costumam ter comentários dizendo de onde vêm os dados.",
+      "en": "// starts a one-line comment; /* ... */ comments a block. The computer ignores it; it’s a note for people. Generated reports often have comments saying where the data comes from."
+     },
+     "codigo": "// Dados exportados do sistema em 10/03\n/* Este trecho\n   calcula o total */\nconsole.log(1 + 1);"
+    },
+    {
+     "titulo": {
+      "pt": "Erros são pistas",
+      "en": "Errors are clues"
+     },
+     "texto": {
+      "pt": "Quando algo dá errado, o console mostra um ERRO em vermelho, com o tipo e a linha. Ler a mensagem é metade da solução. Exemplo: ReferenceError: totl is not defined = você usou um nome que não existe (digitou errado?).",
+      "en": "When something goes wrong, the console shows a red ERROR, with the type and the line. Reading the message is half the fix. Example: ReferenceError: totl is not defined = you used a name that doesn’t exist (a typo?)."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j1b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"Total:\", 120);",
+     "resposta": "Total: 120",
+     "explicacao": {
+      "pt": "Os valores saem separados por um espaço.",
+      "en": "Values come out separated by a space."
+     }
+    },
+    {
+     "id": "j1b.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"A\");\n// console.log(\"B\");",
+     "opcoes": [
+      "A",
+      "A B",
+      "B",
+      "nada"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A segunda linha é um comentário: não roda.",
+      "en": "The second line is a comment: it doesn’t run."
+     }
+    },
+    {
+     "id": "j1b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "\"ReferenceError: totl is not defined\" quer dizer…",
+      "en": "\"ReferenceError: totl is not defined\" means…"
+     },
+     "opcoes": [
+      {
+       "pt": "o nome totl não existe (erro de digitação?)",
+       "en": "the name totl doesn’t exist (a typo?)"
+      },
+      {
+       "pt": "a internet caiu",
+       "en": "the internet is down"
+      },
+      {
+       "pt": "o número é grande demais",
+       "en": "the number is too big"
+      },
+      {
+       "pt": "falta CSS",
+       "en": "CSS is missing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Nome não definido: procure onde ele devia ter sido criado.",
+      "en": "Name not defined: look for where it should have been created."
+     }
+    },
+    {
+     "id": "j1b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(1 + 2);\nconsole.log(2 * 2);",
+     "resposta": "3\n4",
+     "explicacao": {
+      "pt": "Cada console.log escreve uma linha.",
+      "en": "Each console.log writes one line."
+     }
+    },
+    {
+     "id": "j1b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ Comentário de uma linha\nconsole.___(\"ok\");",
+     "lacunas": [
+      "//",
+      "log"
+     ],
+     "extras": [
+      "#",
+      "print"
+     ],
+     "explicacao": {
+      "pt": "// comenta; console.log escreve.",
+      "en": "// comments; console.log writes."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj01",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Primeiro relatório no console",
+   "en": "First report in the console"
+  },
+  "enunciado": {
+   "pt": "Escreva no console exatamente estas duas linhas:\nRelatório de março\nTotal: 500\n(use console.log; o total pode ser uma conta: 200 + 300)",
+   "en": "Log exactly these two lines:\nRelatório de março\nTotal: 500\n(use console.log; the total can be a sum: 200 + 300)"
+  },
+  "inicial": "// escreva aqui\n",
+  "solucao": "console.log(\"Relatório de março\");\nconsole.log(\"Total:\", 200 + 300);\n",
+  "saida": "Relatório de março\nTotal: 500"
+ }
+}

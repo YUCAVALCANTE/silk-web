@@ -1,0 +1,344 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Links e imagens",
+  "en": "Links and images"
+ },
+ "descricao": {
+  "pt": "Ligar páginas e mostrar figuras",
+  "en": "Linking pages and showing pictures"
+ },
+ "licoes": [
+  {
+   "id": "h3a",
+   "titulo": {
+    "pt": "Links",
+    "en": "Links"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O link é a tag <a> (de \"anchor\", âncora). O destino fica no atributo href. O texto entre as tags é o que a pessoa clica.",
+      "en": "A link is the <a> tag (\"anchor\"). The destination goes in the href attribute. The text between the tags is what people click."
+     },
+     "codigo": "<a href=\"https://example.com\">Site de exemplo</a>",
+     "previa": "<a href=\"https://example.com\">Site de exemplo</a>"
+    },
+    {
+     "titulo": {
+      "pt": "Caminhos absolutos e relativos",
+      "en": "Absolute and relative paths"
+     },
+     "texto": {
+      "pt": "Caminho ABSOLUTO: o endereço completo, com https://. Caminho RELATIVO: a partir de onde a página está. \"vendas.html\" é um arquivo na mesma pasta; \"dados/vendas.html\" está na pasta dados; \"../index.html\" sobe uma pasta.",
+      "en": "ABSOLUTE path: the full address, with https://. RELATIVE path: from where the page is. \"vendas.html\" is a file in the same folder; \"dados/vendas.html\" is in the dados folder; \"../index.html\" goes up one folder."
+     },
+     "codigo": "<a href=\"vendas.html\">Mesma pasta</a>\n<a href=\"dados/vendas.html\">Pasta dados</a>\n<a href=\"../index.html\">Uma pasta acima</a>"
+    },
+    {
+     "texto": {
+      "pt": "target=\"_blank\" abre em outra aba. href=\"#resumo\" pula para o elemento com id=\"resumo\" na mesma página: é assim que relatórios longos fazem um sumário clicável. mailto: abre o e-mail.",
+      "en": "target=\"_blank\" opens a new tab. href=\"#resumo\" jumps to the element with id=\"resumo\" on the same page: that’s how long reports make a clickable table of contents. mailto: opens email."
+     },
+     "codigo": "<a href=\"#resumo\">Ir para o resumo</a>\n<h2 id=\"resumo\">Resumo</h2>\n<a href=\"mailto:time@empresa.com\">Fale conosco</a>",
+     "previa": "<a href=\"#resumo\">Ir para o resumo</a>\n<h2 id=\"resumo\">Resumo</h2>\n<a href=\"mailto:time@empresa.com\">Fale conosco</a>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h3a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual atributo guarda o destino do link?",
+      "en": "Which attribute holds the link destination?"
+     },
+     "opcoes": [
+      "src",
+      "href",
+      "link",
+      "alt"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "href = hypertext reference. src é usado em imagens e scripts.",
+      "en": "href = hypertext reference. src is used for images and scripts."
+     }
+    },
+    {
+     "id": "h3a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório está em /relatorios/2026/marco.html. Para onde leva href=\"abril.html\"?",
+      "en": "The report is at /relatorios/2026/marco.html. Where does href=\"abril.html\" go?"
+     },
+     "opcoes": [
+      "/abril.html",
+      "/relatorios/abril.html",
+      "/relatorios/2026/abril.html",
+      "https://abril.html"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "Caminho relativo: mesma pasta da página atual.",
+      "en": "Relative path: same folder as the current page."
+     }
+    },
+    {
+     "id": "h3a.3",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<a ___=\"#graficos\">Ver gráficos</a>\n<h2 ___=\"graficos\">Gráficos</h2>",
+     "lacunas": [
+      "href",
+      "id"
+     ],
+     "extras": [
+      "src",
+      "name"
+     ],
+     "explicacao": {
+      "pt": "O link aponta para #graficos; o destino tem id=\"graficos\".",
+      "en": "The link points to #graficos; the target has id=\"graficos\"."
+     }
+    },
+    {
+     "id": "h3a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para abrir o link numa nova aba:",
+      "en": "To open the link in a new tab:"
+     },
+     "opcoes": [
+      "target=\"_blank\"",
+      "href=\"_new\"",
+      "new=\"tab\"",
+      "open=\"aba\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "target=\"_blank\" pede uma nova aba ou janela.",
+      "en": "target=\"_blank\" asks for a new tab or window."
+     }
+    },
+    {
+     "id": "h3a.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte um link para dados.html com o texto \"Dados\"",
+      "en": "Build a link to dados.html with the text \"Dados\""
+     },
+     "blocos": [
+      "<a",
+      "href=\"dados.html\">",
+      "Dados",
+      "</a>"
+     ],
+     "extras": [
+      "src=\"dados.html\">",
+      "</link>"
+     ],
+     "explicacao": {
+      "pt": "<a href=\"destino\">texto</a>",
+      "en": "<a href=\"destination\">text</a>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "h3b",
+   "titulo": {
+    "pt": "Imagens",
+    "en": "Images"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "A imagem é a tag vazia <img>. O arquivo vem do atributo src; o atributo alt descreve a imagem em palavras.",
+      "en": "An image is the void tag <img>. The file comes from the src attribute; the alt attribute describes the image in words."
+     },
+     "codigo": "<img src=\"grafico-vendas.png\" alt=\"Vendas subiram 12% em março\">"
+    },
+    {
+     "titulo": {
+      "pt": "O alt importa",
+      "en": "Alt matters"
+     },
+     "texto": {
+      "pt": "O alt é lido por leitores de tela, aparece quando a imagem não carrega e ajuda buscadores. Num relatório, o alt de um gráfico deve dizer a CONCLUSÃO (\"vendas subiram 12%\"), não \"gráfico\". Imagem só decorativa: alt=\"\" (vazio), para o leitor de tela pular.",
+      "en": "Alt is read by screen readers, shows when the image fails to load and helps search engines. In a report, a chart’s alt should state the CONCLUSION (\"sales rose 12%\"), not \"chart\". Purely decorative image: alt=\"\" (empty), so screen readers skip it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "width e height reservam o espaço da imagem antes de ela carregar, e a página não \"pula\". Também dá para colocar a imagem dentro do próprio HTML, como texto (data:image/png;base64,...): é por isso que alguns relatórios exportados são arquivos enormes de um só arquivo.",
+      "en": "width and height reserve the image’s space before it loads, so the page doesn’t \"jump\". You can also put the image inside the HTML itself, as text (data:image/png;base64,...): that’s why some exported reports are huge single files."
+     },
+     "codigo": "<img src=\"logo.png\" alt=\"Logo da empresa\" width=\"120\" height=\"40\">"
+    },
+    {
+     "texto": {
+      "pt": "<figure> agrupa uma imagem (ou gráfico, ou tabela) com a legenda <figcaption>.",
+      "en": "<figure> groups an image (or chart, or table) with its caption <figcaption>."
+     },
+     "codigo": "<figure>\n  <img src=\"mapa.png\" alt=\"Sudeste concentra 60% das vendas\">\n  <figcaption>Vendas por região, março</figcaption>\n</figure>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h3b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual atributo diz QUAL arquivo de imagem mostrar?",
+      "en": "Which attribute says WHICH image file to show?"
+     },
+     "opcoes": [
+      "href",
+      "src",
+      "alt",
+      "file"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "src = source, a origem do arquivo.",
+      "en": "src = source, where the file comes from."
+     }
+    },
+    {
+     "id": "h3b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Melhor alt para o gráfico de vendas de um relatório:",
+      "en": "Best alt for a sales chart in a report:"
+     },
+     "opcoes": [
+      {
+       "pt": "\"gráfico\"",
+       "en": "\"chart\""
+      },
+      {
+       "pt": "\"imagem1.png\"",
+       "en": "\"image1.png\""
+      },
+      {
+       "pt": "\"Vendas cresceram 12% de fevereiro para março\"",
+       "en": "\"Sales grew 12% from February to March\""
+      },
+      {
+       "pt": "Deixar sem alt",
+       "en": "Leave out alt"
+      }
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "O alt deve transmitir a informação que a imagem passa.",
+      "en": "Alt should convey the information the image carries."
+     }
+    },
+    {
+     "id": "h3b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "<img> precisa de </img>?",
+      "en": "Does <img> need </img>?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim, sempre",
+       "en": "Yes, always"
+      },
+      {
+       "pt": "Não: é um elemento vazio",
+       "en": "No: it’s a void element"
+      },
+      {
+       "pt": "Só se tiver alt",
+       "en": "Only if it has alt"
+      },
+      {
+       "pt": "Só no Chrome",
+       "en": "Only in Chrome"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "img não tem conteúdo; tudo vai nos atributos.",
+      "en": "img has no content; everything goes in attributes."
+     }
+    },
+    {
+     "id": "h3b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual tag dá a legenda de uma <figure>? (só o nome)",
+      "en": "Which tag gives a <figure> its caption? (just the name)"
+     },
+     "resposta": "figcaption",
+     "explicacao": {
+      "pt": "figure + figcaption: figura e legenda.",
+      "en": "figure + figcaption: figure and caption."
+     }
+    },
+    {
+     "id": "h3b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<img ___=\"logo.png\" ___=\"Logo da Acme\">",
+     "lacunas": [
+      "src",
+      "alt"
+     ],
+     "extras": [
+      "href",
+      "title"
+     ],
+     "explicacao": {
+      "pt": "src é o arquivo; alt é a descrição.",
+      "en": "src is the file; alt is the description."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh03",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Sumário clicável",
+   "en": "Clickable contents"
+  },
+  "enunciado": {
+   "pt": "Faça um link com o texto \"Ver conclusão\" que leve para um título <h2 id=\"conclusao\">Conclusão</h2> na mesma página.",
+   "en": "Make a link with the text \"Ver conclusão\" that jumps to an <h2 id=\"conclusao\">Conclusão</h2> heading on the same page."
+  },
+  "inicial": "<a>...</a>\n\n<p>Muito texto...</p>\n\n<h2>...</h2>\n",
+  "solucao": "<a href=\"#conclusao\">Ver conclusão</a>\n\n<p>Muito texto...</p>\n\n<h2 id=\"conclusao\">Conclusão</h2>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Existe um link com o texto \"Ver conclusão\"",
+     "en": "There is a link with the text \"Ver conclusão\""
+    },
+    "sel": "a",
+    "texto": "Ver conclusão"
+   },
+   {
+    "descricao": {
+     "pt": "O link aponta para #conclusao",
+     "en": "The link points to #conclusao"
+    },
+    "sel": "a",
+    "attr": {
+     "href": "#conclusao"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Existe um <h2> com id=\"conclusao\"",
+     "en": "There is an <h2> with id=\"conclusao\""
+    },
+    "sel": "h2#conclusao"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "mundos": [
+  "01-o-que-e-a-web.json",
+  "02-texto.json",
+  "03-links-e-imagens.json",
+  "04-listas.json",
+  "05-a-pagina-inteira.json",
+  "06-estrutura-semantica.json",
+  "07-tabelas.json",
+  "08-formularios.json",
+  "09-css-seletores.json",
+  "10-cores-e-cascata.json",
+  "11-modelo-de-caixa.json",
+  "12-texto-e-unidades.json",
+  "13-flexbox.json",
+  "14-grid.json",
+  "15-responsivo-e-posicao.json",
+  "16-graficos-svg.json",
+  "17-lendo-um-relatorio.json",
+  "18-ferramentas-do-navegador.json",
+  "19-imprimir-compartilhar-proteger.json"
+ ]
+}

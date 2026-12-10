@@ -1,0 +1,381 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Ferramentas do navegador",
+  "en": "Browser dev tools"
+ },
+ "descricao": {
+  "pt": "Inspecionar, investigar e testar sem medo",
+  "en": "Inspect, investigate and test without fear"
+ },
+ "licoes": [
+  {
+   "id": "h18a",
+   "titulo": {
+    "pt": "Inspecionar elemento",
+    "en": "Inspect element"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Clique com o botão direito em qualquer coisa da página e escolha \"Inspecionar\" (ou aperte F12). Abre o painel de ferramentas do desenvolvedor, com a aba Elementos: o HTML VIVO da página, já montado.",
+      "en": "Right-click anything on the page and choose \"Inspect\" (or press F12). The developer tools panel opens, with the Elements tab: the page’s LIVE HTML, already built."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Riscado = perdeu",
+      "en": "Crossed out = lost"
+     },
+     "texto": {
+      "pt": "Ao lado, o painel Estilos mostra todas as regras que valem para aquele elemento, da mais forte para a mais fraca. Declarações RISCADAS perderam a briga da cascata. É o jeito mais rápido de descobrir \"por que esta cor está assim\".",
+      "en": "Next to it, the Styles panel shows every rule that applies to that element, strongest first. CROSSED-OUT declarations lost the cascade fight. It’s the fastest way to find out \"why is this color like this\"."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A aba Computado (Computed) mostra o valor FINAL de cada propriedade e o desenho do modelo de caixa (margem, borda, padding, conteúdo) com os números. Dá para editar qualquer coisa ali para testar: tudo volta ao normal quando você recarrega. Você não estraga nada.",
+      "en": "The Computed tab shows each property’s FINAL value and a drawing of the box model (margin, border, padding, content) with numbers. You can edit anything there to try things out: it all resets when you reload. You can’t break anything."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Código-fonte × Elementos",
+      "en": "Source vs Elements"
+     },
+     "texto": {
+      "pt": "Código-fonte (Ctrl+U) é o arquivo que chegou. Elementos (F12) é a página DEPOIS que o JavaScript mexeu. Se um gráfico foi desenhado por script, ele aparece em Elementos, mas não no código-fonte.",
+      "en": "Source (Ctrl+U) is the file that arrived. Elements (F12) is the page AFTER JavaScript changed it. If a chart was drawn by a script, it shows in Elements but not in the source."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h18a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No painel Estilos, uma declaração riscada significa…",
+      "en": "In the Styles panel, a crossed-out declaration means…"
+     },
+     "opcoes": [
+      {
+       "pt": "um erro de digitação",
+       "en": "a typo"
+      },
+      {
+       "pt": "ela perdeu para outra regra mais forte",
+       "en": "it lost to a stronger rule"
+      },
+      {
+       "pt": "ela foi apagada do arquivo",
+       "en": "it was deleted from the file"
+      },
+      {
+       "pt": "ela só vale no celular",
+       "en": "it only applies on phones"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Riscado = vencido na cascata (ou propriedade inválida, com um aviso).",
+      "en": "Crossed out = beaten in the cascade (or an invalid property, with a warning)."
+     }
+    },
+    {
+     "id": "h18a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Você mudou uma cor pelo F12. Recarregou a página. A cor…",
+      "en": "You changed a color through F12. You reloaded the page. The color…"
+     },
+     "opcoes": [
+      {
+       "pt": "continua mudada para todos",
+       "en": "stays changed for everyone"
+      },
+      {
+       "pt": "volta ao original",
+       "en": "goes back to the original"
+      },
+      {
+       "pt": "some",
+       "en": "disappears"
+      },
+      {
+       "pt": "fica mudada só para você, para sempre",
+       "en": "stays changed only for you, forever"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "As mudanças no F12 são só um teste local.",
+      "en": "F12 changes are just a local test."
+     }
+    },
+    {
+     "id": "h18a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um gráfico desenhado por JavaScript aparece onde?",
+      "en": "Where does a chart drawn by JavaScript show up?"
+     },
+     "opcoes": [
+      {
+       "pt": "No código-fonte (Ctrl+U)",
+       "en": "In the source (Ctrl+U)"
+      },
+      {
+       "pt": "Na aba Elementos (F12)",
+       "en": "In the Elements tab (F12)"
+      },
+      {
+       "pt": "Nos dois",
+       "en": "In both"
+      },
+      {
+       "pt": "Em nenhum",
+       "en": "In neither"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Elementos mostra o resultado depois do script.",
+      "en": "Elements shows the result after the script ran."
+     }
+    },
+    {
+     "id": "h18a.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual tecla abre as ferramentas do desenvolvedor?",
+      "en": "Which key opens the developer tools?"
+     },
+     "resposta": "F12",
+     "explicacao": {
+      "pt": "F12, ou botão direito > Inspecionar.",
+      "en": "F12, or right-click > Inspect."
+     }
+    },
+    {
+     "id": "h18a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde ver o valor FINAL de margin de um elemento?",
+      "en": "Where do you see an element’s FINAL margin value?"
+     },
+     "opcoes": [
+      {
+       "pt": "Aba Computado",
+       "en": "Computed tab"
+      },
+      {
+       "pt": "Código-fonte",
+       "en": "Source"
+      },
+      {
+       "pt": "Barra de endereço",
+       "en": "Address bar"
+      },
+      {
+       "pt": "Título da aba",
+       "en": "Tab title"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Computado mostra os valores calculados e o desenho da caixa.",
+      "en": "Computed shows calculated values and the box drawing."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h18b",
+   "titulo": {
+    "pt": "Console e rede",
+    "en": "Console and network"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "A aba Console mostra erros em vermelho: um gráfico que não aparece quase sempre deixa uma mensagem ali (por exemplo, uma biblioteca que não carregou). É também onde você pode digitar JavaScript, como vai aprender na outra trilha.",
+      "en": "The Console tab shows errors in red: a chart that doesn’t show almost always leaves a message there (for example, a library that failed to load). It’s also where you can type JavaScript, as you’ll learn in the other trail."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A aba Rede (Network) lista tudo que a página baixou: o HTML, CSS, scripts, imagens, fontes. Se um relatório \"não funciona sem internet\", é ali que você vê o que ele vai buscar lá fora (uma fonte do Google, uma biblioteca de um CDN...).",
+      "en": "The Network tab lists everything the page downloaded: HTML, CSS, scripts, images, fonts. If a report \"doesn’t work offline\", that’s where you see what it fetches from outside (a Google font, a library from a CDN...)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para ver no celular: o modo de dispositivo (ícone de celular no topo do F12, ou Ctrl+Shift+M) mostra a página em tamanhos de tela diferentes. Ótimo para testar as media queries.",
+      "en": "To see it on a phone: device mode (the phone icon at the top of F12, or Ctrl+Shift+M) shows the page at different screen sizes. Great for testing media queries."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h18b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O gráfico do relatório não aparece. Primeira aba a olhar:",
+      "en": "The report chart doesn’t show. First tab to check:"
+     },
+     "opcoes": [
+      "Console",
+      "Rede",
+      "Elementos",
+      "Aplicativo"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Erros de JavaScript aparecem no Console.",
+      "en": "JavaScript errors show up in the Console."
+     }
+    },
+    {
+     "id": "h18b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório depende de alguma coisa da internet? Onde descobrir:",
+      "en": "Does the report depend on anything online? Where to find out:"
+     },
+     "opcoes": [
+      "Rede (Network)",
+      "Estilos",
+      "Computado",
+      "Fontes do sistema"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Rede lista cada arquivo baixado e de onde veio.",
+      "en": "Network lists every downloaded file and where it came from."
+     }
+    },
+    {
+     "id": "h18b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para ver a página como num celular sem ter um celular:",
+      "en": "To see the page as on a phone without a phone:"
+     },
+     "opcoes": [
+      {
+       "pt": "Modo de dispositivo do F12",
+       "en": "F12 device mode"
+      },
+      {
+       "pt": "Diminuir o zoom",
+       "en": "Zoom out"
+      },
+      {
+       "pt": "Imprimir",
+       "en": "Print"
+      },
+      {
+       "pt": "Ctrl+U",
+       "en": "Ctrl+U"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Ctrl+Shift+M dentro do F12.",
+      "en": "Ctrl+Shift+M inside F12."
+     }
+    },
+    {
+     "id": "h18b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um erro vermelho no Console diz \"Plotly is not defined\". Provável causa:",
+      "en": "A red Console error says \"Plotly is not defined\". Likely cause:"
+     },
+     "opcoes": [
+      {
+       "pt": "a biblioteca Plotly não carregou (ex.: sem internet)",
+       "en": "the Plotly library didn’t load (e.g. offline)"
+      },
+      {
+       "pt": "falta CSS",
+       "en": "missing CSS"
+      },
+      {
+       "pt": "a tabela está errada",
+       "en": "the table is wrong"
+      },
+      {
+       "pt": "o charset",
+       "en": "the charset"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "\"não está definido\" = o script que cria aquilo não rodou ou não chegou.",
+      "en": "\"not defined\" = the script that creates it didn’t run or didn’t arrive."
+     }
+    },
+    {
+     "id": "h18b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Atalho para ver o código-fonte da página (só as teclas, como Ctrl+X)",
+      "en": "Shortcut to view the page source (just the keys, like Ctrl+X)"
+     },
+     "resposta": "Ctrl+U",
+     "explicacao": {
+      "pt": "Ctrl+U (Cmd+Option+U no Mac).",
+      "en": "Ctrl+U (Cmd+Option+U on a Mac)."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh18",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Quem está ganhando?",
+   "en": "Who’s winning?"
+  },
+  "enunciado": {
+   "pt": "O total devia ficar vermelho (#d62828), mas uma regra mais específica está ganhando. Descubra qual e conserte SEM usar !important (dica: deixe o seletor do vermelho tão específico quanto o outro, e depois dele).",
+   "en": "The total should be red (#d62828), but a more specific rule is winning. Find which one and fix it WITHOUT using !important (hint: make the red selector as specific as the other one, and put it after)."
+  },
+  "inicial": "<style>\n  #relatorio .valor { color: #111111; }\n  .total { color: #d62828; }\n</style>\n<div id=\"relatorio\">\n  <p class=\"valor\">Sul: 120</p>\n  <p class=\"valor total\">Total: 105</p>\n</div>\n",
+  "solucao": "<style>\n  #relatorio .valor { color: #111111; }\n  #relatorio .total { color: #d62828; }\n</style>\n<div id=\"relatorio\">\n  <p class=\"valor\">Sul: 120</p>\n  <p class=\"valor total\">Total: 105</p>\n</div>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "O total está vermelho",
+     "en": "The total is red"
+    },
+    "sel": ".total",
+    "css": {
+     "color": "#d62828"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Os outros valores continuam pretos",
+     "en": "The other values stay black"
+    },
+    "sel": ".valor:not(.total)",
+    "css": {
+     "color": "#111111"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Sem !important",
+     "en": "No !important"
+    },
+    "sel": "style",
+    "texto": "!important",
+    "nao": true
+   }
+  ]
+ }
+}

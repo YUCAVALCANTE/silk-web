@@ -1,0 +1,346 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Formulários",
+  "en": "Forms"
+ },
+ "descricao": {
+  "pt": "Campos, rótulos e botões",
+  "en": "Fields, labels and buttons"
+ },
+ "licoes": [
+  {
+   "id": "h8a",
+   "titulo": {
+    "pt": "Campos e rótulos",
+    "en": "Fields and labels"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<input> é um campo; o atributo type diz o tipo: text, number, email, date, checkbox, radio, password... <label> é o rótulo. Ligue os dois: o for do label é igual ao id do input.",
+      "en": "<input> is a field; the type attribute says which kind: text, number, email, date, checkbox, radio, password... <label> is the label. Link them: the label’s for matches the input’s id."
+     },
+     "codigo": "<label for=\"nome\">Nome</label>\n<input id=\"nome\" type=\"text\">\n\n<label for=\"data\">Data</label>\n<input id=\"data\" type=\"date\">",
+     "previa": "<label for=\"nome\">Nome</label>\n<input id=\"nome\" type=\"text\">\n\n<label for=\"data\">Data</label>\n<input id=\"data\" type=\"date\">"
+    },
+    {
+     "titulo": {
+      "pt": "Por que ligar o label",
+      "en": "Why link the label"
+     },
+     "texto": {
+      "pt": "Com o label ligado, clicar no texto foca o campo, e o leitor de tela anuncia \"Nome, campo de texto\". Um placeholder (texto cinza dentro do campo) NÃO substitui o label: ele some quando a pessoa digita.",
+      "en": "With the label linked, clicking the text focuses the field, and screen readers announce \"Nome, text field\". A placeholder (grey text inside the field) does NOT replace a label: it disappears when you type."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Atributos úteis: required (obrigatório), min/max (números e datas), value (valor inicial), checked (caixa já marcada), name (o nome que vai junto quando o formulário é enviado).",
+      "en": "Useful attributes: required, min/max (numbers and dates), value (initial value), checked (box already ticked), name (the name sent along when the form is submitted)."
+     },
+     "codigo": "<label><input type=\"checkbox\" checked> Incluir impostos</label>\n<br>\n<label for=\"q\">Quantidade</label>\n<input id=\"q\" type=\"number\" min=\"1\" max=\"10\" value=\"1\" required>",
+     "previa": "<label><input type=\"checkbox\" checked> Incluir impostos</label>\n<br>\n<label for=\"q\">Quantidade</label>\n<input id=\"q\" type=\"number\" min=\"1\" max=\"10\" value=\"1\" required>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h8a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual type mostra um calendário para escolher a data?",
+      "en": "Which type shows a calendar to pick a date?"
+     },
+     "opcoes": [
+      "type=\"text\"",
+      "type=\"date\"",
+      "type=\"calendar\"",
+      "type=\"time\""
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "type=\"date\" pede uma data.",
+      "en": "type=\"date\" asks for a date."
+     }
+    },
+    {
+     "id": "h8a.2",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<label ___=\"email\">E-mail</label>\n<input ___=\"email\" type=\"email\">",
+     "lacunas": [
+      "for",
+      "id"
+     ],
+     "extras": [
+      "name",
+      "href"
+     ],
+     "explicacao": {
+      "pt": "O for do label aponta para o id do campo.",
+      "en": "The label’s for points to the field’s id."
+     }
+    },
+    {
+     "id": "h8a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um placeholder substitui o label?",
+      "en": "Does a placeholder replace a label?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim",
+       "en": "Yes"
+      },
+      {
+       "pt": "Não: ele some ao digitar e nem todo leitor de tela lê",
+       "en": "No: it disappears as you type and not every screen reader reads it"
+      },
+      {
+       "pt": "Só em celular",
+       "en": "Only on phones"
+      },
+      {
+       "pt": "Só se for required",
+       "en": "Only if required"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O label continua necessário.",
+      "en": "The label is still needed."
+     }
+    },
+    {
+     "id": "h8a.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que atributo torna um campo obrigatório? (só o nome)",
+      "en": "Which attribute makes a field mandatory? (just the name)"
+     },
+     "resposta": "required",
+     "explicacao": {
+      "pt": "<input required>.",
+      "en": "<input required>."
+     }
+    },
+    {
+     "id": "h8a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para escolher UMA opção entre várias, com bolinhas:",
+      "en": "To pick ONE option among several, with round buttons:"
+     },
+     "opcoes": [
+      "type=\"checkbox\"",
+      "type=\"radio\"",
+      "type=\"select\"",
+      "type=\"option\""
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "radio: só um do grupo (mesmo name) fica marcado.",
+      "en": "radio: only one in the group (same name) stays checked."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h8b",
+   "titulo": {
+    "pt": "Listas de opções, textos longos e botões",
+    "en": "Option lists, long text and buttons"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "<select> com <option> cria uma lista suspensa. <textarea> é um campo de várias linhas. <button> é um botão.",
+      "en": "<select> with <option> makes a dropdown. <textarea> is a multi-line field. <button> is a button."
+     },
+     "codigo": "<label for=\"reg\">Região</label>\n<select id=\"reg\">\n  <option>Sul</option>\n  <option selected>Sudeste</option>\n</select>\n<br><br>\n<label for=\"obs\">Observações</label><br>\n<textarea id=\"obs\" rows=\"3\"></textarea>\n<br>\n<button type=\"button\">Filtrar</button>",
+     "previa": "<label for=\"reg\">Região</label>\n<select id=\"reg\">\n  <option>Sul</option>\n  <option selected>Sudeste</option>\n</select>\n<br><br>\n<label for=\"obs\">Observações</label><br>\n<textarea id=\"obs\" rows=\"3\"></textarea>\n<br>\n<button type=\"button\">Filtrar</button>"
+    },
+    {
+     "texto": {
+      "pt": "<form> agrupa os campos e diz para onde enviar (action) e como (method). Num relatório estático não há para onde enviar: os filtros são feitos pelo JavaScript, ali mesmo na página.",
+      "en": "<form> groups fields and says where to send them (action) and how (method). In a static report there’s nowhere to send: filters are handled by JavaScript, right on the page."
+     },
+     "codigo": "<form action=\"/buscar\" method=\"get\">\n  <label for=\"b\">Buscar</label>\n  <input id=\"b\" name=\"q\">\n  <button>Buscar</button>\n</form>"
+    },
+    {
+     "titulo": {
+      "pt": "Botão ou link?",
+      "en": "Button or link?"
+     },
+     "texto": {
+      "pt": "Use <button> para ações e <a> para ir a outro lugar. Um botão dentro de <form> envia o formulário por padrão; type=\"button\" evita isso. Nunca faça um \"botão\" com <div>: ele não recebe foco do teclado.",
+      "en": "Use <button> for actions and <a> to go somewhere. A button inside a <form> submits it by default; type=\"button\" prevents that. Never make a \"button\" from a <div>: it can’t get keyboard focus."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h8b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para uma lista suspensa de regiões:",
+      "en": "For a dropdown of regions:"
+     },
+     "opcoes": [
+      "<select> + <option>",
+      "<ul> + <li>",
+      "<input type=\"list\">",
+      "<dl>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "select abre a lista; cada opção é um option.",
+      "en": "select opens the list; each choice is an option."
+     }
+    },
+    {
+     "id": "h8b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "\"Exportar PDF\" que roda um script na página deve ser…",
+      "en": "\"Export PDF\" that runs a script on the page should be…"
+     },
+     "opcoes": [
+      "<a>",
+      "<button>",
+      "<div>",
+      "<span>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Ação é botão. Link é para navegar.",
+      "en": "An action is a button. A link is for navigating."
+     }
+    },
+    {
+     "id": "h8b.3",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual tag cria um campo de texto de várias linhas? (só o nome)",
+      "en": "Which tag creates a multi-line text field? (just the name)"
+     },
+     "resposta": "textarea",
+     "explicacao": {
+      "pt": "<textarea rows=\"4\"></textarea>.",
+      "en": "<textarea rows=\"4\"></textarea>."
+     }
+    },
+    {
+     "id": "h8b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um <button> dentro de <form>, sem type, ao ser clicado…",
+      "en": "A <button> inside a <form>, with no type, when clicked…"
+     },
+     "opcoes": [
+      {
+       "pt": "não faz nada",
+       "en": "does nothing"
+      },
+      {
+       "pt": "envia o formulário",
+       "en": "submits the form"
+      },
+      {
+       "pt": "apaga os campos",
+       "en": "clears the fields"
+      },
+      {
+       "pt": "abre uma nova aba",
+       "en": "opens a new tab"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O padrão é type=\"submit\". Use type=\"button\" para não enviar.",
+      "en": "The default is type=\"submit\". Use type=\"button\" to avoid submitting."
+     }
+    },
+    {
+     "id": "h8b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte uma lista suspensa com duas opções",
+      "en": "Build a dropdown with two options"
+     },
+     "blocos": [
+      "<select>",
+      "<option>Sul</option>",
+      "<option>Norte</option>",
+      "</select>"
+     ],
+     "extras": [
+      "<li>",
+      "<ul>"
+     ],
+     "explicacao": {
+      "pt": "select por fora, option por dentro.",
+      "en": "select outside, option inside."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh08",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Formulário de filtro",
+   "en": "Filter form"
+  },
+  "enunciado": {
+   "pt": "Crie um formulário com: um campo de data com label \"Início\" ligado pelo for/id, uma lista suspensa de região com pelo menos 2 opções e um botão \"Filtrar\".",
+   "en": "Create a form with: a date field with a label \"Início\" linked by for/id, a region dropdown with at least 2 options and a \"Filtrar\" button."
+  },
+  "inicial": "<form>\n  \n</form>\n",
+  "solucao": "<form>\n  <label for=\"ini\">Início</label>\n  <input id=\"ini\" type=\"date\">\n  <label for=\"reg\">Região</label>\n  <select id=\"reg\">\n    <option>Sul</option>\n    <option>Norte</option>\n  </select>\n  <button type=\"button\">Filtrar</button>\n</form>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Existe um campo de data",
+     "en": "There is a date field"
+    },
+    "sel": "form input[type=date]"
+   },
+   {
+    "descricao": {
+     "pt": "Existe um label \"Início\"",
+     "en": "There is a label \"Início\""
+    },
+    "sel": "label",
+    "texto": "Início"
+   },
+   {
+    "descricao": {
+     "pt": "O campo de data está ligado a um label (for = id)",
+     "en": "The date field is linked to a label (for = id)"
+    },
+    "sel": "form input[type=date]",
+    "rotulado": true
+   },
+   {
+    "descricao": {
+     "pt": "Uma lista suspensa com 2 ou mais opções",
+     "en": "A dropdown with 2 or more options"
+    },
+    "sel": "form select option",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "Um botão \"Filtrar\"",
+     "en": "A \"Filtrar\" button"
+    },
+    "sel": "form button",
+    "texto": "Filtrar"
+   }
+  ]
+ }
+}

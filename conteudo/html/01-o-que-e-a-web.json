@@ -1,0 +1,411 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "O que é a web",
+  "en": "What the web is"
+ },
+ "descricao": {
+  "pt": "Navegador, HTML, CSS e JavaScript: quem faz o quê",
+  "en": "Browser, HTML, CSS and JavaScript: who does what"
+ },
+ "licoes": [
+  {
+   "id": "h1a",
+   "titulo": {
+    "pt": "Três linguagens, três papéis",
+    "en": "Three languages, three jobs"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Toda página que você abre é um arquivo de texto. O navegador lê esse texto e desenha a página na tela.\n\nEsse texto mistura três linguagens, cada uma com um papel:",
+      "en": "Every page you open is a text file. The browser reads that text and draws the page on screen.\n\nThat text mixes three languages, each with a job:"
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Estrutura, aparência, comportamento",
+      "en": "Structure, look, behaviour"
+     },
+     "texto": {
+      "pt": "HTML diz O QUE existe: um título, um parágrafo, uma tabela.\nCSS diz COMO fica: cor, tamanho, posição.\nJavaScript diz O QUE ACONTECE: clicar, filtrar, calcular.",
+      "en": "HTML says WHAT exists: a heading, a paragraph, a table.\nCSS says HOW it looks: color, size, position.\nJavaScript says WHAT HAPPENS: clicking, filtering, calculating."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um relatório em HTML é a mesma coisa: o HTML guarda o texto e os números, o CSS deixa bonito e, às vezes, um JavaScript faz os gráficos e os filtros. Entender as três partes é o que permite ler e consertar um relatório, em vez de só torcer para ele funcionar.",
+      "en": "An HTML report is the same thing: HTML holds the text and numbers, CSS makes it look good and sometimes JavaScript draws the charts and filters. Understanding the three parts is what lets you read and fix a report, instead of just hoping it works."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Veja com seus olhos",
+      "en": "See it yourself"
+     },
+     "texto": {
+      "pt": "Abra qualquer site e aperte Ctrl+U (ou Cmd+Option+U no Mac): aparece o código-fonte, o texto que o navegador recebeu. A gente vai aprender a ler isso.",
+      "en": "Open any website and press Ctrl+U (or Cmd+Option+U on a Mac): you see the source code, the text the browser received. We will learn to read it."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h1a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linguagem cuida da aparência (cores, tamanhos)?",
+      "en": "Which language handles the look (colors, sizes)?"
+     },
+     "opcoes": [
+      {
+       "pt": "HTML",
+       "en": "HTML"
+      },
+      {
+       "pt": "CSS",
+       "en": "CSS"
+      },
+      {
+       "pt": "JavaScript",
+       "en": "JavaScript"
+      },
+      {
+       "pt": "O navegador",
+       "en": "The browser"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "CSS cuida da aparência: cores, tamanhos, espaços e posições.",
+      "en": "CSS handles the look: colors, sizes, spacing and positions."
+     }
+    },
+    {
+     "id": "h1a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linguagem diz que existe uma tabela na página?",
+      "en": "Which language says there is a table on the page?"
+     },
+     "opcoes": [
+      {
+       "pt": "HTML",
+       "en": "HTML"
+      },
+      {
+       "pt": "CSS",
+       "en": "CSS"
+      },
+      {
+       "pt": "JavaScript",
+       "en": "JavaScript"
+      },
+      {
+       "pt": "Python",
+       "en": "Python"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A estrutura (o que existe na página) é papel do HTML.",
+      "en": "Structure (what exists on the page) is HTML’s job."
+     }
+    },
+    {
+     "id": "h1a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um botão que filtra a tabela quando você clica depende de…",
+      "en": "A button that filters the table when clicked depends on…"
+     },
+     "opcoes": [
+      {
+       "pt": "HTML",
+       "en": "HTML"
+      },
+      {
+       "pt": "CSS",
+       "en": "CSS"
+      },
+      {
+       "pt": "JavaScript",
+       "en": "JavaScript"
+      },
+      {
+       "pt": "do servidor, sempre",
+       "en": "the server, always"
+      }
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "Reagir a cliques e mudar a página é comportamento: JavaScript.",
+      "en": "Reacting to clicks and changing the page is behaviour: JavaScript."
+     }
+    },
+    {
+     "id": "h1a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que o navegador recebe quando abre uma página?",
+      "en": "What does the browser receive when it opens a page?"
+     },
+     "opcoes": [
+      {
+       "pt": "Uma imagem pronta da página",
+       "en": "A finished picture of the page"
+      },
+      {
+       "pt": "Texto (código) que ele interpreta e desenha",
+       "en": "Text (code) that it reads and draws"
+      },
+      {
+       "pt": "Um programa instalado",
+       "en": "An installed program"
+      },
+      {
+       "pt": "Uma planilha",
+       "en": "A spreadsheet"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "A página chega como texto: HTML, CSS e JavaScript. Quem desenha é o navegador.",
+      "en": "The page arrives as text: HTML, CSS and JavaScript. The browser does the drawing."
+     }
+    },
+    {
+     "id": "h1a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um arquivo relatorio.html aberto no computador, sem internet…",
+      "en": "A report.html file opened on your computer, offline…"
+     },
+     "opcoes": [
+      {
+       "pt": "não abre nunca",
+       "en": "never opens"
+      },
+      {
+       "pt": "abre: o navegador lê o arquivo direto do disco",
+       "en": "opens: the browser reads the file straight from disk"
+      },
+      {
+       "pt": "só abre no Excel",
+       "en": "only opens in Excel"
+      },
+      {
+       "pt": "precisa de um servidor",
+       "en": "needs a server"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "HTML é só texto. O navegador abre o arquivo do disco. O que vier de fora (fontes, bibliotecas) é que precisa de internet.",
+      "en": "HTML is just text. The browser opens the file from disk. Only things that come from outside (fonts, libraries) need the internet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h1b",
+   "titulo": {
+    "pt": "Tags e elementos",
+    "en": "Tags and elements"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "HTML marca o texto com TAGS: palavras entre < e >. Quase toda tag abre e fecha; a que fecha tem uma barra.",
+      "en": "HTML marks up text with TAGS: words between < and >. Almost every tag opens and closes; the closing one has a slash."
+     },
+     "codigo": "<p>Olá, mundo!</p>",
+     "previa": "<p>Olá, mundo!</p>"
+    },
+    {
+     "texto": {
+      "pt": "Tag de abertura + conteúdo + tag de fechamento = um ELEMENTO. O <p> acima é um elemento parágrafo.\n\nElementos podem ficar uns dentro dos outros (aninhados). O que abriu por último fecha primeiro, como caixas dentro de caixas.",
+      "en": "Opening tag + content + closing tag = an ELEMENT. The <p> above is a paragraph element.\n\nElements can sit inside each other (nested). The last one opened closes first, like boxes inside boxes."
+     },
+     "codigo": "<p>Vendas <strong>subiram</strong> 12%</p>",
+     "previa": "<p>Vendas <strong>subiram</strong> 12%</p>"
+    },
+    {
+     "titulo": {
+      "pt": "Tags que não fecham",
+      "en": "Tags that don’t close"
+     },
+     "texto": {
+      "pt": "Algumas tags não têm conteúdo e por isso não fecham: <br> (quebra de linha), <img> (imagem), <hr> (linha), <input> (campo). São os elementos VAZIOS.",
+      "en": "Some tags have no content, so they don’t close: <br> (line break), <img> (image), <hr> (rule), <input> (field). These are VOID elements."
+     },
+     "codigo": "Linha 1<br>Linha 2<hr>",
+     "previa": "Linha 1<br>Linha 2<hr>"
+    },
+    {
+     "texto": {
+      "pt": "As tags podem ter ATRIBUTOS: informações extras dentro da tag de abertura, no formato nome=\"valor\".",
+      "en": "Tags can have ATTRIBUTES: extra information inside the opening tag, as name=\"value\"."
+     },
+     "codigo": "<p title=\"Dica ao passar o mouse\">Passe o mouse aqui</p>",
+     "previa": "<p title=\"Dica ao passar o mouse\">Passe o mouse aqui</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h1b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual é a tag que FECHA um parágrafo?",
+      "en": "Which tag CLOSES a paragraph?"
+     },
+     "opcoes": [
+      "<p>",
+      "</p>",
+      "<p/>",
+      "<\\p>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "A tag de fechamento repete o nome com uma barra antes: </p>.",
+      "en": "The closing tag repeats the name with a slash before it: </p>."
+     }
+    },
+    {
+     "id": "h1b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destas linhas está aninhada do jeito certo?",
+      "en": "Which line is nested correctly?"
+     },
+     "opcoes": [
+      "<p><strong>Oi</p></strong>",
+      "<p><strong>Oi</strong></p>",
+      "<strong><p>Oi</strong></p>",
+      "<p>Oi<strong></p>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O que abriu por último (strong) fecha primeiro.",
+      "en": "The last one opened (strong) closes first."
+     }
+    },
+    {
+     "id": "h1b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destas tags é vazia (não fecha)?",
+      "en": "Which of these tags is void (doesn’t close)?"
+     },
+     "opcoes": [
+      "<p>",
+      "<strong>",
+      "<br>",
+      "<h1>"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "<br> só quebra a linha; não tem conteúdo, então não tem </br>.",
+      "en": "<br> just breaks the line; it has no content, so there is no </br>."
+     }
+    },
+    {
+     "id": "h1b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No código, o que é title?",
+      "en": "In the code, what is title?"
+     },
+     "codigo": "<p title=\"ajuda\">Texto</p>",
+     "opcoes": [
+      {
+       "pt": "Uma tag",
+       "en": "A tag"
+      },
+      {
+       "pt": "Um atributo",
+       "en": "An attribute"
+      },
+      {
+       "pt": "Um elemento",
+       "en": "An element"
+      },
+      {
+       "pt": "Um comentário",
+       "en": "A comment"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "title=\"...\" fica dentro da tag de abertura: é um atributo do <p>.",
+      "en": "title=\"...\" sits inside the opening tag: it is an attribute of the <p>."
+     }
+    },
+    {
+     "id": "h1b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte um parágrafo com a palavra \"lucro\" em negrito",
+      "en": "Build a paragraph with the word \"lucro\" in bold"
+     },
+     "blocos": [
+      "<p>",
+      "Alta no",
+      "<strong>",
+      "lucro",
+      "</strong>",
+      "</p>"
+     ],
+     "extras": [
+      "</p>",
+      "<br>"
+     ],
+     "explicacao": {
+      "pt": "Abre o p, escreve, abre e fecha o strong, e só depois fecha o p.",
+      "en": "Open the p, write, open and close the strong, and only then close the p."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh01",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Seu primeiro elemento",
+   "en": "Your first element"
+  },
+  "enunciado": {
+   "pt": "Escreva um parágrafo (<p>) que diga \"Meu primeiro HTML\" e deixe a palavra \"primeiro\" em negrito com <strong>.",
+   "en": "Write a paragraph (<p>) that says \"Meu primeiro HTML\" and make the word \"primeiro\" bold with <strong>."
+  },
+  "inicial": "<!-- escreva aqui -->\n",
+  "solucao": "<p>Meu <strong>primeiro</strong> HTML</p>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Existe um parágrafo <p>",
+     "en": "There is a paragraph <p>"
+    },
+    "sel": "p"
+   },
+   {
+    "descricao": {
+     "pt": "O parágrafo diz \"Meu primeiro HTML\"",
+     "en": "The paragraph says \"Meu primeiro HTML\""
+    },
+    "sel": "p",
+    "texto": "Meu primeiro HTML"
+   },
+   {
+    "descricao": {
+     "pt": "\"primeiro\" está dentro de <strong>, no parágrafo",
+     "en": "\"primeiro\" is inside <strong>, in the paragraph"
+    },
+    "sel": "p strong",
+    "texto": "primeiro"
+   }
+  ]
+ }
+}

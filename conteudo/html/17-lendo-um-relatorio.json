@@ -1,0 +1,395 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Lendo um relatório HTML",
+  "en": "Reading an HTML report"
+ },
+ "descricao": {
+  "pt": "Anatomia dos relatórios gerados por ferramentas",
+  "en": "Anatomy of tool-generated reports"
+ },
+ "licoes": [
+  {
+   "id": "h17a",
+   "titulo": {
+    "pt": "Um relatório por dentro",
+    "en": "A report from the inside"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Este é um relatório típico, do jeito que o pandas, o Jupyter ou outras ferramentas geram (encurtado). Parece muito, mas você já conhece cada pedaço.",
+      "en": "This is a typical report, the way pandas, Jupyter or other tools generate it (shortened). It looks like a lot, but you already know every piece."
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vendas - março</title>\n  <style>\n    body { font-family: Arial, sans-serif; }\n    .dataframe td { text-align: right; }\n    #T_a1b2_row1_col1 { background-color: #f8d7da; }\n  </style>\n</head>\n<body>\n  <h1>Vendas - março</h1>\n  <h2>Por região</h2>\n  <table class=\"dataframe\">\n    <thead><tr><th></th><th>vendas</th></tr></thead>\n    <tbody>\n      <tr><th>Sul</th><td id=\"T_a1b2_row0_col1\">120</td></tr>\n      <tr><th>Norte</th><td id=\"T_a1b2_row1_col1\">-15</td></tr>\n    </tbody>\n  </table>\n  <script>\n    const dados = {\"x\": [\"Sul\", \"Norte\"], \"y\": [120, -15]};\n  </script>\n</body>\n</html>"
+    },
+    {
+     "titulo": {
+      "pt": "Por onde começar",
+      "en": "Where to start"
+     },
+     "texto": {
+      "pt": "Roteiro de leitura:\n1. <title> e os <h1>/<h2>: o sumário. Do que é o relatório?\n2. As <table>: onde estão os números. Leia thead (o que é cada coluna) e os th de cada linha.\n3. Os <script>: muitas vezes os DADOS dos gráficos estão ali, em JSON.\n4. O <style>: só quando precisar entender uma cor ou um layout.",
+      "en": "Reading plan:\n1. <title> and the <h1>/<h2>: the outline. What is the report about?\n2. The <table>s: where the numbers are. Read thead (what each column is) and each row’s th.\n3. The <script>s: chart DATA is often there, as JSON.\n4. The <style>: only when you need to understand a color or layout."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Use Ctrl+F no código-fonte (Ctrl+U) para pular direto: procure \"<table\", \"<h2\", \"const \" ou um número que você viu na tela. Arquivos de 5 MB têm quase tudo em CSS e bibliotecas; o conteúdo de verdade é pequeno.",
+      "en": "Use Ctrl+F in the source (Ctrl+U) to jump straight there: search \"<table\", \"<h2\", \"const \" or a number you saw on screen. 5 MB files are mostly CSS and libraries; the real content is small."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h17a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No relatório do cartão, de que é o relatório?",
+      "en": "In the card’s report, what is it about?"
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vendas - março</title>\n  <style>\n    body { font-family: Arial, sans-serif; }\n    .dataframe td { text-align: right; }\n    #T_a1b2_row1_col1 { background-color: #f8d7da; }\n  </style>\n</head>\n<body>\n  <h1>Vendas - março</h1>\n  <h2>Por região</h2>\n  <table class=\"dataframe\">\n    <thead><tr><th></th><th>vendas</th></tr></thead>\n    <tbody>\n      <tr><th>Sul</th><td id=\"T_a1b2_row0_col1\">120</td></tr>\n      <tr><th>Norte</th><td id=\"T_a1b2_row1_col1\">-15</td></tr>\n    </tbody>\n  </table>\n  <script>\n    const dados = {\"x\": [\"Sul\", \"Norte\"], \"y\": [120, -15]};\n  </script>\n</body>\n</html>",
+     "opcoes": [
+      {
+       "pt": "Vendas de março",
+       "en": "March sales"
+      },
+      {
+       "pt": "Custos",
+       "en": "Costs"
+      },
+      {
+       "pt": "Clientes",
+       "en": "Customers"
+      },
+      {
+       "pt": "Não dá para saber",
+       "en": "Can’t tell"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "<title> e <h1> dizem: \"Vendas - março\".",
+      "en": "<title> and <h1> say: \"Vendas - março\"."
+     }
+    },
+    {
+     "id": "h17a.2",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual é o valor de vendas do Norte nesse relatório?",
+      "en": "What is the Norte sales value in that report?"
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vendas - março</title>\n  <style>\n    body { font-family: Arial, sans-serif; }\n    .dataframe td { text-align: right; }\n    #T_a1b2_row1_col1 { background-color: #f8d7da; }\n  </style>\n</head>\n<body>\n  <h1>Vendas - março</h1>\n  <h2>Por região</h2>\n  <table class=\"dataframe\">\n    <thead><tr><th></th><th>vendas</th></tr></thead>\n    <tbody>\n      <tr><th>Sul</th><td id=\"T_a1b2_row0_col1\">120</td></tr>\n      <tr><th>Norte</th><td id=\"T_a1b2_row1_col1\">-15</td></tr>\n    </tbody>\n  </table>\n  <script>\n    const dados = {\"x\": [\"Sul\", \"Norte\"], \"y\": [120, -15]};\n  </script>\n</body>\n</html>",
+     "resposta": "-15",
+     "explicacao": {
+      "pt": "Linha com th Norte, coluna vendas: -15.",
+      "en": "Row with th Norte, vendas column: -15."
+     }
+    },
+    {
+     "id": "h17a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde estão os dados que um gráfico usaria?",
+      "en": "Where is the data a chart would use?"
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vendas - março</title>\n  <style>\n    body { font-family: Arial, sans-serif; }\n    .dataframe td { text-align: right; }\n    #T_a1b2_row1_col1 { background-color: #f8d7da; }\n  </style>\n</head>\n<body>\n  <h1>Vendas - março</h1>\n  <h2>Por região</h2>\n  <table class=\"dataframe\">\n    <thead><tr><th></th><th>vendas</th></tr></thead>\n    <tbody>\n      <tr><th>Sul</th><td id=\"T_a1b2_row0_col1\">120</td></tr>\n      <tr><th>Norte</th><td id=\"T_a1b2_row1_col1\">-15</td></tr>\n    </tbody>\n  </table>\n  <script>\n    const dados = {\"x\": [\"Sul\", \"Norte\"], \"y\": [120, -15]};\n  </script>\n</body>\n</html>",
+     "opcoes": [
+      {
+       "pt": "No <style>",
+       "en": "In the <style>"
+      },
+      {
+       "pt": "No <script>, em const dados",
+       "en": "In the <script>, in const dados"
+      },
+      {
+       "pt": "No <title>",
+       "en": "In the <title>"
+      },
+      {
+       "pt": "Em lugar nenhum",
+       "en": "Nowhere"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Os gráficos costumam ler um objeto JSON dentro de um script.",
+      "en": "Charts usually read a JSON object inside a script."
+     }
+    },
+    {
+     "id": "h17a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Por que a célula do Norte aparece rosada?",
+      "en": "Why does the Norte cell look pink?"
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Vendas - março</title>\n  <style>\n    body { font-family: Arial, sans-serif; }\n    .dataframe td { text-align: right; }\n    #T_a1b2_row1_col1 { background-color: #f8d7da; }\n  </style>\n</head>\n<body>\n  <h1>Vendas - março</h1>\n  <h2>Por região</h2>\n  <table class=\"dataframe\">\n    <thead><tr><th></th><th>vendas</th></tr></thead>\n    <tbody>\n      <tr><th>Sul</th><td id=\"T_a1b2_row0_col1\">120</td></tr>\n      <tr><th>Norte</th><td id=\"T_a1b2_row1_col1\">-15</td></tr>\n    </tbody>\n  </table>\n  <script>\n    const dados = {\"x\": [\"Sul\", \"Norte\"], \"y\": [120, -15]};\n  </script>\n</body>\n</html>",
+     "opcoes": [
+      {
+       "pt": "Por causa do valor negativo, direto no HTML",
+       "en": "Because of the negative value, directly in HTML"
+      },
+      {
+       "pt": "Uma regra de CSS pinta o id daquela célula",
+       "en": "A CSS rule paints that cell’s id"
+      },
+      {
+       "pt": "O navegador pinta negativos",
+       "en": "The browser paints negatives"
+      },
+      {
+       "pt": "É uma imagem",
+       "en": "It’s an image"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "#T_a1b2_row1_col1 { background-color: ... } mira exatamente aquela célula.",
+      "en": "#T_a1b2_row1_col1 { background-color: ... } targets exactly that cell."
+     }
+    },
+    {
+     "id": "h17a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Num relatório de 5 MB, o que costuma ocupar mais espaço?",
+      "en": "In a 5 MB report, what usually takes the most space?"
+     },
+     "opcoes": [
+      {
+       "pt": "O texto do relatório",
+       "en": "The report text"
+      },
+      {
+       "pt": "CSS, bibliotecas de JavaScript e imagens embutidas",
+       "en": "CSS, JavaScript libraries and embedded images"
+      },
+      {
+       "pt": "Os títulos",
+       "en": "The headings"
+      },
+      {
+       "pt": "Os comentários",
+       "en": "The comments"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O conteúdo é pequeno; o peso vem das ferramentas embutidas.",
+      "en": "The content is small; the weight comes from embedded tools."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h17b",
+   "titulo": {
+    "pt": "O que as ferramentas escrevem por você",
+    "en": "What tools write for you"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "pandas: df.to_html() gera <table class=\"dataframe\"> com border=\"1\". O Styler (df.style) gera um <style> com uma regra por célula: #T_xxxx_row3_col2 { ... }. Por isso o \"formato condicional\" vira centenas de linhas de CSS.",
+      "en": "pandas: df.to_html() produces <table class=\"dataframe\"> with border=\"1\". The Styler (df.style) produces a <style> with one rule per cell: #T_xxxx_row3_col2 { ... }. That’s why \"conditional formatting\" becomes hundreds of CSS lines."
+     },
+     "codigo": "<style>\n  #T_9f_row0_col1 { background-color: #fde0dd; }\n  #T_9f_row3_col1 { background-color: #c51b8a; color: #f1f1f1; }\n</style>"
+    },
+    {
+     "texto": {
+      "pt": "Plotly e bibliotecas parecidas: o HTML traz a biblioteca inteira (às vezes 3 MB) num <script> e, no fim, uma chamada com os dados: Plotly.newPlot(\"id\", [{\"x\": [...], \"y\": [...]}]). Os números do gráfico estão ali, legíveis.",
+      "en": "Plotly and similar libraries: the HTML carries the whole library (sometimes 3 MB) in a <script> and, at the end, a call with the data: Plotly.newPlot(\"id\", [{\"x\": [...], \"y\": [...]}]). The chart’s numbers are right there, readable."
+     },
+     "codigo": "<div id=\"graf\"></div>\n<script>\n  Plotly.newPlot(\"graf\", [{\"type\": \"bar\", \"x\": [\"jan\", \"fev\"], \"y\": [10, 12]}]);\n</script>"
+    },
+    {
+     "texto": {
+      "pt": "Excel \"Salvar como página da web\" gera HTML cheio de estilos mso- (Microsoft Office) e tabelas com width fixo. Dá para ler; só ignore o que começa com mso-.\n\nEntender quem gerou o arquivo diz onde procurar e o que é ruído.",
+      "en": "Excel \"Save as web page\" produces HTML full of mso- (Microsoft Office) styles and fixed-width tables. You can read it; just ignore anything starting with mso-.\n\nKnowing what generated the file tells you where to look and what is noise."
+     },
+     "codigo": "<td class=xl65 style=\"mso-number-format:'0\\.0%'\">12,5%</td>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h17b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual ferramenta gerou <table class=\"dataframe\">?",
+      "en": "Which tool produced <table class=\"dataframe\">?"
+     },
+     "opcoes": [
+      "pandas",
+      "Excel",
+      "Word",
+      "o navegador"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "class=\"dataframe\" é a assinatura do df.to_html().",
+      "en": "class=\"dataframe\" is df.to_html()’s signature."
+     }
+    },
+    {
+     "id": "h17b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "#T_9f_row3_col1 aponta para…",
+      "en": "#T_9f_row3_col1 points to…"
+     },
+     "opcoes": [
+      {
+       "pt": "a 4ª linha, 2ª coluna (contando do zero)",
+       "en": "the 4th row, 2nd column (counting from zero)"
+      },
+      {
+       "pt": "a 3ª linha, 1ª coluna",
+       "en": "the 3rd row, 1st column"
+      },
+      {
+       "pt": "a tabela toda",
+       "en": "the whole table"
+      },
+      {
+       "pt": "o título",
+       "en": "the title"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "row3 e col1 contam a partir de zero.",
+      "en": "row3 and col1 count from zero."
+     }
+    },
+    {
+     "id": "h17b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Num HTML do Plotly, os valores do gráfico estão…",
+      "en": "In a Plotly HTML, the chart values are…"
+     },
+     "opcoes": [
+      {
+       "pt": "em uma imagem PNG",
+       "en": "in a PNG image"
+      },
+      {
+       "pt": "em JSON dentro de um <script>",
+       "en": "in JSON inside a <script>"
+      },
+      {
+       "pt": "no CSS",
+       "en": "in the CSS"
+      },
+      {
+       "pt": "em outro arquivo, sempre",
+       "en": "always in another file"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Plotly.newPlot recebe os dados como JSON.",
+      "en": "Plotly.newPlot receives the data as JSON."
+     }
+    },
+    {
+     "id": "h17b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Estilos que começam com que prefixo vêm do Microsoft Office? (sem o hífen)",
+      "en": "Styles starting with which prefix come from Microsoft Office? (without the hyphen)"
+     },
+     "resposta": "mso",
+     "explicacao": {
+      "pt": "mso-number-format, mso-style-parent...",
+      "en": "mso-number-format, mso-style-parent..."
+     }
+    },
+    {
+     "id": "h17b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "A cor de fundo de uma célula do Styler é…",
+      "en": "The background color of a Styler cell is…"
+     },
+     "opcoes": [
+      {
+       "pt": "o dado em si",
+       "en": "the data itself"
+      },
+      {
+       "pt": "só aparência: o dado está no texto da célula",
+       "en": "just looks: the data is the cell text"
+      },
+      {
+       "pt": "um comentário",
+       "en": "a comment"
+      },
+      {
+       "pt": "um link",
+       "en": "a link"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "A cor ajuda a ler, mas o número é o texto da célula.",
+      "en": "The color helps reading, but the number is the cell text."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh17",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Conserte a tabela exportada",
+   "en": "Fix the exported table"
+  },
+  "enunciado": {
+   "pt": "Esta tabela exportada não tem cabeçalho de verdade: tudo é <td>. Ajuste: ponha a primeira linha num <thead> com <th>, as outras num <tbody>, e acrescente um <caption> \"Vendas por região\".",
+   "en": "This exported table has no real header: everything is <td>. Fix it: put the first row in a <thead> with <th>, the others in a <tbody>, and add a <caption> \"Vendas por região\"."
+  },
+  "inicial": "<table border=\"1\">\n  <tr><td>Região</td><td>Vendas</td></tr>\n  <tr><td>Sul</td><td>120</td></tr>\n  <tr><td>Norte</td><td>-15</td></tr>\n</table>\n",
+  "solucao": "<table border=\"1\">\n  <caption>Vendas por região</caption>\n  <thead><tr><th>Região</th><th>Vendas</th></tr></thead>\n  <tbody>\n    <tr><td>Sul</td><td>120</td></tr>\n    <tr><td>Norte</td><td>-15</td></tr>\n  </tbody>\n</table>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Tem caption \"Vendas por região\"",
+     "en": "Has caption \"Vendas por região\""
+    },
+    "sel": "caption",
+    "texto": "Vendas por região"
+   },
+   {
+    "descricao": {
+     "pt": "Cabeçalho com 2 <th> no <thead>",
+     "en": "Header with 2 <th> in <thead>"
+    },
+    "sel": "thead th",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "As 2 linhas de dados no <tbody>",
+     "en": "The 2 data rows in <tbody>"
+    },
+    "sel": "tbody tr",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "Nenhum <td> diz \"Região\"",
+     "en": "No <td> says \"Região\""
+    },
+    "sel": "td",
+    "texto": "Região",
+    "nao": true
+   }
+  ]
+ }
+}

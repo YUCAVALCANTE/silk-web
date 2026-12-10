@@ -1,0 +1,325 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "A página inteira",
+  "en": "The whole page"
+ },
+ "descricao": {
+  "pt": "doctype, head, body e atributos globais",
+  "en": "doctype, head, body and global attributes"
+ },
+ "licoes": [
+  {
+   "id": "h5a",
+   "titulo": {
+    "pt": "O esqueleto de todo HTML",
+    "en": "The skeleton of every HTML file"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Todo arquivo HTML completo tem a mesma estrutura. Abra o código de qualquer relatório e você vai achar isto:",
+      "en": "Every complete HTML file has the same structure. Open the code of any report and you’ll find this:"
+     },
+     "codigo": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Relatório de março</title>\n  </head>\n  <body>\n    <h1>Relatório de março</h1>\n  </body>\n</html>"
+    },
+    {
+     "titulo": {
+      "pt": "Cabeça invisível, corpo visível",
+      "en": "Invisible head, visible body"
+     },
+     "texto": {
+      "pt": "<!DOCTYPE html> avisa: \"isto é HTML moderno\". <html> embrulha tudo; lang diz o idioma (leitores de tela e tradutores usam).\n\n<head> é a parte INVISÍVEL: configurações, título da aba, CSS, scripts. <body> é tudo o que aparece na página.",
+      "en": "<!DOCTYPE html> says \"this is modern HTML\". <html> wraps everything; lang states the language (screen readers and translators use it).\n\n<head> is the INVISIBLE part: settings, tab title, CSS, scripts. <body> is everything that shows on the page."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Acentos quebrados? charset",
+      "en": "Broken accents? charset"
+     },
+     "texto": {
+      "pt": "<meta charset=\"utf-8\"> diz como os caracteres foram gravados. Sem ele, \"relatório\" pode virar \"relatÃ³rio\": o famoso acento quebrado. Se um relatório mostra símbolos estranhos no lugar de acentos, procure essa linha primeiro.",
+      "en": "<meta charset=\"utf-8\"> says how the characters were saved. Without it, \"relatório\" may become \"relatÃ³rio\": the classic broken accent. If a report shows strange symbols instead of accents, look for that line first."
+     }
+    },
+    {
+     "texto": {
+      "pt": "<title> é o texto da aba e o nome sugerido ao salvar ou favoritar. <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> faz a página caber no celular.",
+      "en": "<title> is the tab text and the suggested name when saving or bookmarking. <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> makes the page fit on phones."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h5a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde fica o CSS e o título da aba?",
+      "en": "Where do the CSS and the tab title go?"
+     },
+     "opcoes": [
+      "<body>",
+      "<head>",
+      "<footer>",
+      "<main>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Tudo que configura a página, sem aparecer nela, vai no <head>.",
+      "en": "Everything that configures the page without showing on it goes in <head>."
+     }
+    },
+    {
+     "id": "h5a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório mostra \"PreÃ§o\" em vez de \"Preço\". O que falta?",
+      "en": "The report shows \"PreÃ§o\" instead of \"Preço\". What’s missing?"
+     },
+     "opcoes": [
+      "<meta charset=\"utf-8\">",
+      "<title>",
+      "lang=\"pt-BR\"",
+      "<!DOCTYPE html>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Acento trocado por símbolos estranhos é problema de codificação: charset.",
+      "en": "Accents turned into odd symbols is an encoding problem: charset."
+     }
+    },
+    {
+     "id": "h5a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O texto da aba do navegador vem de…",
+      "en": "The browser tab text comes from…"
+     },
+     "opcoes": [
+      "<h1>",
+      "<title>",
+      "<header>",
+      "<meta name=\"tab\">"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "<title> fica no head e vira o nome da aba.",
+      "en": "<title> sits in the head and becomes the tab name."
+     }
+    },
+    {
+     "id": "h5a.4",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a ordem do esqueleto (só as aberturas)",
+      "en": "Put the skeleton in order (openings only)"
+     },
+     "blocos": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "<head>",
+      "</head>",
+      "<body>"
+     ],
+     "extras": [
+      "<main>"
+     ],
+     "explicacao": {
+      "pt": "doctype, html, head (fecha), depois body.",
+      "en": "doctype, html, head (close it), then body."
+     }
+    },
+    {
+     "id": "h5a.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual atributo do <html> diz o idioma da página? (só o nome)",
+      "en": "Which <html> attribute states the page language? (just the name)"
+     },
+     "resposta": "lang",
+     "explicacao": {
+      "pt": "<html lang=\"pt-BR\">.",
+      "en": "<html lang=\"pt-BR\">."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h5b",
+   "titulo": {
+    "pt": "Atributos globais: id, class, data-*",
+    "en": "Global attributes: id, class, data-*"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Alguns atributos valem para QUALQUER tag. Os mais importantes: id (nome único na página), class (grupo, pode repetir) e style (CSS direto na tag).",
+      "en": "Some attributes work on ANY tag. The most important: id (a unique name on the page), class (a group, can repeat) and style (CSS right on the tag)."
+     },
+     "codigo": "<p id=\"total\" class=\"numero destaque\">R$ 1.200</p>"
+    },
+    {
+     "titulo": {
+      "pt": "id é único, class repete",
+      "en": "id is unique, class repeats"
+     },
+     "texto": {
+      "pt": "id é como um CPF: um só por página. Serve para links (#total), para o CSS e para o JavaScript acharem aquele elemento. class é como um sobrenome: vários elementos podem ter, e um elemento pode ter várias classes separadas por espaço.",
+      "en": "id is like an ID number: one per page. Links (#total), CSS and JavaScript use it to find that element. class is like a surname: many elements can share it, and one element can have several classes separated by spaces."
+     }
+    },
+    {
+     "texto": {
+      "pt": "data-* guarda dados para o JavaScript, sem aparecer: data-regiao=\"sul\", data-valor=\"1200\". Relatórios interativos usam muito isso para filtrar e ordenar. hidden esconde um elemento; title mostra uma dica ao passar o mouse.",
+      "en": "data-* stores data for JavaScript without showing it: data-regiao=\"sul\", data-valor=\"1200\". Interactive reports use this a lot to filter and sort. hidden hides an element; title shows a tooltip on hover."
+     },
+     "codigo": "<tr data-regiao=\"sul\" data-valor=\"1200\">\n  <td>Loja 7</td>\n</tr>\n<p hidden>Não aparece</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h5b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quantos elementos da página podem ter id=\"total\"?",
+      "en": "How many elements on the page may have id=\"total\"?"
+     },
+     "opcoes": [
+      {
+       "pt": "Um só",
+       "en": "Only one"
+      },
+      {
+       "pt": "Dois",
+       "en": "Two"
+      },
+      {
+       "pt": "Quantos quiser",
+       "en": "As many as you like"
+      },
+      {
+       "pt": "Nenhum",
+       "en": "None"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "id é único. Para grupos, use class.",
+      "en": "id is unique. For groups, use class."
+     }
+    },
+    {
+     "id": "h5b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Quantas classes tem este elemento?",
+      "en": "How many classes does this element have?"
+     },
+     "codigo": "<div class=\"card alerta grande\">",
+     "opcoes": [
+      "1",
+      "2",
+      "3",
+      "0"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "As classes são separadas por espaço: card, alerta e grande.",
+      "en": "Classes are separated by spaces: card, alerta and grande."
+     }
+    },
+    {
+     "id": "h5b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para guardar o código do produto numa linha da tabela, para o JavaScript usar, sem mostrar:",
+      "en": "To store the product code in a table row for JavaScript, without showing it:"
+     },
+     "opcoes": [
+      "data-codigo=\"A7\"",
+      "id=\"A7 codigo\"",
+      "title=\"A7\"",
+      "class=\"A7\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "data-* existe exatamente para isso.",
+      "en": "data-* exists exactly for this."
+     }
+    },
+    {
+     "id": "h5b.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que atributo esconde um elemento sem CSS? (só o nome)",
+      "en": "Which attribute hides an element without CSS? (just the name)"
+     },
+     "resposta": "hidden",
+     "explicacao": {
+      "pt": "<p hidden> não aparece na página.",
+      "en": "<p hidden> doesn’t show on the page."
+     }
+    },
+    {
+     "id": "h5b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<p ___=\"resumo\" ___=\"destaque grande\">Lucro de 12%</p>",
+     "lacunas": [
+      "id",
+      "class"
+     ],
+     "extras": [
+      "src",
+      "href"
+     ],
+     "explicacao": {
+      "pt": "Nome único: id. Grupos (com espaço): class.",
+      "en": "Unique name: id. Groups (with spaces): class."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh05",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Página completa",
+   "en": "A complete page"
+  },
+  "enunciado": {
+   "pt": "Monte um corpo de página com um <h1> \"Relatório\" com id=\"topo\" e dois parágrafos com a classe \"nota\". (O doctype e o head ficam por conta do jogo.)",
+   "en": "Build a page body with an <h1> \"Relatório\" with id=\"topo\" and two paragraphs with the class \"nota\". (The game handles the doctype and head.)"
+  },
+  "inicial": "<h1>Relatório</h1>\n<p>Primeira nota</p>\n<p>Segunda nota</p>\n",
+  "solucao": "<h1 id=\"topo\">Relatório</h1>\n<p class=\"nota\">Primeira nota</p>\n<p class=\"nota\">Segunda nota</p>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "O <h1> tem id=\"topo\"",
+     "en": "The <h1> has id=\"topo\""
+    },
+    "sel": "h1#topo"
+   },
+   {
+    "descricao": {
+     "pt": "O título diz \"Relatório\"",
+     "en": "The heading says \"Relatório\""
+    },
+    "sel": "h1",
+    "texto": "Relatório"
+   },
+   {
+    "descricao": {
+     "pt": "Dois parágrafos com class=\"nota\"",
+     "en": "Two paragraphs with class=\"nota\""
+    },
+    "sel": "p.nota",
+    "conta": 2
+   }
+  ]
+ }
+}

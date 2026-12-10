@@ -1,0 +1,384 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Cores e cascata",
+  "en": "Colors and the cascade"
+ },
+ "descricao": {
+  "pt": "Cores, fundos, herança e !important",
+  "en": "Colors, backgrounds, inheritance and !important"
+ },
+ "licoes": [
+  {
+   "id": "h10a",
+   "titulo": {
+    "pt": "Escrevendo cores",
+    "en": "Writing colors"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Cores podem ser escritas por nome (red, navy), em hexadecimal (#d62828), em rgb(214, 40, 40) ou com transparência: rgba(214, 40, 40, 0.5). color pinta o TEXTO; background-color pinta o FUNDO.",
+      "en": "Colors can be written by name (red, navy), in hexadecimal (#d62828), as rgb(214, 40, 40) or with transparency: rgba(214, 40, 40, 0.5). color paints the TEXT; background-color paints the BACKGROUND."
+     },
+     "codigo": "<p style=\"color: white; background-color: #1f4fbf;\">hex</p>\n<p style=\"background: rgb(244, 194, 13);\">rgb</p>\n<p style=\"background: rgba(214, 40, 40, 0.3);\">rgba 30%</p>",
+     "previa": "<p style=\"color: white; background-color: #1f4fbf;\">hex</p>\n<p style=\"background: rgb(244, 194, 13);\">rgb</p>\n<p style=\"background: rgba(214, 40, 40, 0.3);\">rgba 30%</p>"
+    },
+    {
+     "titulo": {
+      "pt": "Lendo um hexadecimal",
+      "en": "Reading a hex color"
+     },
+     "texto": {
+      "pt": "O hexadecimal #RRGGBB tem três pares: vermelho, verde e azul, de 00 (nada) a ff (máximo). #000000 é preto, #ffffff é branco, #ff0000 é vermelho puro. #abc é atalho para #aabbcc.",
+      "en": "Hexadecimal #RRGGBB has three pairs: red, green and blue, from 00 (none) to ff (max). #000000 is black, #ffffff is white, #ff0000 is pure red. #abc is shorthand for #aabbcc."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Contraste importa: texto claro em fundo claro ninguém lê, ainda mais impresso ou no projetor. A regra (WCAG) pede pelo menos 4,5:1 para texto comum. Cinza-claro em branco quase sempre reprova.",
+      "en": "Contrast matters: light text on a light background is unreadable, even more so printed or projected. The rule (WCAG) asks for at least 4.5:1 for normal text. Light grey on white almost always fails."
+     },
+     "codigo": "<p style=\"color: #bbbbbb;\">Cinza claro em branco: difícil</p>\n<p style=\"color: #333333;\">Cinza escuro em branco: fácil</p>",
+     "previa": "<p style=\"color: #bbbbbb;\">Cinza claro em branco: difícil</p>\n<p style=\"color: #333333;\">Cinza escuro em branco: fácil</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h10a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Que cor é #000000?",
+      "en": "What color is #000000?"
+     },
+     "opcoes": [
+      {
+       "pt": "branco",
+       "en": "white"
+      },
+      {
+       "pt": "preto",
+       "en": "black"
+      },
+      {
+       "pt": "vermelho",
+       "en": "red"
+      },
+      {
+       "pt": "cinza",
+       "en": "grey"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Tudo zero: nenhuma luz, preto.",
+      "en": "All zeros: no light, black."
+     }
+    },
+    {
+     "id": "h10a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Que cor é #ff0000?",
+      "en": "What color is #ff0000?"
+     },
+     "opcoes": [
+      {
+       "pt": "vermelho",
+       "en": "red"
+      },
+      {
+       "pt": "verde",
+       "en": "green"
+      },
+      {
+       "pt": "azul",
+       "en": "blue"
+      },
+      {
+       "pt": "amarelo",
+       "en": "yellow"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Vermelho no máximo (ff), verde e azul zerados.",
+      "en": "Red at max (ff), green and blue at zero."
+     }
+    },
+    {
+     "id": "h10a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual propriedade pinta o fundo?",
+      "en": "Which property paints the background?"
+     },
+     "opcoes": [
+      "color",
+      "background-color",
+      "fill",
+      "border-color"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "color é o texto; background-color é o fundo.",
+      "en": "color is the text; background-color is the background."
+     }
+    },
+    {
+     "id": "h10a.4",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Escreva o branco em hexadecimal de 6 dígitos",
+      "en": "Write white as a 6-digit hex"
+     },
+     "resposta": "#ffffff",
+     "explicacao": {
+      "pt": "Tudo no máximo: #ffffff.",
+      "en": "All at max: #ffffff."
+     }
+    },
+    {
+     "id": "h10a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "rgba(0, 0, 0, 0.5) é…",
+      "en": "rgba(0, 0, 0, 0.5) is…"
+     },
+     "opcoes": [
+      {
+       "pt": "preto 50% transparente",
+       "en": "black, 50% transparent"
+      },
+      {
+       "pt": "branco",
+       "en": "white"
+      },
+      {
+       "pt": "cinza sólido",
+       "en": "solid grey"
+      },
+      {
+       "pt": "inválido",
+       "en": "invalid"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O quarto número é a opacidade, de 0 a 1.",
+      "en": "The fourth number is opacity, from 0 to 1."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h10b",
+   "titulo": {
+    "pt": "Cascata e herança",
+    "en": "Cascade and inheritance"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "\"Cascading\" Style Sheets: várias regras se somam sobre o mesmo elemento. Cada propriedade é decidida separadamente: uma regra pode dar a cor e outra, o tamanho.",
+      "en": "\"Cascading\" Style Sheets: many rules stack on the same element. Each property is decided separately: one rule may set the color and another, the size."
+     },
+     "codigo": "<style>\n  p { color: #1f4fbf; font-size: 20px; }\n  .aviso { color: #d62828; }\n</style>\n<p class=\"aviso\">Vermelho (da classe) e grande (da tag)</p>",
+     "previa": "<style>\n  p { color: #1f4fbf; font-size: 20px; }\n  .aviso { color: #d62828; }\n</style>\n<p class=\"aviso\">Vermelho (da classe) e grande (da tag)</p>"
+    },
+    {
+     "texto": {
+      "pt": "HERANÇA: algumas propriedades passam de pai para filho, como color e font-family. Pinte o <body> e todo o texto herda. Outras não herdam: border, background, padding, margin.",
+      "en": "INHERITANCE: some properties pass from parent to child, like color and font-family. Style the <body> and all text inherits. Others don’t inherit: border, background, padding, margin."
+     },
+     "codigo": "<div style=\"color: #d62828; border: 2px solid black;\">\n  Pai\n  <p>O filho herda a cor, mas não a borda</p>\n</div>",
+     "previa": "<div style=\"color: #d62828; border: 2px solid black;\">\n  Pai\n  <p>O filho herda a cor, mas não a borda</p>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "!important força uma declaração a ganhar quase sempre. Em relatórios gerados você vai ver muito !important: é sinal de alguém brigando com outro CSS. Use como último recurso; ele dificulta qualquer ajuste depois.",
+      "en": "!important forces a declaration to win almost always. In generated reports you’ll see lots of !important: a sign someone was fighting other CSS. Use it as a last resort; it makes later tweaks harder."
+     },
+     "codigo": "<style>\n  #x { color: green; }\n  p { color: red !important; }\n</style>\n<p id=\"x\">Vermelho, por causa do !important</p>",
+     "previa": "<style>\n  #x { color: green; }\n  p { color: red !important; }\n</style>\n<p id=\"x\">Vermelho, por causa do !important</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h10b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O <body> tem color: navy. Um <p> sem regra própria fica…",
+      "en": "The <body> has color: navy. A <p> with no rule of its own is…"
+     },
+     "opcoes": [
+      {
+       "pt": "preto",
+       "en": "black"
+      },
+      {
+       "pt": "navy (herda)",
+       "en": "navy (inherits)"
+      },
+      {
+       "pt": "sem cor",
+       "en": "colorless"
+      },
+      {
+       "pt": "branco",
+       "en": "white"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "color é herdada.",
+      "en": "color is inherited."
+     }
+    },
+    {
+     "id": "h10b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destas propriedades NÃO é herdada?",
+      "en": "Which of these properties is NOT inherited?"
+     },
+     "opcoes": [
+      "color",
+      "font-family",
+      "border",
+      "font-size"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "Borda não passa para os filhos.",
+      "en": "Borders don’t pass to children."
+     }
+    },
+    {
+     "id": "h10b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "De que cor fica o texto?",
+      "en": "What color is the text?"
+     },
+     "codigo": "<style>\n  #a { color: green; }\n  p { color: red !important; }\n</style>\n<p id=\"a\">texto</p>",
+     "opcoes": [
+      {
+       "pt": "verde",
+       "en": "green"
+      },
+      {
+       "pt": "vermelho",
+       "en": "red"
+      },
+      {
+       "pt": "azul",
+       "en": "blue"
+      },
+      {
+       "pt": "preto",
+       "en": "black"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "!important vence até o #id.",
+      "en": "!important beats even the #id."
+     }
+    },
+    {
+     "id": "h10b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O texto fica…",
+      "en": "The text is…"
+     },
+     "codigo": "<style>\n  p { color: blue; font-size: 30px; }\n  .r { color: red; }\n</style>\n<p class=\"r\">texto</p>",
+     "opcoes": [
+      {
+       "pt": "azul e 30px",
+       "en": "blue and 30px"
+      },
+      {
+       "pt": "vermelho e 30px",
+       "en": "red and 30px"
+      },
+      {
+       "pt": "vermelho e tamanho normal",
+       "en": "red and normal size"
+      },
+      {
+       "pt": "azul e tamanho normal",
+       "en": "blue and normal size"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Cada propriedade é decidida à parte: a cor vem da classe, o tamanho da tag.",
+      "en": "Each property is decided separately: color from the class, size from the tag."
+     }
+    },
+    {
+     "id": "h10b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual palavra força uma declaração a ganhar? (com o !)",
+      "en": "Which word forces a declaration to win? (with the !)"
+     },
+     "resposta": "!important",
+     "explicacao": {
+      "pt": "Use com moderação.",
+      "en": "Use sparingly."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh10",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Cartão de indicador",
+   "en": "Metric card"
+  },
+  "enunciado": {
+   "pt": "Estilize o <div class=\"kpi\">: fundo #1f4fbf, texto branco (#ffffff). O número dentro de <strong> deve ficar amarelo #f4c20d.",
+   "en": "Style the <div class=\"kpi\">: background #1f4fbf, white text (#ffffff). The number inside <strong> should be yellow #f4c20d."
+  },
+  "inicial": "<style>\n  .kpi {  }\n</style>\n<div class=\"kpi\">\n  Receita do mês: <strong>R$ 1,2 mi</strong>\n</div>\n",
+  "solucao": "<style>\n  .kpi { background: #1f4fbf; color: #ffffff; padding: 16px; }\n  .kpi strong { color: #f4c20d; }\n</style>\n<div class=\"kpi\">\n  Receita do mês: <strong>R$ 1,2 mi</strong>\n</div>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Fundo do .kpi é #1f4fbf",
+     "en": ".kpi background is #1f4fbf"
+    },
+    "sel": ".kpi",
+    "css": {
+     "background-color": "#1f4fbf"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "Texto do .kpi é branco",
+     "en": ".kpi text is white"
+    },
+    "sel": ".kpi",
+    "css": {
+     "color": "#ffffff"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "O <strong> é amarelo #f4c20d",
+     "en": "The <strong> is yellow #f4c20d"
+    },
+    "sel": ".kpi strong",
+    "css": {
+     "color": "#f4c20d"
+    }
+   }
+  ]
+ }
+}

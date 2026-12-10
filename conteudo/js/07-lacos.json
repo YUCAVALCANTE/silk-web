@@ -1,0 +1,235 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Laços",
+  "en": "Loops"
+ },
+ "descricao": {
+  "pt": "for, while, for...of, break",
+  "en": "for, while, for...of, break"
+ },
+ "licoes": [
+  {
+   "id": "j7a",
+   "titulo": {
+    "pt": "Repetindo com for",
+    "en": "Repeating with for"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "O for clássico tem três partes: começo; condição para continuar; passo. Repete o bloco enquanto a condição for verdadeira.",
+      "en": "The classic for has three parts: start; condition to keep going; step. It repeats the block while the condition is true."
+     },
+     "codigo": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Mês\", i);\n}\n// Mês 1\n// Mês 2\n// Mês 3"
+    },
+    {
+     "titulo": {
+      "pt": "Somar numa variável",
+      "en": "Summing into a variable"
+     },
+     "texto": {
+      "pt": "O padrão do ACUMULADOR: uma variável começa em zero e cada volta soma algo nela. É como se calcula um total.",
+      "en": "The ACCUMULATOR pattern: a variable starts at zero and each pass adds something to it. That’s how a total is computed."
+     },
+     "codigo": "let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total += i;\n}\nconsole.log(total);   // 10"
+    },
+    {
+     "texto": {
+      "pt": "while (condição) repete enquanto for verdade, sem contador embutido. Cuidado: se a condição nunca ficar falsa, o laço é infinito e trava a página. (Aqui no jogo, o código para sozinho depois de 3 segundos.)",
+      "en": "while (condition) repeats while it’s true, with no built-in counter. Careful: if the condition never becomes false, the loop is infinite and freezes the page. (Here in the game, the code stops itself after 3 seconds.)"
+     },
+     "codigo": "let saldo = 100;\nlet meses = 0;\nwhile (saldo < 200) {\n  saldo = saldo * 1.5;\n  meses++;\n}\nconsole.log(meses);   // 2"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j7a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+     "resposta": "1\n2\n3",
+     "explicacao": {
+      "pt": "i vale 1, 2 e 3; com 4 a condição falha.",
+      "en": "i is 1, 2 and 3; at 4 the condition fails."
+     }
+    },
+    {
+     "id": "j7a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let total = 0;\nfor (let i = 1; i <= 4; i++) {\n  total += i;\n}\nconsole.log(total);",
+     "resposta": "10",
+     "explicacao": {
+      "pt": "1 + 2 + 3 + 4.",
+      "en": "1 + 2 + 3 + 4."
+     }
+    },
+    {
+     "id": "j7a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let voltas = 0;\nfor (let i = 0; i < 3; i++) {\n  voltas++;\n}\nconsole.log(voltas);",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "O laço roda com i = 0, 1 e 2: três vezes.",
+      "en": "The loop runs with i = 0, 1 and 2: three times."
+     }
+    },
+    {
+     "id": "j7a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "for (let i = 0; i <= 4; i += 2) {\n  console.log(i);\n}",
+     "resposta": "0\n2\n4",
+     "explicacao": {
+      "pt": "i += 2 pula de dois em dois.",
+      "en": "i += 2 steps by two."
+     }
+    },
+    {
+     "id": "j7a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que há de errado aqui?",
+      "en": "What’s wrong here?"
+     },
+     "codigo": "let i = 0;\nwhile (i < 5) {\n  console.log(i);\n}",
+     "opcoes": [
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      },
+      {
+       "pt": "Laço infinito: i nunca muda",
+       "en": "Infinite loop: i never changes"
+      },
+      {
+       "pt": "Falta ponto e vírgula",
+       "en": "Missing semicolon"
+      },
+      {
+       "pt": "while não existe",
+       "en": "while doesn’t exist"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Sem i++ a condição nunca fica falsa.",
+      "en": "Without i++ the condition never becomes false."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j7b",
+   "titulo": {
+    "pt": "for...of, break e continue",
+    "en": "for...of, break and continue"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "for...of passa por cada item de uma lista, sem precisar de índice. É o jeito mais legível de percorrer dados.",
+      "en": "for...of walks through each item of a list, no index needed. It’s the most readable way to go through data."
+     },
+     "codigo": "const vendas = [120, 80, 300];\nlet total = 0;\nfor (const v of vendas) {\n  total += v;\n}\nconsole.log(total);   // 500"
+    },
+    {
+     "texto": {
+      "pt": "break sai do laço na hora. continue pula para a próxima volta. Útil para parar no primeiro problema ou ignorar linhas vazias.",
+      "en": "break leaves the loop right away. continue skips to the next pass. Useful to stop at the first problem or to skip empty rows."
+     },
+     "codigo": "for (const v of [10, -5, 20]) {\n  if (v < 0) continue;\n  console.log(v);\n}\n// 10\n// 20"
+    },
+    {
+     "texto": {
+      "pt": "for...of também percorre os caracteres de um texto. E existe for...in, que percorre as CHAVES de um objeto; em listas, prefira for...of.",
+      "en": "for...of also walks through the characters of a string. There’s also for...in, which walks an object’s KEYS; for lists, prefer for...of."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j7b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let s = 0;\nfor (const n of [1, 2, 3]) {\n  s += n;\n}\nconsole.log(s);",
+     "resposta": "6",
+     "explicacao": {
+      "pt": "1 + 2 + 3.",
+      "en": "1 + 2 + 3."
+     }
+    },
+    {
+     "id": "j7b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "for (const l of [\"a\", \"b\", \"x\", \"c\"]) {\n  if (l === \"x\") break;\n  console.log(l);\n}",
+     "resposta": "a\nb",
+     "explicacao": {
+      "pt": "Para no \"x\" com break.",
+      "en": "Stops at \"x\" with break."
+     }
+    },
+    {
+     "id": "j7b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "for (const n of [1, 2, 3]) {\n  if (n === 2) continue;\n  console.log(n);\n}",
+     "resposta": "1\n3",
+     "explicacao": {
+      "pt": "continue pula o 2.",
+      "en": "continue skips the 2."
+     }
+    },
+    {
+     "id": "j7b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let negativos = 0;\nfor (const v of [5, -1, 3, -7]) {\n  if (v < 0) negativos++;\n}\nconsole.log(negativos);",
+     "resposta": "2",
+     "explicacao": {
+      "pt": "Conta os negativos: -1 e -7.",
+      "en": "Counts the negatives: -1 and -7."
+     }
+    },
+    {
+     "id": "j7b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "let total = 0;\n___ (const v ___ [10, 20]) {\n  total += v;\n}",
+     "lacunas": [
+      "for",
+      "of"
+     ],
+     "extras": [
+      "in",
+      "while"
+     ],
+     "explicacao": {
+      "pt": "for (const v of lista).",
+      "en": "for (const v of list)."
+     },
+     "saida": ""
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj07",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Total e maior venda",
+   "en": "Total and largest sale"
+  },
+  "enunciado": {
+   "pt": "Percorra a lista de vendas com um laço e mostre o total e a maior venda (sem usar Math.max). Saída esperada:\nTotal: 1450\nMaior: 600",
+   "en": "Loop through the sales list and log the total and the largest sale (without Math.max). Expected output:\nTotal: 1450\nMaior: 600"
+  },
+  "inicial": "const vendas = [300, 600, 150, 400];\nlet total = 0;\nlet maior = 0;\n// seu laço aqui\n",
+  "solucao": "const vendas = [300, 600, 150, 400];\nlet total = 0;\nlet maior = 0;\nfor (const v of vendas) {\n  total += v;\n  if (v > maior) maior = v;\n}\nconsole.log(\"Total:\", total);\nconsole.log(\"Maior:\", maior);\n",
+  "saida": "Total: 1450\nMaior: 600"
+ }
+}

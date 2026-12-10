@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Teste dos desafios de página · Coral Web</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #111; background: #f2ede4; }
+  h1 { font-size: 22px; }
+  table { border-collapse: collapse; background: #fff; }
+  td, th { border: 2px solid #111; padding: 4px 10px; text-align: left; }
+  .ok { color: #1a7f37; font-weight: 700; }
+  .erro { color: #d62828; font-weight: 700; }
+  #app { position: absolute; left: -9999px; width: 800px; }
+  .pv { width: 600px; position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<h1>Desafios de página: a solução cumpre todas as metas e o código inicial, não</h1>
+<p>Abra esta página por um servidor local (por exemplo <code>python -m http.server</code> na raiz) e acesse <code>/testes/desafios.html</code>.</p>
+<p id="resumo">Rodando…</p>
+<table><thead><tr><th>Desafio</th><th>Solução</th><th>Inicial</th><th>Resultado</th></tr></thead><tbody id="linhas"></tbody></table>
+<div id="app"></div>
+<script src="js/jogo.js"></script>
+<script>
+(async () => {
+  const pega = u => fetch(u, { cache: 'no-store' }).then(r => r.json());
+  const { trilhas } = await pega('conteudo/trilhas.json');
+  const corpo = document.getElementById('linhas');
+  let falhas = 0, total = 0;
+  const conferir = async (d, codigo) => {
+    const host = document.createElement('div');
+    host.className = 'pv';
+    document.body.append(host);
+    pintarPrevia(host, codigo);
+    await new Promise(r => setTimeout(r, 60));
+    const r = d.checagens.map(m => conferirMeta(host.shadowRoot, m, codigo));
+    host.remove();
+    return r;
+  };
+  for (const t of trilhas) {
+    const { mundos } = await pega(`conteudo/${t.id}/indice.json`);
+    for (const nome of mundos) {
+      const d = (await pega(`conteudo/${t.id}/${nome}`)).desafio;
+      if (!d || d.tipo !== 'pagina') continue;
+      total++;
+      const s = await conferir(d, d.solucao), i = await conferir(d, d.inicial);
+      const ok = s.every(Boolean) && !i.every(Boolean);
+      if (!ok) falhas++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${d.id}</td><td>${s.map(x => x ? '✓' : '✗').join(' ')}</td><td>${i.map(x => x ? '✓' : '✗').join(' ')}</td><td class="${ok ? 'ok' : 'erro'}">${ok ? 'ok' : 'PROBLEMA'}</td>`;
+      corpo.append(tr);
+    }
+  }
+  const r = document.getElementById('resumo');
+  r.className = falhas ? 'erro' : 'ok';
+  r.textContent = `${total} desafios de página conferidos, ${falhas} problema(s).`;
+  document.title = (falhas ? '✗ ' : '✓ ') + document.title;
+})();
+</script>
+</body>
+</html>

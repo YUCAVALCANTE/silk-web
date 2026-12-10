@@ -1,0 +1,236 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "JSON e dados de relatório",
+  "en": "JSON and report data"
+ },
+ "descricao": {
+  "pt": "Agrupar, totalizar, médias e datas",
+  "en": "Group, total, averages and dates"
+ },
+ "licoes": [
+  {
+   "id": "j12a",
+   "titulo": {
+    "pt": "JSON",
+    "en": "JSON"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "JSON é o formato de TEXTO que leva dados de um lugar a outro: de uma API, de um arquivo, de dentro do script de um relatório. Parece um objeto do JS, mas com regras rígidas: chaves sempre entre aspas DUPLAS, sem vírgula sobrando, sem comentários.",
+      "en": "JSON is the TEXT format that carries data from place to place: from an API, a file, inside a report’s script. It looks like a JS object, but with strict rules: keys always in DOUBLE quotes, no trailing commas, no comments."
+     },
+     "codigo": "{\n  \"titulo\": \"Vendas\",\n  \"linhas\": [\n    { \"regiao\": \"Sul\", \"vendas\": 120 },\n    { \"regiao\": \"Norte\", \"vendas\": 80 }\n  ]\n}"
+    },
+    {
+     "texto": {
+      "pt": "JSON.parse(texto) transforma o texto em objeto; JSON.stringify(obj) faz o contrário. Se o texto estiver fora das regras, parse dá SyntaxError.",
+      "en": "JSON.parse(text) turns the text into an object; JSON.stringify(obj) does the opposite. If the text breaks the rules, parse throws a SyntaxError."
+     },
+     "codigo": "const texto = '{\"regiao\": \"Sul\", \"vendas\": 120}';\nconst obj = JSON.parse(texto);\nconsole.log(obj.vendas + 1);          // 121\nconsole.log(JSON.stringify({ a: 1 })); // {\"a\":1}"
+    },
+    {
+     "titulo": {
+      "pt": "Os dados escondidos no relatório",
+      "en": "The data hidden in the report"
+     },
+     "texto": {
+      "pt": "Em relatórios, o JSON costuma estar dentro de um <script>, às vezes como <script type=\"application/json\" id=\"dados\">. Copie esse trecho e você tem os dados crus, sem o gráfico por cima.",
+      "en": "In reports, JSON usually sits inside a <script>, sometimes as <script type=\"application/json\" id=\"dados\">. Copy that part and you have the raw data, without the chart on top."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j12a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const obj = JSON.parse('{\"vendas\": 120}');\nconsole.log(obj.vendas + 1);",
+     "resposta": "121",
+     "explicacao": {
+      "pt": "parse transforma em objeto; vendas é número.",
+      "en": "parse turns it into an object; vendas is a number."
+     }
+    },
+    {
+     "id": "j12a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(JSON.stringify({ a: 1, b: [2, 3] }));",
+     "resposta": "{\"a\":1,\"b\":[2,3]}",
+     "explicacao": {
+      "pt": "stringify gera o texto compacto.",
+      "en": "stringify produces compact text."
+     }
+    },
+    {
+     "id": "j12a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual destes é JSON válido?",
+      "en": "Which of these is valid JSON?"
+     },
+     "opcoes": [
+      "{ \"a\": 1 }",
+      "{ 'a': 1 }",
+      "{ a: 1 }",
+      "{ \"a\": 1, }"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Aspas duplas e nada sobrando.",
+      "en": "Double quotes and nothing extra."
+     }
+    },
+    {
+     "id": "j12a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "try {\n  JSON.parse(\"{ a: 1 }\");\n} catch (e) {\n  console.log(e.name);\n}",
+     "opcoes": [
+      "SyntaxError",
+      "undefined",
+      "1",
+      "null"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Chave sem aspas não é JSON: parse falha.",
+      "en": "An unquoted key isn’t JSON: parse fails."
+     }
+    },
+    {
+     "id": "j12a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(typeof JSON.stringify([1, 2]));",
+     "resposta": "string",
+     "explicacao": {
+      "pt": "stringify sempre devolve texto.",
+      "en": "stringify always returns text."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j12b",
+   "titulo": {
+    "pt": "As contas do relatório",
+    "en": "The report calculations"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "AGRUPAR: some por categoria usando um objeto como \"acumulador de gavetas\". Cada chave é uma categoria.",
+      "en": "GROUPING: sum by category using an object as a \"set of drawers\". Each key is a category."
+     },
+     "codigo": "const vendas = [\n  { regiao: \"Sul\", v: 100 },\n  { regiao: \"Norte\", v: 50 },\n  { regiao: \"Sul\", v: 30 }\n];\nconst porRegiao = {};\nfor (const x of vendas) {\n  porRegiao[x.regiao] = (porRegiao[x.regiao] ?? 0) + x.v;\n}\nconsole.log(JSON.stringify(porRegiao));   // {\"Sul\":130,\"Norte\":50}"
+    },
+    {
+     "texto": {
+      "pt": "MÉDIA = total / quantidade. PARTICIPAÇÃO = parte / total * 100. Cuidado com lista vazia: 0 / 0 dá NaN. Sempre confira se length > 0.",
+      "en": "AVERAGE = total / count. SHARE = part / total * 100. Watch out for empty lists: 0 / 0 gives NaN. Always check length > 0."
+     },
+     "codigo": "const v = [120, 80, 100];\nconst total = v.reduce((s, x) => s + x, 0);\nconsole.log(total / v.length);                 // 100\nconsole.log((120 / total * 100).toFixed(1));   // 40.0"
+    },
+    {
+     "titulo": {
+      "pt": "Janeiro é zero",
+      "en": "January is zero"
+     },
+     "texto": {
+      "pt": "Datas: new Date(\"2026-03-15\") cria uma data. getFullYear(), getMonth() (de 0 a 11! janeiro é 0) e getDate(). Para mostrar no padrão brasileiro: toLocaleDateString(\"pt-BR\"). Datas em texto no formato \"AAAA-MM-DD\" se ordenam corretamente como texto.",
+      "en": "Dates: new Date(\"2026-03-15\") creates a date. getFullYear(), getMonth() (0 to 11! January is 0) and getDate(). To show in Brazilian format: toLocaleDateString(\"pt-BR\"). Dates as \"YYYY-MM-DD\" text sort correctly as text."
+     },
+     "codigo": "const d = new Date(2026, 2, 15);   // mês 2 = março\nconsole.log(d.getMonth());           // 2\nconsole.log(d.toLocaleDateString(\"pt-BR\"));  // 15/03/2026"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j12b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const v = [120, 80, 100];\nconst total = v.reduce((s, x) => s + x, 0);\nconsole.log(total / v.length);",
+     "resposta": "100",
+     "explicacao": {
+      "pt": "300 / 3.",
+      "en": "300 / 3."
+     }
+    },
+    {
+     "id": "j12b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const vendas = [{ r: \"Sul\", v: 100 }, { r: \"Norte\", v: 50 }, { r: \"Sul\", v: 30 }];\nconst g = {};\nfor (const x of vendas) {\n  g[x.r] = (g[x.r] ?? 0) + x.v;\n}\nconsole.log(JSON.stringify(g));",
+     "resposta": "{\"Sul\":130,\"Norte\":50}",
+     "explicacao": {
+      "pt": "Cada região acumula a sua soma.",
+      "en": "Each region accumulates its own sum."
+     }
+    },
+    {
+     "id": "j12b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log((50 / 200 * 100).toFixed(1));",
+     "resposta": "25.0",
+     "explicacao": {
+      "pt": "50 / 200 * 100 = 25.",
+      "en": "50 / 200 * 100 = 25."
+     }
+    },
+    {
+     "id": "j12b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const d = new Date(2026, 0, 10);\nconsole.log(d.getMonth());",
+     "opcoes": [
+      "0",
+      "1",
+      "12",
+      "janeiro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "getMonth começa em 0.",
+      "en": "getMonth starts at 0."
+     }
+    },
+    {
+     "id": "j12b.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const v = [];\nconst total = v.reduce((s, x) => s + x, 0);\nconsole.log(total / v.length);",
+     "opcoes": [
+      "NaN",
+      "0",
+      "undefined",
+      "erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Lista vazia: 0 / 0.",
+      "en": "Empty list: 0 / 0."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj12",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Do JSON ao resumo",
+   "en": "From JSON to summary"
+  },
+  "enunciado": {
+   "pt": "Os dados chegaram como texto JSON. Faça o parse, agrupe as vendas por região e mostre cada região com o total, na ordem em que aparecem. Saída esperada:\nSul: 130\nNorte: 50\nLeste: 20",
+   "en": "The data arrived as JSON text. Parse it, group sales by region and log each region with its total, in order of appearance. Expected output:\nSul: 130\nNorte: 50\nLeste: 20"
+  },
+  "inicial": "const texto = '[{\"regiao\":\"Sul\",\"v\":100},{\"regiao\":\"Norte\",\"v\":50},{\"regiao\":\"Sul\",\"v\":30},{\"regiao\":\"Leste\",\"v\":20}]';\n",
+  "solucao": "const texto = '[{\"regiao\":\"Sul\",\"v\":100},{\"regiao\":\"Norte\",\"v\":50},{\"regiao\":\"Sul\",\"v\":30},{\"regiao\":\"Leste\",\"v\":20}]';\nconst dados = JSON.parse(texto);\nconst g = {};\nfor (const d of dados) {\n  g[d.regiao] = (g[d.regiao] ?? 0) + d.v;\n}\nfor (const [r, t] of Object.entries(g)) {\n  console.log(`${r}: ${t}`);\n}\n",
+  "saida": "Sul: 130\nNorte: 50\nLeste: 20"
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Tabelas",
+  "en": "Tables"
+ },
+ "descricao": {
+  "pt": "O coração de todo relatório",
+  "en": "The heart of every report"
+ },
+ "licoes": [
+  {
+   "id": "h7a",
+   "titulo": {
+    "pt": "Linhas, células e cabeçalhos",
+    "en": "Rows, cells and headers"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Tabela é a estrutura mais comum em relatórios. <table> embrulha tudo; cada linha é um <tr> (table row); cada célula é um <td> (table data); células de cabeçalho são <th>.",
+      "en": "The table is the most common structure in reports. <table> wraps everything; each row is a <tr> (table row); each cell is a <td> (table data); header cells are <th>."
+     },
+     "codigo": "<table border=\"1\">\n  <tr><th>Região</th><th>Vendas</th></tr>\n  <tr><td>Sul</td><td>120</td></tr>\n  <tr><td>Norte</td><td>80</td></tr>\n</table>",
+     "previa": "<table border=\"1\">\n  <tr><th>Região</th><th>Vendas</th></tr>\n  <tr><td>Sul</td><td>120</td></tr>\n  <tr><td>Norte</td><td>80</td></tr>\n</table>"
+    },
+    {
+     "titulo": {
+      "pt": "Pense em linhas",
+      "en": "Think in rows"
+     },
+     "texto": {
+      "pt": "Repare: a tabela é montada LINHA por linha. Não existe tag de coluna para os dados; a coluna é \"a 2ª célula de cada linha\". Por isso, se uma linha tiver uma célula a menos, tudo à direita escorrega.",
+      "en": "Notice: the table is built ROW by row. There is no column tag for data; a column is \"the 2nd cell of every row\". So if a row is missing a cell, everything to its right shifts."
+     }
+    },
+    {
+     "texto": {
+      "pt": "<th> não é só negrito: diz \"eu sou o título desta coluna (ou linha)\". Leitores de tela leem \"Vendas: 120\" porque sabem qual th manda em cada td. Com scope=\"col\" ou scope=\"row\" isso fica explícito.",
+      "en": "<th> isn’t just bold: it says \"I am the title of this column (or row)\". Screen readers say \"Vendas: 120\" because they know which th governs each td. scope=\"col\" or scope=\"row\" makes it explicit."
+     },
+     "codigo": "<tr><th scope=\"col\">Região</th><th scope=\"col\">Vendas</th></tr>\n<tr><th scope=\"row\">Sul</th><td>120</td></tr>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h7a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Cada LINHA de uma tabela é um…",
+      "en": "Each ROW of a table is a…"
+     },
+     "opcoes": [
+      "<td>",
+      "<tr>",
+      "<th>",
+      "<row>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "tr = table row.",
+      "en": "tr = table row."
+     }
+    },
+    {
+     "id": "h7a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Célula de cabeçalho de coluna:",
+      "en": "Column header cell:"
+     },
+     "opcoes": [
+      "<td>",
+      "<th>",
+      "<thead>",
+      "<caption>"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "th = table header.",
+      "en": "th = table header."
+     }
+    },
+    {
+     "id": "h7a.3",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Quantas colunas tem esta tabela?",
+      "en": "How many columns does this table have?"
+     },
+     "codigo": "<table>\n  <tr><th>Mês</th><th>Receita</th><th>Custo</th></tr>\n  <tr><td>jan</td><td>10</td><td>7</td></tr>\n</table>",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "Cada linha tem 3 células.",
+      "en": "Each row has 3 cells."
+     }
+    },
+    {
+     "id": "h7a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<table>\n  <___>\n    <th>Loja</th><th>Vendas</th>\n  </tr>\n  <tr>\n    <___>Centro</td><td>42</td>\n  </tr>\n</table>",
+     "lacunas": [
+      "tr",
+      "td"
+     ],
+     "extras": [
+      "th",
+      "table"
+     ],
+     "explicacao": {
+      "pt": "Linha: tr. Célula de dado: td.",
+      "en": "Row: tr. Data cell: td."
+     }
+    },
+    {
+     "id": "h7a.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma linha tem uma célula a menos que as outras. O que acontece?",
+      "en": "One row has one fewer cell than the others. What happens?"
+     },
+     "opcoes": [
+      {
+       "pt": "O navegador recusa a tabela",
+       "en": "The browser rejects the table"
+      },
+      {
+       "pt": "As células daquela linha ficam deslocadas para a esquerda",
+       "en": "That row’s cells shift to the left"
+      },
+      {
+       "pt": "A coluna some",
+       "en": "The column disappears"
+      },
+      {
+       "pt": "Nada muda",
+       "en": "Nothing changes"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "As células se encaixam na ordem; a que falta deixa um buraco no fim da linha.",
+      "en": "Cells fill in order; the missing one leaves a gap at the end of the row."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h7b",
+   "titulo": {
+    "pt": "Cabeça, corpo, rodapé e células mescladas",
+    "en": "Head, body, foot and merged cells"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Tabelas completas se dividem em <thead> (cabeçalho), <tbody> (dados) e <tfoot> (totais). <caption> é o título da tabela, logo depois de <table>.",
+      "en": "Complete tables are split into <thead> (header), <tbody> (data) and <tfoot> (totals). <caption> is the table’s title, right after <table>."
+     },
+     "codigo": "<table border=\"1\">\n  <caption>Vendas de março</caption>\n  <thead><tr><th>Região</th><th>Vendas</th></tr></thead>\n  <tbody>\n    <tr><td>Sul</td><td>120</td></tr>\n    <tr><td>Norte</td><td>80</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><td>200</td></tr></tfoot>\n</table>",
+     "previa": "<table border=\"1\">\n  <caption>Vendas de março</caption>\n  <thead><tr><th>Região</th><th>Vendas</th></tr></thead>\n  <tbody>\n    <tr><td>Sul</td><td>120</td></tr>\n    <tr><td>Norte</td><td>80</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><td>200</td></tr></tfoot>\n</table>"
+    },
+    {
+     "texto": {
+      "pt": "colspan=\"2\" faz uma célula ocupar duas colunas; rowspan=\"2\", duas linhas. É assim que se fazem cabeçalhos agrupados, como \"1º trimestre\" sobre jan, fev e mar.",
+      "en": "colspan=\"2\" makes a cell span two columns; rowspan=\"2\", two rows. That’s how grouped headers are made, like \"Q1\" above Jan, Feb and Mar."
+     },
+     "codigo": "<table border=\"1\">\n  <tr><th colspan=\"3\">1º trimestre</th></tr>\n  <tr><th>jan</th><th>fev</th><th>mar</th></tr>\n  <tr><td>10</td><td>12</td><td>15</td></tr>\n</table>",
+     "previa": "<table border=\"1\">\n  <tr><th colspan=\"3\">1º trimestre</th></tr>\n  <tr><th>jan</th><th>fev</th><th>mar</th></tr>\n  <tr><td>10</td><td>12</td><td>15</td></tr>\n</table>"
+    },
+    {
+     "titulo": {
+      "pt": "A tabela que o pandas gera",
+      "en": "The table pandas makes"
+     },
+     "texto": {
+      "pt": "Quando o pandas faz df.to_html(), sai uma tabela assim: <table class=\"dataframe\">, com <thead>, <tbody>, e o índice do DataFrame virando <th> no começo de cada linha. Agora você sabe ler isso.",
+      "en": "When pandas runs df.to_html(), you get a table like this: <table class=\"dataframe\">, with <thead>, <tbody>, and the DataFrame index becoming a <th> at the start of each row. Now you can read it."
+     },
+     "codigo": "<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\"><th></th><th>vendas</th></tr>\n  </thead>\n  <tbody>\n    <tr><th>Sul</th><td>120</td></tr>\n  </tbody>\n</table>",
+     "previa": "<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\"><th></th><th>vendas</th></tr>\n  </thead>\n  <tbody>\n    <tr><th>Sul</th><td>120</td></tr>\n  </tbody>\n</table>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h7b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "A linha de TOTAL de uma tabela vai, de preferência, em…",
+      "en": "The TOTAL row of a table preferably goes in…"
+     },
+     "opcoes": [
+      "<thead>",
+      "<tbody>",
+      "<tfoot>",
+      "<caption>"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "tfoot = rodapé da tabela.",
+      "en": "tfoot = table footer."
+     }
+    },
+    {
+     "id": "h7b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O título \"Vendas de março\" da tabela vai em…",
+      "en": "The table’s title \"Vendas de março\" goes in…"
+     },
+     "opcoes": [
+      "<caption>",
+      "<title>",
+      "<th>",
+      "<h1>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "caption é a legenda/título da própria tabela.",
+      "en": "caption is the table’s own title."
+     }
+    },
+    {
+     "id": "h7b.3",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Uma célula com colspan=\"3\" ocupa quantas colunas?",
+      "en": "How many columns does a cell with colspan=\"3\" span?"
+     },
+     "resposta": "3",
+     "explicacao": {
+      "pt": "colspan = quantas colunas a célula atravessa.",
+      "en": "colspan = how many columns the cell spans."
+     }
+    },
+    {
+     "id": "h7b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Na tabela do pandas, onde aparece o índice (Sul)?",
+      "en": "In the pandas table, where does the index (Sul) appear?"
+     },
+     "codigo": "<tr><th>Sul</th><td>120</td></tr>",
+     "opcoes": [
+      {
+       "pt": "Num <td>",
+       "en": "In a <td>"
+      },
+      {
+       "pt": "Num <th> no começo da linha",
+       "en": "In a <th> at the start of the row"
+      },
+      {
+       "pt": "No <caption>",
+       "en": "In the <caption>"
+      },
+      {
+       "pt": "Não aparece",
+       "en": "It doesn’t appear"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "O índice vira um cabeçalho de linha: <th>.",
+      "en": "The index becomes a row header: <th>."
+     }
+    },
+    {
+     "id": "h7b.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte uma tabela com cabeçalho separado",
+      "en": "Build a table with a separate header"
+     },
+     "blocos": [
+      "<table>",
+      "<thead>",
+      "<tr><th>Mês</th></tr>",
+      "</thead>",
+      "<tbody>",
+      "<tr><td>jan</td></tr>",
+      "</tbody>",
+      "</table>"
+     ],
+     "extras": [
+      "<tfoot>"
+     ],
+     "explicacao": {
+      "pt": "thead com os títulos, depois tbody com os dados.",
+      "en": "thead with the titles, then tbody with the data."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh07",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "A tabela do relatório",
+   "en": "The report table"
+  },
+  "enunciado": {
+   "pt": "Faça uma tabela com: caption \"Vendas por região\", um thead com as colunas Região e Vendas, um tbody com pelo menos 3 regiões e um tfoot com o Total.",
+   "en": "Make a table with: caption \"Vendas por região\", a thead with the columns Região and Vendas, a tbody with at least 3 regions and a tfoot with the Total."
+  },
+  "inicial": "<table>\n  \n</table>\n",
+  "solucao": "<table>\n  <caption>Vendas por região</caption>\n  <thead><tr><th>Região</th><th>Vendas</th></tr></thead>\n  <tbody>\n    <tr><td>Sul</td><td>120</td></tr>\n    <tr><td>Norte</td><td>80</td></tr>\n    <tr><td>Sudeste</td><td>300</td></tr>\n  </tbody>\n  <tfoot><tr><th>Total</th><td>500</td></tr></tfoot>\n</table>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Tem caption \"Vendas por região\"",
+     "en": "Has caption \"Vendas por região\""
+    },
+    "sel": "table caption",
+    "texto": "Vendas por região"
+   },
+   {
+    "descricao": {
+     "pt": "Cabeçalho com 2 colunas <th>",
+     "en": "Header with 2 <th> columns"
+    },
+    "sel": "thead th",
+    "conta": 2
+   },
+   {
+    "descricao": {
+     "pt": "Pelo menos 3 linhas no tbody",
+     "en": "At least 3 rows in tbody"
+    },
+    "sel": "tbody tr",
+    "conta": 3
+   },
+   {
+    "descricao": {
+     "pt": "Um tfoot com \"Total\"",
+     "en": "A tfoot with \"Total\""
+    },
+    "sel": "tfoot",
+    "texto": "Total"
+   }
+  ]
+ }
+}

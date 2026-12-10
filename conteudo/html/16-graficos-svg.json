@@ -1,0 +1,350 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Gráficos em SVG",
+  "en": "Charts in SVG"
+ },
+ "descricao": {
+  "pt": "Como os gráficos dos relatórios são desenhados",
+  "en": "How report charts are drawn"
+ },
+ "licoes": [
+  {
+   "id": "h16a",
+   "titulo": {
+    "pt": "Desenhando com SVG",
+    "en": "Drawing with SVG"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "SVG é HTML para desenho: formas descritas em texto, que não perdem qualidade no zoom. Muitos gráficos de relatório (matplotlib, Plotly, D3) são SVG por dentro.",
+      "en": "SVG is HTML for drawing: shapes described as text that stay sharp at any zoom. Many report charts (matplotlib, Plotly, D3) are SVG inside."
+     },
+     "codigo": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <rect x=\"10\" y=\"40\" width=\"40\" height=\"70\" fill=\"#1f4fbf\"/>\n  <rect x=\"70\" y=\"20\" width=\"40\" height=\"90\" fill=\"#1f4fbf\"/>\n  <rect x=\"130\" y=\"60\" width=\"40\" height=\"50\" fill=\"#d62828\"/>\n  <line x1=\"0\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#111\"/>\n  <text x=\"190\" y=\"30\" font-size=\"14\">Vendas</text>\n</svg>",
+     "previa": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <rect x=\"10\" y=\"40\" width=\"40\" height=\"70\" fill=\"#1f4fbf\"/>\n  <rect x=\"70\" y=\"20\" width=\"40\" height=\"90\" fill=\"#1f4fbf\"/>\n  <rect x=\"130\" y=\"60\" width=\"40\" height=\"50\" fill=\"#d62828\"/>\n  <line x1=\"0\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#111\"/>\n  <text x=\"190\" y=\"30\" font-size=\"14\">Vendas</text>\n</svg>"
+    },
+    {
+     "texto": {
+      "pt": "As formas: <rect> (retângulo: x, y, width, height), <circle> (cx, cy, r), <line> (x1, y1, x2, y2), <path> (qualquer forma, com comandos M, L, C...), <text>. fill é a cor de dentro; stroke, a da borda.",
+      "en": "The shapes: <rect> (x, y, width, height), <circle> (cx, cy, r), <line> (x1, y1, x2, y2), <path> (any shape, with M, L, C... commands), <text>. fill is the inside color; stroke, the outline."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "O y é de ponta-cabeça",
+      "en": "y is upside down"
+     },
+     "texto": {
+      "pt": "ATENÇÃO: no SVG, o y cresce para BAIXO. y=\"0\" é o topo. Por isso, num gráfico de barras, a barra mais alta tem o MENOR y. Quem lê o código precisa inverter a cabeça.",
+      "en": "NOTE: in SVG, y grows DOWNWARD. y=\"0\" is the top. So in a bar chart, the tallest bar has the SMALLEST y. Anyone reading the code has to flip their thinking."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h16a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual forma desenha um retângulo?",
+      "en": "Which shape draws a rectangle?"
+     },
+     "opcoes": [
+      "<rect>",
+      "<box>",
+      "<square>",
+      "<div>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "rect = rectangle.",
+      "en": "rect = rectangle."
+     }
+    },
+    {
+     "id": "h16a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "No SVG do cartão, qual barra é a mais ALTA?",
+      "en": "In the card’s SVG, which bar is the TALLEST?"
+     },
+     "codigo": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <rect x=\"10\" y=\"40\" width=\"40\" height=\"70\" fill=\"#1f4fbf\"/>\n  <rect x=\"70\" y=\"20\" width=\"40\" height=\"90\" fill=\"#1f4fbf\"/>\n  <rect x=\"130\" y=\"60\" width=\"40\" height=\"50\" fill=\"#d62828\"/>\n  <line x1=\"0\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#111\"/>\n  <text x=\"190\" y=\"30\" font-size=\"14\">Vendas</text>\n</svg>",
+     "opcoes": [
+      {
+       "pt": "a 1ª (y=40)",
+       "en": "the 1st (y=40)"
+      },
+      {
+       "pt": "a 2ª (y=20)",
+       "en": "the 2nd (y=20)"
+      },
+      {
+       "pt": "a 3ª (y=60)",
+       "en": "the 3rd (y=60)"
+      },
+      {
+       "pt": "todas iguais",
+       "en": "all equal"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Menor y e maior height: começa mais perto do topo.",
+      "en": "Smallest y and largest height: it starts closest to the top."
+     }
+    },
+    {
+     "id": "h16a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para pintar o DENTRO de uma forma:",
+      "en": "To paint the INSIDE of a shape:"
+     },
+     "opcoes": [
+      "fill",
+      "stroke",
+      "color",
+      "background"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "fill preenche; stroke contorna.",
+      "en": "fill fills; stroke outlines."
+     }
+    },
+    {
+     "id": "h16a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<circle c___=\"50\" cy=\"50\" ___=\"20\" fill=\"#f4c20d\"/>",
+     "lacunas": [
+      "x",
+      "r"
+     ],
+     "extras": [
+      "y",
+      "w"
+     ],
+     "explicacao": {
+      "pt": "Círculo: centro (cx, cy) e raio (r).",
+      "en": "Circle: center (cx, cy) and radius (r)."
+     }
+    },
+    {
+     "id": "h16a.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "No SVG, em que valor de y fica o topo?",
+      "en": "In SVG, what y value is the top?"
+     },
+     "resposta": "0",
+     "explicacao": {
+      "pt": "y cresce para baixo a partir de 0.",
+      "en": "y grows downward from 0."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h16b",
+   "titulo": {
+    "pt": "Lendo um gráfico pelo código",
+    "en": "Reading a chart from its code"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "viewBox=\"0 0 240 120\" define o sistema de coordenadas interno: 240 de largura, 120 de altura. O SVG pode ser exibido em qualquer tamanho; os números de dentro continuam valendo.",
+      "en": "viewBox=\"0 0 240 120\" sets the internal coordinate system: 240 wide, 120 tall. The SVG can be shown at any size; the numbers inside still hold."
+     }
+    },
+    {
+     "texto": {
+      "pt": "<g> agrupa formas (como uma div do SVG); transform=\"translate(20,10)\" move o grupo inteiro. <title> dentro de uma forma vira dica ao passar o mouse e texto para leitor de tela.",
+      "en": "<g> groups shapes (like an SVG div); transform=\"translate(20,10)\" moves the whole group. A <title> inside a shape becomes a tooltip and screen-reader text."
+     },
+     "codigo": "<svg width=\"200\" height=\"80\" viewBox=\"0 0 200 80\">\n  <g transform=\"translate(10,10)\">\n    <rect width=\"60\" height=\"60\" fill=\"#f4c20d\">\n      <title>Sul: 60</title>\n    </rect>\n    <rect x=\"70\" y=\"20\" width=\"60\" height=\"40\" fill=\"#1f4fbf\">\n      <title>Norte: 40</title>\n    </rect>\n  </g>\n</svg>",
+     "previa": "<svg width=\"200\" height=\"80\" viewBox=\"0 0 200 80\">\n  <g transform=\"translate(10,10)\">\n    <rect width=\"60\" height=\"60\" fill=\"#f4c20d\">\n      <title>Sul: 60</title>\n    </rect>\n    <rect x=\"70\" y=\"20\" width=\"60\" height=\"40\" fill=\"#1f4fbf\">\n      <title>Norte: 40</title>\n    </rect>\n  </g>\n</svg>"
+    },
+    {
+     "titulo": {
+      "pt": "Gráfico não substitui tabela",
+      "en": "A chart doesn’t replace a table"
+     },
+     "texto": {
+      "pt": "Um gráfico em SVG é uma IMAGEM dos números, não os números. Para quem não enxerga o gráfico (ou para conferir), o relatório deve ter também a tabela ou um texto com a conclusão. Gráfico sem tabela não dá para auditar.",
+      "en": "An SVG chart is a PICTURE of the numbers, not the numbers. For anyone who can’t see the chart (or to check it), the report should also have the table or a sentence with the conclusion. A chart without a table can’t be audited."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h16b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Que tag agrupa formas no SVG?",
+      "en": "Which tag groups shapes in SVG?"
+     },
+     "opcoes": [
+      "<g>",
+      "<group>",
+      "<div>",
+      "<svg-group>"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "g = group.",
+      "en": "g = group."
+     }
+    },
+    {
+     "id": "h16b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "viewBox=\"0 0 100 50\" significa um desenho de…",
+      "en": "viewBox=\"0 0 100 50\" means a drawing…"
+     },
+     "opcoes": [
+      {
+       "pt": "100 de largura por 50 de altura (unidades internas)",
+       "en": "100 wide by 50 tall (internal units)"
+      },
+      {
+       "pt": "100px fixos",
+       "en": "a fixed 100px"
+      },
+      {
+       "pt": "100 formas",
+       "en": "100 shapes"
+      },
+      {
+       "pt": "50% de zoom",
+       "en": "50% zoom"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Os dois últimos números são largura e altura do sistema de coordenadas.",
+      "en": "The last two numbers are the coordinate system’s width and height."
+     }
+    },
+    {
+     "id": "h16b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como dar uma dica ao passar o mouse numa barra do SVG?",
+      "en": "How do you add a hover tooltip to an SVG bar?"
+     },
+     "opcoes": [
+      {
+       "pt": "<title> dentro do <rect>",
+       "en": "<title> inside the <rect>"
+      },
+      {
+       "pt": "alt=\"...\"",
+       "en": "alt=\"...\""
+      },
+      {
+       "pt": "href",
+       "en": "href"
+      },
+      {
+       "pt": "<caption>",
+       "en": "<caption>"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "<title> dentro da forma.",
+      "en": "<title> inside the shape."
+     }
+    },
+    {
+     "id": "h16b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O gráfico do relatório está bonito, mas sem tabela. O problema é…",
+      "en": "The report chart looks nice, but has no table. The problem is…"
+     },
+     "opcoes": [
+      {
+       "pt": "nenhum",
+       "en": "none"
+      },
+      {
+       "pt": "não dá para conferir os valores nem ler sem enxergar",
+       "en": "you can’t check the values or read it without seeing it"
+      },
+      {
+       "pt": "o arquivo fica grande",
+       "en": "the file gets big"
+      },
+      {
+       "pt": "o SVG não imprime",
+       "en": "SVG doesn’t print"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Gráfico mostra a forma; a tabela permite conferir.",
+      "en": "A chart shows the shape; a table lets you check."
+     }
+    },
+    {
+     "id": "h16b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Uma barra tem y=\"30\" e height=\"70\" num viewBox de altura 100. Em que y está a base dela?",
+      "en": "A bar has y=\"30\" and height=\"70\" in a viewBox 100 tall. At what y is its base?"
+     },
+     "resposta": "100",
+     "explicacao": {
+      "pt": "30 + 70 = 100: encosta no chão.",
+      "en": "30 + 70 = 100: it touches the floor."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh16",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Seu gráfico de barras",
+   "en": "Your bar chart"
+  },
+  "enunciado": {
+   "pt": "Dentro do <svg>, desenhe 3 barras <rect> com a base em y=100 (y + height = 100), com alturas diferentes, e um <text> com o título \"Vendas\".",
+   "en": "Inside the <svg>, draw 3 <rect> bars with their base at y=100 (y + height = 100), with different heights, and a <text> with the title \"Vendas\"."
+  },
+  "inicial": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <line x1=\"0\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#111\"/>\n  \n</svg>\n",
+  "solucao": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <line x1=\"0\" y1=\"100\" x2=\"240\" y2=\"100\" stroke=\"#111\"/>\n  <rect x=\"20\" y=\"40\" width=\"40\" height=\"60\" fill=\"#1f4fbf\"/>\n  <rect x=\"80\" y=\"20\" width=\"40\" height=\"80\" fill=\"#1f4fbf\"/>\n  <rect x=\"140\" y=\"70\" width=\"40\" height=\"30\" fill=\"#d62828\"/>\n  <text x=\"190\" y=\"20\">Vendas</text>\n</svg>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "Pelo menos 3 barras <rect>",
+     "en": "At least 3 <rect> bars"
+    },
+    "sel": "svg rect",
+    "conta": 3
+   },
+   {
+    "descricao": {
+     "pt": "Todas as barras encostam em y=100",
+     "en": "Every bar touches y=100"
+    },
+    "sel": "svg rect",
+    "base": 100
+   },
+   {
+    "descricao": {
+     "pt": "Um <text> \"Vendas\"",
+     "en": "A <text> \"Vendas\""
+    },
+    "sel": "svg text",
+    "texto": "Vendas"
+   }
+  ]
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Eventos",
+  "en": "Events"
+ },
+ "descricao": {
+  "pt": "Reagir a cliques, digitação e mudanças",
+  "en": "Reacting to clicks, typing and changes"
+ },
+ "licoes": [
+  {
+   "id": "j14a",
+   "titulo": {
+    "pt": "addEventListener",
+    "en": "addEventListener"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "A página fica parada esperando. Quando algo acontece (clique, tecla, mudança num campo), o navegador dispara um EVENTO. addEventListener diz: \"quando acontecer isto, rode esta função\".",
+      "en": "The page sits waiting. When something happens (a click, a key, a field change), the browser fires an EVENT. addEventListener says: \"when this happens, run this function\"."
+     },
+     "codigo": "const botao = document.querySelector(\"#exportar\");\nbotao.addEventListener(\"click\", () => {\n  console.log(\"clicou!\");\n});"
+    },
+    {
+     "texto": {
+      "pt": "Eventos comuns: click; input (cada tecla num campo); change (seleção numa lista, caixa marcada); submit (envio de formulário); keydown (tecla); DOMContentLoaded (o HTML terminou de carregar).",
+      "en": "Common events: click; input (each key in a field); change (selection in a dropdown, checkbox ticked); submit (form sent); keydown (key); DOMContentLoaded (HTML finished loading)."
+     }
+    },
+    {
+     "titulo": {
+      "pt": "Passe, não chame",
+      "en": "Pass, don’t call"
+     },
+     "texto": {
+      "pt": "Repare: você passa a FUNÇÃO, não chama. addEventListener(\"click\", salvar) está certo; addEventListener(\"click\", salvar()) roda salvar na hora e passa o resultado: bug clássico.",
+      "en": "Note: you pass the FUNCTION, you don’t call it. addEventListener(\"click\", salvar) is right; addEventListener(\"click\", salvar()) runs salvar immediately and passes the result: a classic bug."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j14a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual evento dispara a cada tecla num campo de busca?",
+      "en": "Which event fires on each key in a search field?"
+     },
+     "opcoes": [
+      "input",
+      "click",
+      "submit",
+      "load"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "input acompanha a digitação.",
+      "en": "input follows typing."
+     }
+    },
+    {
+     "id": "j14a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linha está certa?",
+      "en": "Which line is right?"
+     },
+     "opcoes": [
+      "btn.addEventListener(\"click\", salvar)",
+      "btn.addEventListener(\"click\", salvar())",
+      "btn.addEventListener(click, salvar)",
+      "btn.onClick(salvar)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Passa a função sem parênteses.",
+      "en": "Pass the function without parentheses."
+     }
+    },
+    {
+     "id": "j14a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Escolher outra opção num <select> dispara…",
+      "en": "Picking another option in a <select> fires…"
+     },
+     "opcoes": [
+      "change",
+      "click",
+      "hover",
+      "keydown"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "change = o valor mudou.",
+      "en": "change = the value changed."
+     }
+    },
+    {
+     "id": "j14a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O script está no <head> e não acha a tabela. Uma solução:",
+      "en": "The script is in <head> and can’t find the table. One fix:"
+     },
+     "opcoes": [
+      {
+       "pt": "Esperar o DOMContentLoaded",
+       "en": "Wait for DOMContentLoaded"
+      },
+      {
+       "pt": "Usar innerHTML",
+       "en": "Use innerHTML"
+      },
+      {
+       "pt": "Tirar o charset",
+       "en": "Remove the charset"
+      },
+      {
+       "pt": "Usar ==",
+       "en": "Use =="
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Ou pôr o script no fim do body, ou usar defer.",
+      "en": "Or put the script at the end of body, or use defer."
+     }
+    },
+    {
+     "id": "j14a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "campo.___(\"input\", filtrar);",
+     "lacunas": [
+      "addEventListener"
+     ],
+     "extras": [
+      "onEvent",
+      "listen"
+     ],
+     "explicacao": {
+      "pt": "addEventListener(evento, função).",
+      "en": "addEventListener(event, function)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j14b",
+   "titulo": {
+    "pt": "O objeto do evento e o filtro de tabela",
+    "en": "The event object and the table filter"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "A função recebe um objeto com detalhes do evento. event.target é o elemento que disparou; event.target.value é o que está escrito no campo.",
+      "en": "The function receives an object with event details. event.target is the element that fired; event.target.value is what’s typed in the field."
+     },
+     "codigo": "busca.addEventListener(\"input\", e => {\n  console.log(e.target.value);\n});"
+    },
+    {
+     "titulo": {
+      "pt": "Todo filtro é assim",
+      "en": "Every filter is like this"
+     },
+     "texto": {
+      "pt": "O filtro de tabela que você vê em todo relatório interativo é isto: a cada tecla, passa pelas linhas e esconde as que não contêm o termo.",
+      "en": "The table filter you see in every interactive report is this: on each key, go through the rows and hide the ones without the term."
+     },
+     "codigo": "busca.addEventListener(\"input\", e => {\n  const termo = e.target.value.toLowerCase();\n  for (const tr of document.querySelectorAll(\"tbody tr\")) {\n    const bate = tr.textContent.toLowerCase().includes(termo);\n    tr.hidden = !bate;\n  }\n});"
+    },
+    {
+     "texto": {
+      "pt": "event.preventDefault() impede o comportamento padrão: um link não navega, um formulário não recarrega a página. Quase todo formulário tratado em JS começa com ele.",
+      "en": "event.preventDefault() stops the default behavior: a link doesn’t navigate, a form doesn’t reload the page. Almost every JS-handled form starts with it."
+     },
+     "codigo": "form.addEventListener(\"submit\", e => {\n  e.preventDefault();\n  // trata os dados aqui\n});"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j14b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde está o texto digitado no campo?",
+      "en": "Where is the text typed in the field?"
+     },
+     "opcoes": [
+      "e.target.value",
+      "e.value",
+      "e.text",
+      "e.target.textContent"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "target é o campo; value, o conteúdo.",
+      "en": "target is the field; value, its contents."
+     }
+    },
+    {
+     "id": "j14b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const linhas = [\"Sul\", \"Norte\", \"Sudeste\"];\nconst termo = \"SU\".toLowerCase();\nfor (const l of linhas) {\n  if (l.toLowerCase().includes(termo)) console.log(l);\n}",
+     "resposta": "Sul\nSudeste",
+     "explicacao": {
+      "pt": "As linhas que contêm \"su\", ignorando maiúsculas.",
+      "en": "Rows containing \"su\", ignoring case."
+     }
+    },
+    {
+     "id": "j14b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para o formulário não recarregar a página ao enviar:",
+      "en": "To stop the form from reloading the page on submit:"
+     },
+     "opcoes": [
+      "e.preventDefault()",
+      "e.stop()",
+      "return false no HTML",
+      "form.cancel()"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "preventDefault cancela o comportamento padrão.",
+      "en": "preventDefault cancels the default behavior."
+     }
+    },
+    {
+     "id": "j14b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "tr.hidden = true faz o quê?",
+      "en": "What does tr.hidden = true do?"
+     },
+     "opcoes": [
+      {
+       "pt": "Esconde a linha (atributo hidden)",
+       "en": "Hides the row (hidden attribute)"
+      },
+      {
+       "pt": "Apaga a linha do arquivo",
+       "en": "Deletes the row from the file"
+      },
+      {
+       "pt": "Pinta de cinza",
+       "en": "Greys it out"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Esconde, mas o dado continua na página.",
+      "en": "Hides it, but the data stays on the page."
+     }
+    },
+    {
+     "id": "j14b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const termo = e.___.value.___();",
+     "lacunas": [
+      "target",
+      "toLowerCase"
+     ],
+     "extras": [
+      "value",
+      "lower"
+     ],
+     "explicacao": {
+      "pt": "Pega o valor do campo e põe em minúsculas.",
+      "en": "Takes the field value and lowercases it."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj14",
+  "tipo": "js",
+  "titulo": {
+   "pt": "A lógica do filtro",
+   "en": "The filter logic"
+  },
+  "enunciado": {
+   "pt": "Escreva filtrar(linhas, termo): devolve só as linhas cuja região contém o termo, sem diferenciar maiúsculas. O código mostra o resultado de duas buscas. Saída esperada:\nSul, Sudeste\nNorte",
+   "en": "Write filtrar(linhas, termo): returns only the rows whose region contains the term, ignoring case. The code logs the result of two searches. Expected output:\nSul, Sudeste\nNorte"
+  },
+  "inicial": "function filtrar(linhas, termo) {\n  return linhas;\n}\nconst linhas = [{ regiao: \"Sul\" }, { regiao: \"Norte\" }, { regiao: \"Sudeste\" }];\nconsole.log(filtrar(linhas, \"SU\").map(l => l.regiao).join(\", \"));\nconsole.log(filtrar(linhas, \"nor\").map(l => l.regiao).join(\", \"));\n",
+  "solucao": "function filtrar(linhas, termo) {\n  const t = termo.toLowerCase();\n  return linhas.filter(l => l.regiao.toLowerCase().includes(t));\n}\nconst linhas = [{ regiao: \"Sul\" }, { regiao: \"Norte\" }, { regiao: \"Sudeste\" }];\nconsole.log(filtrar(linhas, \"SU\").map(l => l.regiao).join(\", \"));\nconsole.log(filtrar(linhas, \"nor\").map(l => l.regiao).join(\", \"));\n",
+  "saida": "Sul, Sudeste\nNorte"
+ }
+}

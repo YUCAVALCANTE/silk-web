@@ -1,0 +1,303 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "O DOM",
+  "en": "The DOM"
+ },
+ "descricao": {
+  "pt": "Como o JavaScript mexe na página",
+  "en": "How JavaScript changes the page"
+ },
+ "licoes": [
+  {
+   "id": "j13a",
+   "titulo": {
+    "pt": "Encontrar elementos",
+    "en": "Finding elements"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "A página vira objetos",
+      "en": "The page becomes objects"
+     },
+     "texto": {
+      "pt": "Quando o navegador lê o HTML, monta uma árvore de objetos: o DOM (Document Object Model). document é a página inteira. Cada tag vira um objeto que o JavaScript pode ler e mudar.",
+      "en": "When the browser reads HTML, it builds a tree of objects: the DOM (Document Object Model). document is the whole page. Each tag becomes an object JavaScript can read and change."
+     }
+    },
+    {
+     "texto": {
+      "pt": "document.querySelector(seletor) acha o PRIMEIRO elemento que bate com um seletor de CSS (sim, os mesmos do CSS!). querySelectorAll acha TODOS e devolve uma lista.",
+      "en": "document.querySelector(selector) finds the FIRST element matching a CSS selector (yes, the same ones as CSS!). querySelectorAll finds ALL of them and returns a list."
+     },
+     "codigo": "// <p id=\"total\">0</p>\n// <td class=\"valor\">120</td> <td class=\"valor\">80</td>\nconst total = document.querySelector(\"#total\");\nconst valores = document.querySelectorAll(\".valor\");\nconsole.log(valores.length);   // 2"
+    },
+    {
+     "titulo": {
+      "pt": "O erro do null",
+      "en": "The null error"
+     },
+     "texto": {
+      "pt": "Se nada bate, querySelector devolve null, e mexer em null dá o erro mais comum do JS: \"TypeError: Cannot read properties of null\". Quase sempre é um seletor errado ou o script rodando antes do HTML existir.",
+      "en": "If nothing matches, querySelector returns null, and touching null gives JS’s most common error: \"TypeError: Cannot read properties of null\". It’s almost always a wrong selector or the script running before the HTML exists."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j13a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como achar o elemento com id=\"grafico\"?",
+      "en": "How do you find the element with id=\"grafico\"?"
+     },
+     "opcoes": [
+      "document.querySelector(\"#grafico\")",
+      "document.querySelector(\"grafico\")",
+      "document.querySelector(\".grafico\")",
+      "document.grafico"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Mesmo seletor do CSS: # para id.",
+      "en": "Same selector as CSS: # for id."
+     }
+    },
+    {
+     "id": "j13a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para pegar TODAS as linhas da tabela:",
+      "en": "To get ALL table rows:"
+     },
+     "opcoes": [
+      "document.querySelectorAll(\"tr\")",
+      "document.querySelector(\"tr\")",
+      "document.tr",
+      "document.getAll(\"tr\")"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "querySelectorAll devolve todas.",
+      "en": "querySelectorAll returns them all."
+     }
+    },
+    {
+     "id": "j13a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "\"Cannot read properties of null (reading 'textContent')\" quer dizer…",
+      "en": "\"Cannot read properties of null (reading 'textContent')\" means…"
+     },
+     "opcoes": [
+      {
+       "pt": "o querySelector não achou o elemento",
+       "en": "querySelector didn’t find the element"
+      },
+      {
+       "pt": "o texto é grande demais",
+       "en": "the text is too long"
+      },
+      {
+       "pt": "falta internet",
+       "en": "no internet"
+      },
+      {
+       "pt": "o CSS está errado",
+       "en": "the CSS is wrong"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "null = não encontrado. Confira o seletor.",
+      "en": "null = not found. Check the selector."
+     }
+    },
+    {
+     "id": "j13a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que document representa?",
+      "en": "What does document represent?"
+     },
+     "opcoes": [
+      {
+       "pt": "A página inteira carregada",
+       "en": "The whole loaded page"
+      },
+      {
+       "pt": "O arquivo .js",
+       "en": "The .js file"
+      },
+      {
+       "pt": "A pasta do site",
+       "en": "The site folder"
+      },
+      {
+       "pt": "O console",
+       "en": "The console"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "document é a raiz do DOM.",
+      "en": "document is the DOM’s root."
+     }
+    },
+    {
+     "id": "j13a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const linhas = document.___(\"tbody tr\");\nconsole.log(linhas.___);",
+     "lacunas": [
+      "querySelectorAll",
+      "length"
+     ],
+     "extras": [
+      "querySelector",
+      "size"
+     ],
+     "explicacao": {
+      "pt": "Todas as linhas, e quantas são.",
+      "en": "All rows, and how many there are."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j13b",
+   "titulo": {
+    "pt": "Mudar a página",
+    "en": "Changing the page"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "textContent lê ou troca o TEXTO de um elemento. classList.add/remove/toggle liga e desliga classes, e o CSS cuida do visual. style.propriedade muda o CSS direto.",
+      "en": "textContent reads or replaces an element’s TEXT. classList.add/remove/toggle turns classes on and off, and CSS handles the look. style.property changes CSS directly."
+     },
+     "codigo": "const el = document.querySelector(\"#total\");\nel.textContent = \"R$ 1.200\";\nel.classList.add(\"destaque\");\nel.style.color = \"#d62828\";"
+    },
+    {
+     "texto": {
+      "pt": "innerHTML troca o HTML de dentro, interpretando tags. É o que os relatórios usam para montar tabelas com template literals. Poderoso, mas perigoso com dados de fora (você vai ver por quê no mundo 16).",
+      "en": "innerHTML replaces the HTML inside, interpreting tags. It’s what reports use to build tables with template literals. Powerful, but dangerous with outside data (you’ll see why in world 16)."
+     },
+     "codigo": "const dados = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: 80 }];\nconst corpo = document.querySelector(\"tbody\");\ncorpo.innerHTML = dados\n  .map(d => `<tr><td>${d.r}</td><td>${d.v}</td></tr>`)\n  .join(\"\");"
+    },
+    {
+     "texto": {
+      "pt": "createElement cria um elemento novo; append o coloca dentro de outro. É mais longo, porém mais seguro que innerHTML.",
+      "en": "createElement creates a new element; append puts it inside another. It’s longer, but safer than innerHTML."
+     },
+     "codigo": "const li = document.createElement(\"li\");\nli.textContent = \"Novo item\";\ndocument.querySelector(\"ul\").append(li);"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j13b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para trocar só o texto de um elemento, sem interpretar tags:",
+      "en": "To replace only an element’s text, without interpreting tags:"
+     },
+     "opcoes": [
+      "textContent",
+      "innerHTML",
+      "outerHTML",
+      "style"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "textContent trata tudo como texto.",
+      "en": "textContent treats everything as text."
+     }
+    },
+    {
+     "id": "j13b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para ligar a classe \"neg\" num elemento:",
+      "en": "To turn on the \"neg\" class on an element:"
+     },
+     "opcoes": [
+      "el.classList.add(\"neg\")",
+      "el.class = \"neg\"",
+      "el.style.neg = true",
+      "el.addClass(\"neg\")"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "classList.add.",
+      "en": "classList.add."
+     }
+    },
+    {
+     "id": "j13b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const dados = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: 80 }];\nconsole.log(dados.map(d => `<tr><td>${d.r}</td><td>${d.v}</td></tr>`).join(\"\"));",
+     "resposta": "<tr><td>Sul</td><td>120</td></tr><tr><td>Norte</td><td>80</td></tr>",
+     "explicacao": {
+      "pt": "map gera uma linha por item; join(\"\") junta sem separador.",
+      "en": "map makes a row per item; join(\"\") joins without a separator."
+     }
+    },
+    {
+     "id": "j13b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "el.style.backgroundColor = \"yellow\" equivale a qual CSS?",
+      "en": "el.style.backgroundColor = \"yellow\" is which CSS?"
+     },
+     "opcoes": [
+      "background-color: yellow",
+      "backgroundColor: yellow",
+      "bg: yellow",
+      "color: yellow"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "No JS, propriedades com hífen viram camelCase.",
+      "en": "In JS, hyphenated properties become camelCase."
+     }
+    },
+    {
+     "id": "j13b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const p = document.___(\"p\");\np.textContent = \"Olá\";\ndocument.body.___(p);",
+     "lacunas": [
+      "createElement",
+      "append"
+     ],
+     "extras": [
+      "querySelector",
+      "innerHTML"
+     ],
+     "explicacao": {
+      "pt": "Cria o elemento e põe na página.",
+      "en": "Create the element and put it on the page."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj13",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Monte as linhas da tabela",
+   "en": "Build the table rows"
+  },
+  "enunciado": {
+   "pt": "Escreva a função linha(d) que devolve uma linha de tabela. Valores negativos ganham class=\"neg\" no <td> do valor. A saída deve ser exatamente:\n<tr><td>Sul</td><td>120</td></tr>\n<tr><td>Norte</td><td class=\"neg\">-15</td></tr>",
+   "en": "Write the function linha(d) that returns a table row. Negative values get class=\"neg\" on the value <td>. The output must be exactly:\n<tr><td>Sul</td><td>120</td></tr>\n<tr><td>Norte</td><td class=\"neg\">-15</td></tr>"
+  },
+  "inicial": "function linha(d) {\n  // devolva o HTML da linha\n}\nconst dados = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: -15 }];\nfor (const d of dados) console.log(linha(d));\n",
+  "solucao": "function linha(d) {\n  const cls = d.v < 0 ? ' class=\"neg\"' : \"\";\n  return `<tr><td>${d.r}</td><td${cls}>${d.v}</td></tr>`;\n}\nconst dados = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: -15 }];\nfor (const d of dados) console.log(linha(d));\n",
+  "saida": "<tr><td>Sul</td><td>120</td></tr>\n<tr><td>Norte</td><td class=\"neg\">-15</td></tr>"
+ }
+}

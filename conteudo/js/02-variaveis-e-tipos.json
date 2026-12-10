@@ -1,0 +1,263 @@
+{
+ "cor": "#f4c20d",
+ "corTexto": "#111111",
+ "titulo": {
+  "pt": "Variáveis e tipos",
+  "en": "Variables and types"
+ },
+ "descricao": {
+  "pt": "let, const, typeof e conversões",
+  "en": "let, const, typeof and conversions"
+ },
+ "licoes": [
+  {
+   "id": "j2a",
+   "titulo": {
+    "pt": "Guardando valores",
+    "en": "Storing values"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma variável é um nome para um valor. const cria uma que não muda; let cria uma que pode mudar. Você vai ver var em códigos antigos: funciona parecido com let, mas com regras confusas; evite.",
+      "en": "A variable is a name for a value. const creates one that doesn’t change; let creates one that can. You’ll see var in old code: it works much like let, but with confusing rules; avoid it."
+     },
+     "codigo": "const meta = 1000;\nlet vendas = 800;\nvendas = vendas + 150;\nconsole.log(vendas);   // 950"
+    },
+    {
+     "titulo": {
+      "pt": "= guarda",
+      "en": "= stores"
+     },
+     "texto": {
+      "pt": "= é ATRIBUIÇÃO (\"guarde isto\"), não igualdade. vendas = vendas + 150 quer dizer: pegue o valor atual, some 150 e guarde de volta. Atalhos: vendas += 150, contador++ (soma 1).",
+      "en": "= is ASSIGNMENT (\"store this\"), not equality. vendas = vendas + 150 means: take the current value, add 150 and store it back. Shortcuts: vendas += 150, contador++ (adds 1)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nomes: letras, números, _ e $, sem começar com número, sem espaço e sem acento (por convenção). Diferencia maiúsculas: total e Total são variáveis diferentes. O padrão em JS é camelCase: totalVendas, mediaMensal.",
+      "en": "Names: letters, digits, _ and $, not starting with a digit, no spaces and (by convention) no accents. Case-sensitive: total and Total are different variables. The JS convention is camelCase: totalVendas, mediaMensal."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j2a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let x = 10;\nx = x + 5;\nconsole.log(x);",
+     "resposta": "15",
+     "explicacao": {
+      "pt": "x começa em 10 e ganha 5.",
+      "en": "x starts at 10 and gains 5."
+     }
+    },
+    {
+     "id": "j2a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que acontece?",
+      "en": "What happens?"
+     },
+     "codigo": "const a = 1;\na = 2;\nconsole.log(a);",
+     "opcoes": [
+      {
+       "pt": "Mostra 2",
+       "en": "Logs 2"
+      },
+      {
+       "pt": "Erro: não dá para mudar uma const",
+       "en": "Error: you can’t change a const"
+      },
+      {
+       "pt": "Mostra 1",
+       "en": "Logs 1"
+      },
+      {
+       "pt": "Mostra undefined",
+       "en": "Logs undefined"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "const não aceita nova atribuição: TypeError.",
+      "en": "const rejects reassignment: TypeError."
+     }
+    },
+    {
+     "id": "j2a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "let c = 2;\nc++;\nc++;\nconsole.log(c);",
+     "resposta": "4",
+     "explicacao": {
+      "pt": "++ soma 1 a cada vez: 2, 3, 4.",
+      "en": "++ adds 1 each time: 2, 3, 4."
+     }
+    },
+    {
+     "id": "j2a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual nome de variável é válido?",
+      "en": "Which variable name is valid?"
+     },
+     "opcoes": [
+      "total vendas",
+      "2total",
+      "totalVendas",
+      "total-vendas"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "Sem espaço, sem hífen, sem começar com número.",
+      "en": "No spaces, no hyphens, not starting with a digit."
+     }
+    },
+    {
+     "id": "j2a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ taxa = 0.1;\n___ saldo = 100;\nsaldo += 50;",
+     "lacunas": [
+      "const",
+      "let"
+     ],
+     "extras": [
+      "var",
+      "fix"
+     ],
+     "explicacao": {
+      "pt": "taxa não muda: const. saldo muda: let.",
+      "en": "taxa doesn’t change: const. saldo changes: let."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j2b",
+   "titulo": {
+    "pt": "Tipos de valor",
+    "en": "Value types"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Os tipos básicos: string (texto), number (número, inteiro ou decimal), boolean (true ou false), undefined (ainda sem valor) e null (vazio de propósito). typeof diz o tipo.",
+      "en": "The basic types: string (text), number (whole or decimal), boolean (true or false), undefined (no value yet) and null (empty on purpose). typeof tells the type."
+     },
+     "codigo": "console.log(typeof \"oi\");    // string\nconsole.log(typeof 3.5);     // number\nconsole.log(typeof true);    // boolean\nlet x;\nconsole.log(x);              // undefined"
+    },
+    {
+     "titulo": {
+      "pt": "A pegadinha mais comum",
+      "en": "The most common gotcha"
+     },
+     "texto": {
+      "pt": "\"12\" e 12 são diferentes! Um é texto, o outro número. Dados que vêm de planilhas, de campos de formulário ou de CSV chegam como TEXTO. Somar textos JUNTA: \"12\" + \"3\" dá \"123\".",
+      "en": "\"12\" and 12 are different! One is text, the other a number. Data coming from spreadsheets, form fields or CSV arrives as TEXT. Adding text JOINS: \"12\" + \"3\" gives \"123\"."
+     },
+     "codigo": "console.log(\"12\" + \"3\");   // 123 (texto)\nconsole.log(12 + 3);       // 15"
+    },
+    {
+     "texto": {
+      "pt": "Para converter: Number(\"12\") dá 12; String(12) dá \"12\". Se o texto não for um número, Number dá NaN (\"Not a Number\"). E atenção: Number(\"1.234,50\") dá NaN, porque o JS só entende ponto como decimal e nenhum separador de milhar.",
+      "en": "To convert: Number(\"12\") gives 12; String(12) gives \"12\". If the text isn’t a number, Number gives NaN (\"Not a Number\"). And note: Number(\"1.234,50\") gives NaN, because JS only understands a dot as decimal and no thousands separator."
+     },
+     "codigo": "console.log(Number(\"12\") + 3);       // 15\nconsole.log(Number(\"abc\"));          // NaN\nconsole.log(Number(\"1.234,50\"));     // NaN"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j2b.1",
+     "tipo": "escolha",
+     "pergunta": "tp",
+     "codigo": "\"2026\"",
+     "opcoes": [
+      "string",
+      "number",
+      "boolean",
+      "undefined"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Entre aspas é string, mesmo com dígitos.",
+      "en": "In quotes it’s a string, even with digits."
+     }
+    },
+    {
+     "id": "j2b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"12\" + \"3\");",
+     "resposta": "123",
+     "explicacao": {
+      "pt": "Texto + texto = junta.",
+      "en": "Text + text = joined."
+     }
+    },
+    {
+     "id": "j2b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(Number(\"12\") + 3);",
+     "resposta": "15",
+     "explicacao": {
+      "pt": "Number converte antes de somar.",
+      "en": "Number converts before adding."
+     }
+    },
+    {
+     "id": "j2b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(Number(\"1.234,50\"));",
+     "opcoes": [
+      "NaN",
+      "1234.5",
+      "1.234,50",
+      "0"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Vírgula decimal e ponto de milhar não são entendidos.",
+      "en": "Decimal comma and thousands dot aren’t understood."
+     }
+    },
+    {
+     "id": "j2b.5",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(typeof false);",
+     "opcoes": [
+      "number",
+      "string",
+      "boolean",
+      "null"
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "true e false são boolean.",
+      "en": "true and false are boolean."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj02",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Conserte a soma",
+   "en": "Fix the sum"
+  },
+  "enunciado": {
+   "pt": "Os valores vieram de uma planilha como texto, e a soma está saindo \"120080\". Converta para número e faça aparecer:\nTotal: 200",
+   "en": "The values came from a spreadsheet as text, and the sum comes out \"120080\". Convert them to numbers so it logs:\nTotal: 200"
+  },
+  "inicial": "const sul = \"120\";\nconst norte = \"80\";\nconst total = sul + norte;\nconsole.log(\"Total:\", total);\n",
+  "solucao": "const sul = \"120\";\nconst norte = \"80\";\nconst total = Number(sul) + Number(norte);\nconsole.log(\"Total:\", total);\n",
+  "saida": "Total: 200"
+ }
+}

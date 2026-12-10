@@ -1,0 +1,335 @@
+{
+ "cor": "#111111",
+ "corTexto": "#f4c20d",
+ "titulo": {
+  "pt": "Lendo o JS de um relatório",
+  "en": "Reading a report’s JS"
+ },
+ "descricao": {
+  "pt": "Depurar, entender e não abrir brechas",
+  "en": "Debug, understand and leave no holes"
+ },
+ "licoes": [
+  {
+   "id": "j16a",
+   "titulo": {
+    "pt": "Entendendo um script de relatório",
+    "en": "Understanding a report script"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um script de relatório típico tem 3 partes: (1) os DADOS, em JSON; (2) funções que CALCULAM e FORMATAM; (3) o código que DESENHA (monta a tabela, chama a biblioteca de gráfico, liga os filtros). Ache as três e você entende o arquivo.",
+      "en": "A typical report script has 3 parts: (1) the DATA, as JSON; (2) functions that COMPUTE and FORMAT; (3) the code that DRAWS (builds the table, calls the chart library, wires the filters). Find the three and you understand the file."
+     },
+     "codigo": "const dados = [{\"mes\":\"jan\",\"v\":10},{\"mes\":\"fev\",\"v\":12}];   // 1. dados\n\nconst fmt = v => v.toLocaleString(\"pt-BR\");               // 2. formatação\nconst total = dados.reduce((s, d) => s + d.v, 0);\n\ndocument.querySelector(\"#total\").textContent = fmt(total); // 3. desenho\nPlotly.newPlot(\"graf\", [{ x: dados.map(d => d.mes), y: dados.map(d => d.v) }]);"
+    },
+    {
+     "titulo": {
+      "pt": "Olhe os valores",
+      "en": "Look at the values"
+     },
+     "texto": {
+      "pt": "Para entender um trecho, coloque console.log no meio (ou abra o F12 > Fontes e ponha um ponto de parada clicando no número da linha). Ver o valor real das variáveis vale mais que adivinhar.",
+      "en": "To understand a piece, put a console.log in the middle (or open F12 > Sources and set a breakpoint by clicking the line number). Seeing variables’ real values beats guessing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Código \"minificado\" (tudo numa linha, nomes como a, b, e) vem de bibliotecas: não tente ler, pule. O código que importa, o do relatório, costuma estar no fim do arquivo e com nomes legíveis.",
+      "en": "\"Minified\" code (all on one line, names like a, b, e) comes from libraries: don’t try to read it, skip it. The code that matters, the report’s own, is usually at the end of the file with readable names."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j16a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Num script de relatório, const dados = [{...}] é a parte de…",
+      "en": "In a report script, const dados = [{...}] is the part for…"
+     },
+     "opcoes": [
+      {
+       "pt": "dados",
+       "en": "data"
+      },
+      {
+       "pt": "formatação",
+       "en": "formatting"
+      },
+      {
+       "pt": "desenho",
+       "en": "drawing"
+      },
+      {
+       "pt": "estilo",
+       "en": "style"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Lista de objetos com os valores crus.",
+      "en": "A list of objects with the raw values."
+     }
+    },
+    {
+     "id": "j16a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const dados = [{ \"mes\": \"jan\", \"v\": 10 }, { \"mes\": \"fev\", \"v\": 12 }];\nconst total = dados.reduce((s, d) => s + d.v, 0);\nconsole.log(total);",
+     "resposta": "22",
+     "explicacao": {
+      "pt": "10 + 12.",
+      "en": "10 + 12."
+     }
+    },
+    {
+     "id": "j16a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma linha enorme com nomes como t,e,n,r é…",
+      "en": "One huge line with names like t,e,n,r is…"
+     },
+     "opcoes": [
+      {
+       "pt": "código minificado de biblioteca: pule",
+       "en": "minified library code: skip it"
+      },
+      {
+       "pt": "os dados",
+       "en": "the data"
+      },
+      {
+       "pt": "um erro",
+       "en": "an error"
+      },
+      {
+       "pt": "CSS",
+       "en": "CSS"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Bibliotecas vêm compactadas.",
+      "en": "Libraries come compressed."
+     }
+    },
+    {
+     "id": "j16a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O total na tela está errado. Melhor primeiro passo:",
+      "en": "The total on screen is wrong. Best first step:"
+     },
+     "opcoes": [
+      {
+       "pt": "console.log dos dados e do total para ver os valores reais",
+       "en": "console.log the data and the total to see real values"
+      },
+      {
+       "pt": "apagar o script",
+       "en": "delete the script"
+      },
+      {
+       "pt": "trocar a fonte",
+       "en": "change the font"
+      },
+      {
+       "pt": "recarregar várias vezes",
+       "en": "reload several times"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Ver os valores reais mostra onde a conta desanda.",
+      "en": "Seeing real values shows where the math goes wrong."
+     }
+    },
+    {
+     "id": "j16a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const dados = [{ \"mes\": \"jan\", \"v\": 10 }, { \"mes\": \"fev\", \"v\": 12 }];\nconsole.log(dados.map(d => d.mes).join(\",\"));",
+     "resposta": "jan,fev",
+     "explicacao": {
+      "pt": "map pega o campo mes de cada objeto.",
+      "en": "map takes the mes field of each object."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j16b",
+   "titulo": {
+    "pt": "Segurança: innerHTML e dados de fora",
+    "en": "Security: innerHTML and outside data"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "XSS",
+      "en": "XSS"
+     },
+     "texto": {
+      "pt": "innerHTML interpreta TAGS. Se um dado vindo de fora (nome de cliente, comentário, campo de formulário) tiver HTML, ele vira HTML de verdade. Um \"nome\" como <img src=x onerror=\"...\"> executa código. Isso se chama XSS (cross-site scripting).",
+      "en": "innerHTML interprets TAGS. If outside data (customer name, comment, form field) contains HTML, it becomes real HTML. A \"name\" like <img src=x onerror=\"...\"> runs code. That’s called XSS (cross-site scripting)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As defesas: use textContent para texto (nunca interpreta tags), ou ESCAPE os caracteres especiais antes de montar HTML: & vira &amp;, < vira &lt;, > vira &gt;, \" vira &quot;.",
+      "en": "The defenses: use textContent for text (it never interprets tags), or ESCAPE special characters before building HTML: & becomes &amp;, < becomes &lt;, > becomes &gt;, \" becomes &quot;."
+     },
+     "codigo": "const nome = '<b>Ana</b>';\nel.textContent = nome;   // mostra <b>Ana</b> como texto, seguro\nel.innerHTML = nome;     // vira negrito: perigoso com dados de fora"
+    },
+    {
+     "texto": {
+      "pt": "Outras regras: nunca coloque senhas, tokens ou chaves de API no JavaScript de um relatório (qualquer um lê); desconfie de eval() e de scripts carregados de sites desconhecidos; e lembre que o filtro em JS não esconde dados de verdade.",
+      "en": "Other rules: never put passwords, tokens or API keys in a report’s JavaScript (anyone can read it); be wary of eval() and of scripts loaded from unknown sites; and remember a JS filter doesn’t truly hide data."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j16b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual é seguro para mostrar o nome digitado por um cliente?",
+      "en": "Which is safe to show a name typed by a customer?"
+     },
+     "opcoes": [
+      "el.textContent = nome",
+      "el.innerHTML = nome",
+      "document.write(nome)",
+      "eval(nome)"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "textContent nunca interpreta tags.",
+      "en": "textContent never interprets tags."
+     }
+    },
+    {
+     "id": "j16b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const s = \"<b>\";\nconsole.log(s.replaceAll(\"<\", \"&lt;\").replaceAll(\">\", \"&gt;\"));",
+     "resposta": "&lt;b&gt;",
+     "explicacao": {
+      "pt": "< e > viram entidades.",
+      "en": "< and > become entities."
+     }
+    },
+    {
+     "id": "j16b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma chave de API no script do relatório…",
+      "en": "An API key in the report’s script…"
+     },
+     "opcoes": [
+      {
+       "pt": "qualquer pessoa com o arquivo pode ler",
+       "en": "anyone with the file can read it"
+      },
+      {
+       "pt": "fica escondida",
+       "en": "stays hidden"
+      },
+      {
+       "pt": "é criptografada pelo navegador",
+       "en": "is encrypted by the browser"
+      },
+      {
+       "pt": "some ao minificar",
+       "en": "disappears when minified"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Tudo no arquivo é legível.",
+      "en": "Everything in the file is readable."
+     }
+    },
+    {
+     "id": "j16b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que é XSS?",
+      "en": "What is XSS?"
+     },
+     "opcoes": [
+      {
+       "pt": "Dado de fora virando código que roda na página",
+       "en": "Outside data turning into code that runs on the page"
+      },
+      {
+       "pt": "Um tipo de CSS",
+       "en": "A kind of CSS"
+      },
+      {
+       "pt": "Um formato de planilha",
+       "en": "A spreadsheet format"
+      },
+      {
+       "pt": "Um erro de digitação",
+       "en": "A typo"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Cross-site scripting: injeção de script.",
+      "en": "Cross-site scripting: script injection."
+     }
+    },
+    {
+     "id": "j16b.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Por que escapar & primeiro?",
+      "en": "Why escape & first?"
+     },
+     "opcoes": [
+      {
+       "pt": "Senão o & de \"&lt;\" seria escapado de novo, virando &amp;lt;",
+       "en": "Otherwise the & in \"&lt;\" would be escaped again, becoming &amp;lt;"
+      },
+      {
+       "pt": "Por ordem alfabética",
+       "en": "Alphabetical order"
+      },
+      {
+       "pt": "Tanto faz",
+       "en": "It doesn’t matter"
+      },
+      {
+       "pt": "Porque & é mais comum",
+       "en": "Because & is more common"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A ordem importa: & antes dos outros.",
+      "en": "Order matters: & before the others."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj16",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Escape antes de montar",
+   "en": "Escape before building"
+  },
+  "enunciado": {
+   "pt": "Escreva escapar(s), que troca & por &amp;, < por &lt;, > por &gt; e \" por &quot; (o & primeiro!). O código monta uma célula com um nome perigoso. Saída esperada:\n<td>&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; Cia</td>",
+   "en": "Write escapar(s), which replaces & with &amp;, < with &lt;, > with &gt; and \" with &quot; (& first!). The code builds a cell with a dangerous name. Expected output:\n<td>&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; Cia</td>"
+  },
+  "inicial": "function escapar(s) {\n  return s;\n}\nconst nome = '<img src=x onerror=\"alert(1)\"> & Cia';\nconsole.log(`<td>${escapar(nome)}</td>`);\n",
+  "solucao": "function escapar(s) {\n  return s\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll(\">\", \"&gt;\")\n    .replaceAll('\"', \"&quot;\");\n}\nconst nome = '<img src=x onerror=\"alert(1)\"> & Cia';\nconsole.log(`<td>${escapar(nome)}</td>`);\n",
+  "saida": "<td>&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp; Cia</td>"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Listas (arrays)",
+  "en": "Lists (arrays)"
+ },
+ "descricao": {
+  "pt": "Guardar muitos valores em ordem",
+  "en": "Storing many values in order"
+ },
+ "licoes": [
+  {
+   "id": "j9a",
+   "titulo": {
+    "pt": "Criar e acessar",
+    "en": "Create and access"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um ARRAY é uma lista entre colchetes. Cada item tem uma posição (índice) que começa em ZERO. .length diz quantos itens há; o último está em length - 1.",
+      "en": "An ARRAY is a list in square brackets. Each item has a position (index) starting at ZERO. .length tells how many items there are; the last is at length - 1."
+     },
+     "codigo": "const meses = [\"jan\", \"fev\", \"mar\"];\nconsole.log(meses[0]);                 // jan\nconsole.log(meses.length);             // 3\nconsole.log(meses[meses.length - 1]);  // mar"
+    },
+    {
+     "titulo": {
+      "pt": "O erro do \"um a mais\"",
+      "en": "The off-by-one error"
+     },
+     "texto": {
+      "pt": "Pedir uma posição que não existe não dá erro: dá undefined. Muito \"undefined\" estranho num relatório vem daí: alguém leu o item 12 de uma lista de 12 (que vai de 0 a 11).",
+      "en": "Asking for a position that doesn’t exist isn’t an error: it gives undefined. Many weird \"undefined\"s in reports come from this: someone read item 12 of a 12-item list (which runs 0 to 11)."
+     },
+     "codigo": "const m = [\"jan\", \"fev\"];\nconsole.log(m[2]);   // undefined"
+    },
+    {
+     "texto": {
+      "pt": "join junta os itens num texto, com o separador que você escolher. É o jeito certo de MOSTRAR uma lista.",
+      "en": "join joins items into text, with the separator you choose. It’s the right way to DISPLAY a list."
+     },
+     "codigo": "const r = [\"Sul\", \"Norte\", \"Leste\"];\nconsole.log(r.join(\", \"));   // Sul, Norte, Leste\nconsole.log(r.join(\" | \"));  // Sul | Norte | Leste"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j9a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const meses = [\"jan\", \"fev\", \"mar\"];\nconsole.log(meses[1]);",
+     "resposta": "fev",
+     "explicacao": {
+      "pt": "Índice 1 é o segundo item.",
+      "en": "Index 1 is the second item."
+     }
+    },
+    {
+     "id": "j9a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log([10, 20, 30, 40].length);",
+     "resposta": "4",
+     "explicacao": {
+      "pt": "Quatro itens.",
+      "en": "Four items."
+     }
+    },
+    {
+     "id": "j9a.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const l = [\"a\", \"b\", \"c\"];\nconsole.log(l[3]);",
+     "opcoes": [
+      "undefined",
+      "c",
+      "erro",
+      "null"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Só existem os índices 0, 1 e 2.",
+      "en": "Only indexes 0, 1 and 2 exist."
+     }
+    },
+    {
+     "id": "j9a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log([\"Sul\", \"Norte\"].join(\"-\"));",
+     "resposta": "Sul-Norte",
+     "explicacao": {
+      "pt": "join com \"-\" entre os itens.",
+      "en": "join with \"-\" between items."
+     }
+    },
+    {
+     "id": "j9a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const m = [\"jan\", \"fev\", \"mar\"];\nconsole.log(m[m.length - 1]);",
+     "resposta": "mar",
+     "explicacao": {
+      "pt": "length - 1 = 2.",
+      "en": "length - 1 = 2."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j9b",
+   "titulo": {
+    "pt": "Mudar e procurar",
+    "en": "Change and search"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "push põe no fim; pop tira do fim; unshift põe no começo; shift tira do começo. Mesmo com const dá para mudar o CONTEÚDO da lista; o que não dá é trocar a lista inteira.",
+      "en": "push adds to the end; pop removes from the end; unshift adds to the start; shift removes from the start. Even with const you can change the list’s CONTENTS; what you can’t do is swap the whole list."
+     },
+     "codigo": "const fila = [\"a\"];\nfila.push(\"b\");\nfila.push(\"c\");\nfila.shift();\nconsole.log(fila.join(\",\"));   // b,c"
+    },
+    {
+     "texto": {
+      "pt": "includes(x) diz se existe; indexOf(x) diz em que posição está (ou -1 se não existe). slice(início, fim) copia um pedaço sem mudar a original.",
+      "en": "includes(x) tells whether it exists; indexOf(x) tells the position (or -1 if missing). slice(start, end) copies a piece without changing the original."
+     },
+     "codigo": "const r = [\"Sul\", \"Norte\", \"Leste\"];\nconsole.log(r.includes(\"Norte\"));  // true\nconsole.log(r.indexOf(\"Oeste\"));    // -1\nconsole.log(r.slice(0, 2).join());  // Sul,Norte"
+    },
+    {
+     "texto": {
+      "pt": "O SPREAD ... abre uma lista dentro de outra: [...a, ...b] junta duas listas. Math.max(...valores) acha o maior de uma lista.",
+      "en": "SPREAD ... unpacks a list inside another: [...a, ...b] joins two lists. Math.max(...valores) finds the largest in a list."
+     },
+     "codigo": "const t1 = [10, 20], t2 = [30];\nconst ano = [...t1, ...t2];\nconsole.log(ano.length);        // 3\nconsole.log(Math.max(...ano));  // 30"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j9b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const l = [1, 2];\nl.push(3);\nconsole.log(l.length);",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "push acrescenta: agora são 3.",
+      "en": "push appends: now there are 3."
+     }
+    },
+    {
+     "id": "j9b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const l = [\"a\", \"b\"];\nconsole.log(l.pop());",
+     "resposta": "b",
+     "explicacao": {
+      "pt": "pop tira e devolve o último.",
+      "en": "pop removes and returns the last one."
+     }
+    },
+    {
+     "id": "j9b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log([\"Sul\", \"Norte\"].indexOf(\"Leste\"));",
+     "resposta": "-1",
+     "explicacao": {
+      "pt": "Não existe: -1.",
+      "en": "Missing: -1."
+     }
+    },
+    {
+     "id": "j9b.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log([10, 20, 30].includes(30));",
+     "opcoes": [
+      "true",
+      "false",
+      "1",
+      "erro"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "30 está na lista.",
+      "en": "30 is in the list."
+     }
+    },
+    {
+     "id": "j9b.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const v = [3, 9, 4];\nconsole.log(Math.max(...v));",
+     "resposta": "9",
+     "explicacao": {
+      "pt": "Spread abre a lista dentro do Math.max.",
+      "en": "Spread unpacks the list into Math.max."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj09",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Os três primeiros",
+   "en": "The top three"
+  },
+  "enunciado": {
+   "pt": "A lista já está em ordem de vendas. Mostre as três primeiras lojas separadas por \" > \" e quantas lojas ficaram de fora. Saída esperada:\nLoja A > Loja C > Loja B\nFora do pódio: 2",
+   "en": "The list is already sorted by sales. Log the first three stores separated by \" > \" and how many were left out. Expected output:\nLoja A > Loja C > Loja B\nFora do pódio: 2"
+  },
+  "inicial": "const lojas = [\"Loja A\", \"Loja C\", \"Loja B\", \"Loja E\", \"Loja D\"];\n",
+  "solucao": "const lojas = [\"Loja A\", \"Loja C\", \"Loja B\", \"Loja E\", \"Loja D\"];\nconsole.log(lojas.slice(0, 3).join(\" > \"));\nconsole.log(\"Fora do pódio:\", lojas.length - 3);\n",
+  "saida": "Loja A > Loja C > Loja B\nFora do pódio: 2"
+ }
+}

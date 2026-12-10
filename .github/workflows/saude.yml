@@ -1,0 +1,18 @@
+# Uma vez por dia: confere se o jogo e o conteúdo abrem no ar. O banco (Supabase) é o mesmo do
+# Coral.py, e a verificação diária de lá já pergunta ao banco e conta os erros dos dois jogos.
+name: Saúde do jogo
+on:
+  schedule:
+    - cron: "29 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  saude:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir o jogo e o conteúdo
+        run: |
+          set -e
+          curl -sf -o /dev/null https://yucavalcante.com/coral-web/
+          curl -sf https://yucavalcante.com/coral-web/conteudo/trilhas.json | jq -e '.trilhas | length > 0'

@@ -1,0 +1,20 @@
+{
+ "mundos": [
+  "01-ola-console.json",
+  "02-variaveis-e-tipos.json",
+  "03-textos.json",
+  "04-numeros-e-contas.json",
+  "05-comparacoes-e-logica.json",
+  "06-decisoes.json",
+  "07-lacos.json",
+  "08-funcoes.json",
+  "09-listas.json",
+  "10-map-filter-reduce.json",
+  "11-objetos.json",
+  "12-json-e-dados.json",
+  "13-o-dom.json",
+  "14-eventos.json",
+  "15-assincrono.json",
+  "16-lendo-o-js-de-um-relatorio.json"
+ ]
+}

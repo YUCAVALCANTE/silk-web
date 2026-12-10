@@ -1,0 +1,225 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Textos (strings)",
+  "en": "Text (strings)"
+ },
+ "descricao": {
+  "pt": "Template literals e métodos de texto",
+  "en": "Template literals and string methods"
+ },
+ "licoes": [
+  {
+   "id": "j3a",
+   "titulo": {
+    "pt": "Juntando texto",
+    "en": "Joining text"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Com + você junta textos: \"Olá, \" + nome. Mais fácil: o TEMPLATE LITERAL, entre crases, com ${...} para encaixar valores. Ele aceita quebras de linha.",
+      "en": "With + you join text: \"Olá, \" + nome. Easier: the TEMPLATE LITERAL, in backticks, with ${...} to slot values in. It accepts line breaks."
+     },
+     "codigo": "const regiao = \"Sul\";\nconst vendas = 120;\nconsole.log(`${regiao}: ${vendas} unidades`);\n// Sul: 120 unidades"
+    },
+    {
+     "texto": {
+      "pt": "Dentro de ${ } cabe qualquer expressão: contas, chamadas de função. É assim que relatórios montam HTML com JavaScript:",
+      "en": "Anything fits inside ${ }: math, function calls. That’s how reports build HTML with JavaScript:"
+     },
+     "codigo": "const nome = \"Loja 7\";\nconst total = 80 + 40;\nconst linha = `<tr><td>${nome}</td><td>${total}</td></tr>`;\nconsole.log(linha);\n// <tr><td>Loja 7</td><td>120</td></tr>"
+    },
+    {
+     "texto": {
+      "pt": ".length diz quantos caracteres tem o texto (espaços contam). Cada caractere tem uma posição que começa em ZERO: em \"Sul\", S é 0, u é 1, l é 2.",
+      "en": ".length tells how many characters the text has (spaces count). Each character has a position starting at ZERO: in \"Sul\", S is 0, u is 1, l is 2."
+     },
+     "codigo": "const s = \"Sul\";\nconsole.log(s.length);   // 3\nconsole.log(s[0]);       // S"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j3a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const nome = \"Ana\";\nconst idade = 30;\nconsole.log(`${nome} tem ${idade} anos`);",
+     "resposta": "Ana tem 30 anos",
+     "explicacao": {
+      "pt": "${} encaixa os valores no texto.",
+      "en": "${} slots the values into the text."
+     }
+    },
+    {
+     "id": "j3a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(`Total: ${10 + 5}`);",
+     "resposta": "Total: 15",
+     "explicacao": {
+      "pt": "A conta é feita dentro do ${}.",
+      "en": "The math happens inside ${}."
+     }
+    },
+    {
+     "id": "j3a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"Março\".length);",
+     "resposta": "5",
+     "explicacao": {
+      "pt": "M-a-r-ç-o: 5 caracteres.",
+      "en": "M-a-r-ç-o: 5 characters."
+     }
+    },
+    {
+     "id": "j3a.4",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"Norte\"[0]);",
+     "opcoes": [
+      "N",
+      "o",
+      "r",
+      "Norte"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A posição 0 é a primeira letra.",
+      "en": "Position 0 is the first letter."
+     }
+    },
+    {
+     "id": "j3a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const r = \"Sul\";\nconsole.log(___${r}: 120___);",
+     "lacunas": [
+      "`",
+      "`"
+     ],
+     "extras": [
+      "\"",
+      "'"
+     ],
+     "explicacao": {
+      "pt": "Template literal usa crase dos dois lados.",
+      "en": "A template literal uses backticks on both sides."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j3b",
+   "titulo": {
+    "pt": "Métodos de texto",
+    "en": "String methods"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Textos têm MÉTODOS, funções que vêm com eles: toUpperCase() e toLowerCase() mudam a caixa; trim() tira espaços das pontas; includes(\"x\") diz se contém.",
+      "en": "Strings have METHODS, functions that come with them: toUpperCase() and toLowerCase() change case; trim() removes spaces at the ends; includes(\"x\") says whether it contains something."
+     },
+     "codigo": "console.log(\"  sul \".trim().toUpperCase());   // SUL\nconsole.log(\"Relatório final\".includes(\"final\"));  // true"
+    },
+    {
+     "texto": {
+      "pt": "slice(início, fim) recorta (o fim não entra). split(\";\") parte um texto numa lista. replace(\"a\", \"b\") troca a PRIMEIRA ocorrência; replaceAll troca todas. padStart(2, \"0\") completa à esquerda: \"3\" vira \"03\".",
+      "en": "slice(start, end) cuts out a piece (end excluded). split(\";\") splits text into a list. replace(\"a\", \"b\") swaps the FIRST occurrence; replaceAll swaps all. padStart(2, \"0\") pads on the left: \"3\" becomes \"03\"."
+     },
+     "codigo": "const data = \"2026-03-15\";\nconsole.log(data.slice(0, 4));            // 2026\nconsole.log(\"1.234,50\".replaceAll(\".\", \"\")); // 1234,50\nconsole.log(String(3).padStart(2, \"0\"));   // 03"
+    },
+    {
+     "titulo": {
+      "pt": "Texto não muda",
+      "en": "Strings don’t change"
+     },
+     "texto": {
+      "pt": "Métodos não mudam o texto original: devolvem um NOVO. Por isso se guarda o resultado: const limpo = sujo.trim().",
+      "en": "Methods don’t change the original text: they return a NEW one. That’s why you store the result: const limpo = sujo.trim()."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j3b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"  sul  \".trim().toUpperCase());",
+     "resposta": "SUL",
+     "explicacao": {
+      "pt": "trim tira espaços; toUpperCase põe em maiúsculas.",
+      "en": "trim removes spaces; toUpperCase uppercases."
+     }
+    },
+    {
+     "id": "j3b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"2026-03-15\".slice(5, 7));",
+     "resposta": "03",
+     "explicacao": {
+      "pt": "slice(5, 7) pega as posições 5 e 6.",
+      "en": "slice(5, 7) takes positions 5 and 6."
+     }
+    },
+    {
+     "id": "j3b.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "console.log(\"Região Sul\".includes(\"sul\"));",
+     "opcoes": [
+      "true",
+      "false",
+      "Sul",
+      "undefined"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "includes diferencia maiúsculas: \"sul\" ≠ \"Sul\".",
+      "en": "includes is case-sensitive: \"sul\" ≠ \"Sul\"."
+     }
+    },
+    {
+     "id": "j3b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const t = \"1.234,50\";\nconsole.log(t.replaceAll(\".\", \"\").replace(\",\", \".\"));",
+     "resposta": "1234.50",
+     "explicacao": {
+      "pt": "Tira os pontos de milhar, depois troca a vírgula por ponto.",
+      "en": "Remove thousand dots, then swap the comma for a dot."
+     }
+    },
+    {
+     "id": "j3b.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"7\".padStart(2, \"0\"));",
+     "resposta": "07",
+     "explicacao": {
+      "pt": "Completa com zero até ter 2 caracteres.",
+      "en": "Pads with zero up to 2 characters."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj03",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Valor brasileiro para número",
+   "en": "Brazilian value to number"
+  },
+  "enunciado": {
+   "pt": "O sistema exportou \"R$ 1.234,50\". Transforme em número e mostre o dobro dele. Saída esperada:\n2469\n(dica: replace/replaceAll para tirar \"R$ \" e os pontos e trocar a vírgula por ponto; depois Number)",
+   "en": "The system exported \"R$ 1.234,50\". Turn it into a number and log twice its value. Expected output:\n2469\n(hint: replace/replaceAll to remove \"R$ \" and the dots and swap the comma for a dot; then Number)"
+  },
+  "inicial": "const bruto = \"R$ 1.234,50\";\n// transforme e mostre o dobro\n",
+  "solucao": "const bruto = \"R$ 1.234,50\";\nconst limpo = bruto.replace(\"R$ \", \"\").replaceAll(\".\", \"\").replace(\",\", \".\");\nconsole.log(Number(limpo) * 2);\n",
+  "saida": "2469"
+ }
+}

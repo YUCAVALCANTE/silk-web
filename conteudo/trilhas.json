@@ -1,0 +1,28 @@
+{
+ "trilhas": [
+  {
+   "id": "html",
+   "titulo": {
+    "pt": "HTML & CSS",
+    "en": "HTML & CSS"
+   },
+   "sub": {
+    "pt": "Da primeira tag a ler qualquer relatório em HTML.",
+    "en": "From your first tag to reading any HTML report."
+   },
+   "cor": "#d62828"
+  },
+  {
+   "id": "js",
+   "titulo": {
+    "pt": "JavaScript",
+    "en": "JavaScript"
+   },
+   "sub": {
+    "pt": "Do console.log a entender o script de um relatório.",
+    "en": "From console.log to understanding a report’s script."
+   },
+   "cor": "#1f4fbf"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Código assíncrono",
+  "en": "Asynchronous code"
+ },
+ "descricao": {
+  "pt": "setTimeout, Promise, async/await e fetch",
+  "en": "setTimeout, Promise, async/await and fetch"
+ },
+ "licoes": [
+  {
+   "id": "j15a",
+   "titulo": {
+    "pt": "Esperar sem travar",
+    "en": "Waiting without freezing"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Algumas coisas demoram: buscar dados na rede, esperar um tempo. O JS não fica parado esperando: agenda o resto para DEPOIS e segue. setTimeout(função, ms) roda a função depois de tantos milissegundos.",
+      "en": "Some things take time: fetching data over the network, waiting. JS doesn’t sit and wait: it schedules the rest for LATER and moves on. setTimeout(function, ms) runs the function after so many milliseconds."
+     },
+     "codigo": "console.log(\"1\");\nsetTimeout(() => console.log(\"3\"), 0);\nconsole.log(\"2\");\n// 1, 2, 3: mesmo com 0 ms, o agendado vem depois"
+    },
+    {
+     "texto": {
+      "pt": "Uma PROMISE é a promessa de um valor futuro. Ela pode ser cumprida (resolve) ou falhar (reject). .then(f) diz o que fazer quando o valor chegar.",
+      "en": "A PROMISE is the promise of a future value. It can be fulfilled (resolve) or fail (reject). .then(f) says what to do when the value arrives."
+     },
+     "codigo": "const espera = ms => new Promise(ok => setTimeout(ok, ms));\nespera(10).then(() => console.log(\"pronto\"));"
+    },
+    {
+     "titulo": {
+      "pt": "await espera",
+      "en": "await waits"
+     },
+     "texto": {
+      "pt": "async/await é o jeito legível: dentro de uma função async, await PAUSA aquela função até a promessa terminar, sem travar a página. O código fica na ordem em que se lê.",
+      "en": "async/await is the readable way: inside an async function, await PAUSES that function until the promise settles, without freezing the page. The code reads in order."
+     },
+     "codigo": "const espera = ms => new Promise(ok => setTimeout(ok, ms));\nasync function relatorio() {\n  console.log(\"buscando...\");\n  await espera(10);\n  console.log(\"chegou\");\n}\nrelatorio();"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j15a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+     "resposta": "A\nC\nB",
+     "explicacao": {
+      "pt": "O setTimeout roda depois de todo o código síncrono.",
+      "en": "The setTimeout runs after all synchronous code."
+     }
+    },
+    {
+     "id": "j15a.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const espera = ms => new Promise(ok => setTimeout(ok, ms));\nconsole.log(\"antes\");\nawait espera(10);\nconsole.log(\"depois\");",
+     "resposta": "antes\ndepois",
+     "explicacao": {
+      "pt": "await espera a promessa antes da próxima linha.",
+      "en": "await waits for the promise before the next line."
+     }
+    },
+    {
+     "id": "j15a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "Promise.resolve(42).then(v => console.log(v));",
+     "resposta": "42",
+     "explicacao": {
+      "pt": "then recebe o valor resolvido.",
+      "en": "then receives the resolved value."
+     }
+    },
+    {
+     "id": "j15a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "await só pode ser usado…",
+      "en": "await can only be used…"
+     },
+     "opcoes": [
+      {
+       "pt": "dentro de função async (ou no topo de um módulo)",
+       "en": "inside an async function (or at a module’s top level)"
+      },
+      {
+       "pt": "em qualquer lugar",
+       "en": "anywhere"
+      },
+      {
+       "pt": "dentro de if",
+       "en": "inside if"
+      },
+      {
+       "pt": "com setTimeout",
+       "en": "with setTimeout"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Fora disso, é erro de sintaxe.",
+      "en": "Elsewhere, it’s a syntax error."
+     }
+    },
+    {
+     "id": "j15a.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "___ function carregar() {\n  const dados = ___ buscar();\n}",
+     "lacunas": [
+      "async",
+      "await"
+     ],
+     "extras": [
+      "wait",
+      "then"
+     ],
+     "explicacao": {
+      "pt": "async na função, await na espera.",
+      "en": "async on the function, await on the wait."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j15b",
+   "titulo": {
+    "pt": "fetch e erros",
+    "en": "fetch and errors"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "fetch(url) busca algo na rede e devolve uma promessa. Para JSON: const r = await fetch(url); const dados = await r.json(). São dois awaits: um para a resposta chegar, outro para ler o corpo.",
+      "en": "fetch(url) fetches something over the network and returns a promise. For JSON: const r = await fetch(url); const dados = await r.json(). Two awaits: one for the response, another to read the body."
+     },
+     "codigo": "async function carregar() {\n  const r = await fetch(\"dados.json\");\n  if (!r.ok) throw new Error(\"HTTP \" + r.status);\n  const dados = await r.json();\n  return dados;\n}"
+    },
+    {
+     "texto": {
+      "pt": "try { ... } catch (e) { ... } captura o erro em vez de deixar o script morrer. Em código com fetch, quase sempre há um try/catch mostrando \"não foi possível carregar os dados\".",
+      "en": "try { ... } catch (e) { ... } catches the error instead of letting the script die. In fetch code, there’s almost always a try/catch showing \"couldn’t load the data\"."
+     },
+     "codigo": "try {\n  JSON.parse(\"isto não é json\");\n} catch (e) {\n  console.log(\"Falhou:\", e.name);\n}\n// Falhou: SyntaxError"
+    },
+    {
+     "titulo": {
+      "pt": "Por que os dados vêm embutidos",
+      "en": "Why data comes embedded"
+     },
+     "texto": {
+      "pt": "Relatório aberto direto do computador (file://) geralmente NÃO consegue fazer fetch de outro arquivo local: o navegador bloqueia por segurança. Por isso relatórios de arquivo único embutem os dados no próprio HTML.",
+      "en": "A report opened straight from disk (file://) usually CAN’T fetch another local file: the browser blocks it for security. That’s why single-file reports embed the data in the HTML itself."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j15b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "try {\n  JSON.parse(\"isto não é json\");\n} catch (e) {\n  console.log(\"Falhou:\", e.name);\n}",
+     "resposta": "Falhou: SyntaxError",
+     "explicacao": {
+      "pt": "O catch recebe o erro do parse.",
+      "en": "catch receives the parse error."
+     }
+    },
+    {
+     "id": "j15b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "try {\n  console.log(\"ok\");\n} catch (e) {\n  console.log(\"erro\");\n}\nconsole.log(\"fim\");",
+     "resposta": "ok\nfim",
+     "explicacao": {
+      "pt": "Sem erro, o catch não roda; o que vem depois roda.",
+      "en": "No error, so catch doesn’t run; what follows does."
+     }
+    },
+    {
+     "id": "j15b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para ler o corpo de uma resposta como JSON:",
+      "en": "To read a response body as JSON:"
+     },
+     "opcoes": [
+      "await r.json()",
+      "r.body",
+      "JSON(r)",
+      "r.text"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "r.json() também é assíncrono.",
+      "en": "r.json() is asynchronous too."
+     }
+    },
+    {
+     "id": "j15b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O relatório aberto como arquivo local não carrega dados.json. Motivo provável:",
+      "en": "The report opened as a local file doesn’t load dados.json. Likely reason:"
+     },
+     "opcoes": [
+      {
+       "pt": "O navegador bloqueia fetch de arquivos locais",
+       "en": "The browser blocks fetching local files"
+      },
+      {
+       "pt": "Falta CSS",
+       "en": "CSS is missing"
+      },
+      {
+       "pt": "O JSON é grande",
+       "en": "The JSON is big"
+      },
+      {
+       "pt": "Falta o charset",
+       "en": "The charset is missing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Embuta os dados ou sirva por um servidor.",
+      "en": "Embed the data or serve it from a server."
+     }
+    },
+    {
+     "id": "j15b.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "try {\n  throw new Error(\"sem dados\");\n} catch (e) {\n  console.log(\"Falhou:\", e.message);\n}",
+     "resposta": "Falhou: sem dados",
+     "explicacao": {
+      "pt": "throw cria o erro; catch mostra a mensagem.",
+      "en": "throw creates the error; catch shows the message."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj15",
+  "tipo": "js",
+  "titulo": {
+   "pt": "Carregar e somar",
+   "en": "Load and sum"
+  },
+  "enunciado": {
+   "pt": "buscarVendas() simula um fetch: devolve uma promessa que entrega a lista depois de um tempinho. Use await para pegar os dados e mostre o total. Saída esperada:\nTotal: 600",
+   "en": "buscarVendas() simulates a fetch: it returns a promise that delivers the list after a moment. Use await to get the data and log the total. Expected output:\nTotal: 600"
+  },
+  "inicial": "function buscarVendas() {\n  return new Promise(ok => setTimeout(() => ok([100, 200, 300]), 20));\n}\nconst vendas = buscarVendas();\nconsole.log(\"Total:\", vendas);\n",
+  "solucao": "function buscarVendas() {\n  return new Promise(ok => setTimeout(() => ok([100, 200, 300]), 20));\n}\nconst vendas = await buscarVendas();\nconsole.log(\"Total:\", vendas.reduce((s, v) => s + v, 0));\n",
+  "saida": "Total: 600"
+ }
+}

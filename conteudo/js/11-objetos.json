@@ -1,0 +1,215 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "Objetos",
+  "en": "Objects"
+ },
+ "descricao": {
+  "pt": "Registros com nome para cada campo",
+  "en": "Records with a name for each field"
+ },
+ "licoes": [
+  {
+   "id": "j11a",
+   "titulo": {
+    "pt": "Chave e valor",
+    "en": "Key and value"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um OBJETO guarda valores com NOMES (chaves), entre chaves { }. É como uma linha de planilha em que cada coluna tem nome.",
+      "en": "An OBJECT stores values with NAMES (keys), in braces { }. It’s like a spreadsheet row where each column has a name."
+     },
+     "codigo": "const loja = { nome: \"Centro\", regiao: \"Sul\", vendas: 120 };\nconsole.log(loja.nome);        // Centro\nconsole.log(loja[\"vendas\"]);   // 120"
+    },
+    {
+     "texto": {
+      "pt": "Ponto (loja.nome) é o jeito comum. Colchetes (loja[\"nome\"]) servem quando a chave está numa variável ou tem espaço/acento: dados[\"Região de venda\"]. Chave que não existe dá undefined.",
+      "en": "Dot (loja.nome) is the usual way. Brackets (loja[\"nome\"]) are for when the key is in a variable or has spaces/accents: dados[\"Região de venda\"]. A missing key gives undefined."
+     },
+     "codigo": "const campo = \"regiao\";\nconst loja = { nome: \"Centro\", regiao: \"Sul\" };\nconsole.log(loja[campo]);    // Sul\nconsole.log(loja.gerente);   // undefined"
+    },
+    {
+     "texto": {
+      "pt": "Dá para mudar e acrescentar: loja.vendas = 150; loja.meta = 200. Object.keys(obj) lista as chaves; Object.values, os valores; Object.entries, os pares [chave, valor].",
+      "en": "You can change and add: loja.vendas = 150; loja.meta = 200. Object.keys(obj) lists keys; Object.values, values; Object.entries, [key, value] pairs."
+     },
+     "codigo": "const v = { sul: 120, norte: 80 };\nconsole.log(Object.keys(v).join(\",\"));     // sul,norte\nfor (const [k, n] of Object.entries(v)) {\n  console.log(k, n);\n}"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j11a.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const loja = { nome: \"Centro\", regiao: \"Sul\" };\nconsole.log(loja.regiao);",
+     "resposta": "Sul",
+     "explicacao": {
+      "pt": "Ponto e o nome da chave.",
+      "en": "Dot and the key name."
+     }
+    },
+    {
+     "id": "j11a.2",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const loja = { nome: \"Centro\" };\nconsole.log(loja.gerente);",
+     "opcoes": [
+      "undefined",
+      "erro",
+      "null",
+      "\"\""
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Chave inexistente: undefined.",
+      "en": "Missing key: undefined."
+     }
+    },
+    {
+     "id": "j11a.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const v = { sul: 120, norte: 80 };\nconst r = \"norte\";\nconsole.log(v[r]);",
+     "resposta": "80",
+     "explicacao": {
+      "pt": "Colchetes com a chave guardada na variável.",
+      "en": "Brackets with the key stored in the variable."
+     }
+    },
+    {
+     "id": "j11a.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log(Object.keys({ a: 1, b: 2, c: 3 }).join(\",\"));",
+     "resposta": "a,b,c",
+     "explicacao": {
+      "pt": "Object.keys lista as chaves.",
+      "en": "Object.keys lists the keys."
+     }
+    },
+    {
+     "id": "j11a.5",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const loja = { vendas: 120 };\nloja.vendas = 150;\nconsole.log(loja.vendas);",
+     "resposta": "150",
+     "explicacao": {
+      "pt": "A chave foi atualizada.",
+      "en": "The key was updated."
+     }
+    }
+   ]
+  },
+  {
+   "id": "j11b",
+   "titulo": {
+    "pt": "Listas de objetos",
+    "en": "Lists of objects"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Os dados de um relatório quase sempre são uma LISTA DE OBJETOS: cada objeto é uma linha da tabela. Tudo do mundo anterior funciona aqui.",
+      "en": "Report data is almost always a LIST OF OBJECTS: each object is a table row. Everything from the previous world works here."
+     },
+     "codigo": "const linhas = [\n  { regiao: \"Sul\", vendas: 120 },\n  { regiao: \"Norte\", vendas: 80 },\n  { regiao: \"Leste\", vendas: 300 }\n];\nconst total = linhas.reduce((s, l) => s + l.vendas, 0);\nconsole.log(total);   // 500\nconsole.log(linhas.filter(l => l.vendas > 100).map(l => l.regiao).join(\", \"));  // Sul, Leste"
+    },
+    {
+     "texto": {
+      "pt": "DESESTRUTURAÇÃO tira campos de um objeto para variáveis: const { regiao, vendas } = linha. Muito usado em funções: ({ regiao }) => regiao.",
+      "en": "DESTRUCTURING pulls fields out of an object into variables: const { regiao, vendas } = linha. Common in functions: ({ regiao }) => regiao."
+     },
+     "codigo": "const linha = { regiao: \"Sul\", vendas: 120 };\nconst { regiao, vendas } = linha;\nconsole.log(regiao, vendas);   // Sul 120"
+    },
+    {
+     "texto": {
+      "pt": "Para ordenar uma lista de objetos, compare o campo: linhas.sort((a, b) => b.vendas - a.vendas). E o spread copia objetos: { ...linha, meta: 200 } cria um novo com um campo a mais.",
+      "en": "To sort a list of objects, compare the field: linhas.sort((a, b) => b.vendas - a.vendas). And spread copies objects: { ...linha, meta: 200 } creates a new one with an extra field."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j11b.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const linhas = [{ v: 120 }, { v: 80 }, { v: 300 }];\nconsole.log(linhas.reduce((s, l) => s + l.v, 0));",
+     "resposta": "500",
+     "explicacao": {
+      "pt": "Soma o campo vendas de cada linha.",
+      "en": "Sums the vendas field of each row."
+     }
+    },
+    {
+     "id": "j11b.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const l = [{ r: \"Sul\", v: 120 }, { r: \"Leste\", v: 300 }, { r: \"Norte\", v: 80 }];\nl.sort((a, b) => b.v - a.v);\nconsole.log(l[0].r);",
+     "resposta": "Leste",
+     "explicacao": {
+      "pt": "Ordena do maior para o menor e pega o primeiro.",
+      "en": "Sorts largest first and takes the first."
+     }
+    },
+    {
+     "id": "j11b.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const { regiao, vendas } = { regiao: \"Sul\", vendas: 120 };\nconsole.log(regiao, vendas);",
+     "resposta": "Sul 120",
+     "explicacao": {
+      "pt": "Desestruturação cria as duas variáveis.",
+      "en": "Destructuring creates both variables."
+     }
+    },
+    {
+     "id": "j11b.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const l = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: 80 }];\nconsole.log(l.find(x => x.v < 100).r);",
+     "resposta": "Norte",
+     "explicacao": {
+      "pt": "find pega a primeira linha com v < 100.",
+      "en": "find takes the first row with v < 100."
+     }
+    },
+    {
+     "id": "j11b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const nomes = linhas.___(l => l.___);",
+     "lacunas": [
+      "map",
+      "regiao"
+     ],
+     "extras": [
+      "filter",
+      "linhas"
+     ],
+     "explicacao": {
+      "pt": "map pegando um campo de cada linha.",
+      "en": "map taking one field from each row."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dj11",
+  "tipo": "js",
+  "titulo": {
+   "pt": "A maior região",
+   "en": "The top region"
+  },
+  "enunciado": {
+   "pt": "Encontre a região com mais vendas e mostre o nome e o valor. Saída esperada:\nSudeste: 410",
+   "en": "Find the region with the most sales and log its name and value. Expected output:\nSudeste: 410"
+  },
+  "inicial": "const dados = [\n  { regiao: \"Sul\", vendas: 120 },\n  { regiao: \"Sudeste\", vendas: 410 },\n  { regiao: \"Norte\", vendas: 80 }\n];\n",
+  "solucao": "const dados = [\n  { regiao: \"Sul\", vendas: 120 },\n  { regiao: \"Sudeste\", vendas: 410 },\n  { regiao: \"Norte\", vendas: 80 }\n];\nconst top = [...dados].sort((a, b) => b.vendas - a.vendas)[0];\nconsole.log(`${top.regiao}: ${top.vendas}`);\n",
+  "saida": "Sudeste: 410"
+ }
+}

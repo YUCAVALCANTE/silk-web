@@ -1,0 +1,399 @@
+{
+ "cor": "#d62828",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "CSS: regras e seletores",
+  "en": "CSS: rules and selectors"
+ },
+ "descricao": {
+  "pt": "Como o CSS escolhe o que pintar",
+  "en": "How CSS picks what to style"
+ },
+ "licoes": [
+  {
+   "id": "h9a",
+   "titulo": {
+    "pt": "Onde o CSS mora e como se escreve",
+    "en": "Where CSS lives and how it’s written"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma regra de CSS tem um SELETOR (quem) e, entre chaves, DECLARAÇÕES (o quê): propriedade, dois-pontos, valor, ponto e vírgula.",
+      "en": "A CSS rule has a SELECTOR (who) and, inside braces, DECLARATIONS (what): property, colon, value, semicolon."
+     },
+     "codigo": "<style>\n  h1 { color: #d62828; }\n  p  { color: #1f4fbf; font-size: 20px; }\n</style>\n<h1>Título vermelho</h1>\n<p>Parágrafo azul e maior</p>",
+     "previa": "<style>\n  h1 { color: #d62828; }\n  p  { color: #1f4fbf; font-size: 20px; }\n</style>\n<h1>Título vermelho</h1>\n<p>Parágrafo azul e maior</p>"
+    },
+    {
+     "titulo": {
+      "pt": "Três lugares",
+      "en": "Three places"
+     },
+     "texto": {
+      "pt": "O CSS pode morar em três lugares:\n1. num arquivo separado: <link rel=\"stylesheet\" href=\"estilo.css\"> no head;\n2. numa tag <style> no próprio HTML;\n3. direto na tag, com o atributo style=\"...\".\n\nRelatórios que viajam como UM arquivo usam o 2 e o 3: tudo embutido, para não depender de arquivos externos.",
+      "en": "CSS can live in three places:\n1. in a separate file: <link rel=\"stylesheet\" href=\"style.css\"> in the head;\n2. in a <style> tag inside the HTML;\n3. right on the tag, with the style=\"...\" attribute.\n\nReports that travel as ONE file use 2 and 3: everything embedded, so they don’t depend on outside files."
+     }
+    },
+    {
+     "texto": {
+      "pt": "style=\"...\" na tag é o que mais aparece em relatórios gerados (o pandas coloca style=\"text-align: right;\" no cabeçalho, por exemplo). Funciona, mas espalha o visual pelo arquivo todo e é difícil de mudar.",
+      "en": "style=\"...\" on the tag is what you see most in generated reports (pandas puts style=\"text-align: right;\" on the header, for example). It works, but it scatters the look across the whole file and is hard to change."
+     },
+     "codigo": "<p style=\"color: #d62828; font-weight: bold;\">Abaixo da meta</p>",
+     "previa": "<p style=\"color: #d62828; font-weight: bold;\">Abaixo da meta</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h9a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Nesta regra, o que é color?",
+      "en": "In this rule, what is color?"
+     },
+     "codigo": "h1 { color: red; }",
+     "opcoes": [
+      {
+       "pt": "O seletor",
+       "en": "The selector"
+      },
+      {
+       "pt": "A propriedade",
+       "en": "The property"
+      },
+      {
+       "pt": "O valor",
+       "en": "The value"
+      },
+      {
+       "pt": "A tag",
+       "en": "The tag"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Seletor h1, propriedade color, valor red.",
+      "en": "Selector h1, property color, value red."
+     }
+    },
+    {
+     "id": "h9a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que separa uma declaração da outra?",
+      "en": "What separates one declaration from the next?"
+     },
+     "opcoes": [
+      {
+       "pt": "Vírgula",
+       "en": "Comma"
+      },
+      {
+       "pt": "Ponto e vírgula",
+       "en": "Semicolon"
+      },
+      {
+       "pt": "Dois-pontos",
+       "en": "Colon"
+      },
+      {
+       "pt": "Espaço",
+       "en": "Space"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "propriedade: valor; propriedade: valor;",
+      "en": "property: value; property: value;"
+     }
+    },
+    {
+     "id": "h9a.3",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "p ___ color___ blue; ___",
+     "lacunas": [
+      "{",
+      ":",
+      "}"
+     ],
+     "extras": [
+      ";",
+      "("
+     ],
+     "explicacao": {
+      "pt": "seletor { propriedade: valor; }",
+      "en": "selector { property: value; }"
+     }
+    },
+    {
+     "id": "h9a.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um relatório que precisa funcionar como UM arquivo enviado por e-mail deve ter o CSS…",
+      "en": "A report that must work as ONE file sent by email should have its CSS…"
+     },
+     "opcoes": [
+      {
+       "pt": "num arquivo .css separado",
+       "en": "in a separate .css file"
+      },
+      {
+       "pt": "embutido numa tag <style>",
+       "en": "embedded in a <style> tag"
+      },
+      {
+       "pt": "num link para a internet",
+       "en": "in a link to the internet"
+      },
+      {
+       "pt": "no nome do arquivo",
+       "en": "in the file name"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Arquivo separado não vai junto no e-mail.",
+      "en": "A separate file doesn’t travel with the email."
+     }
+    },
+    {
+     "id": "h9a.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Qual tag liga um arquivo .css externo? (só o nome)",
+      "en": "Which tag links an external .css file? (just the name)"
+     },
+     "resposta": "link",
+     "explicacao": {
+      "pt": "<link rel=\"stylesheet\" href=\"estilo.css\">.",
+      "en": "<link rel=\"stylesheet\" href=\"style.css\">."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h9b",
+   "titulo": {
+    "pt": "Seletores e especificidade",
+    "en": "Selectors and specificity"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Os seletores principais:\np → todas as tags p\n.alerta → todo elemento com class=\"alerta\"\n#total → o elemento com id=\"total\"\ntable td → td DENTRO de table (descendente)\nh1, h2 → h1 E h2 (lista)",
+      "en": "The main selectors:\np → every p tag\n.alerta → every element with class=\"alerta\"\n#total → the element with id=\"total\"\ntable td → td INSIDE a table (descendant)\nh1, h2 → h1 AND h2 (a list)"
+     },
+     "codigo": "<style>\n  .alerta { background: #f4c20d; }\n  #total { font-weight: bold; }\n  ul li { color: #1f4fbf; }\n</style>\n<p class=\"alerta\">Atenção</p>\n<p id=\"total\">Total: 500</p>\n<ul><li>item da lista</li></ul>",
+     "previa": "<style>\n  .alerta { background: #f4c20d; }\n  #total { font-weight: bold; }\n  ul li { color: #1f4fbf; }\n</style>\n<p class=\"alerta\">Atenção</p>\n<p id=\"total\">Total: 500</p>\n<ul><li>item da lista</li></ul>"
+    },
+    {
+     "texto": {
+      "pt": "Mais seletores úteis: a:hover (mouse em cima), tr:nth-child(even) (linhas pares, a \"zebra\" das tabelas), input[type=date] (por atributo), p > strong (filho direto).",
+      "en": "More useful selectors: a:hover (mouse over), tr:nth-child(even) (even rows, the table \"zebra\"), input[type=date] (by attribute), p > strong (direct child)."
+     },
+     "codigo": "<style>\n  tr:nth-child(even) { background: #eee; }\n</style>\n<table>\n  <tr><td>linha 1</td></tr>\n  <tr><td>linha 2</td></tr>\n  <tr><td>linha 3</td></tr>\n  <tr><td>linha 4</td></tr>\n</table>",
+     "previa": "<style>\n  tr:nth-child(even) { background: #eee; }\n</style>\n<table>\n  <tr><td>linha 1</td></tr>\n  <tr><td>linha 2</td></tr>\n  <tr><td>linha 3</td></tr>\n  <tr><td>linha 4</td></tr>\n</table>"
+    },
+    {
+     "titulo": {
+      "pt": "Quem ganha a briga",
+      "en": "Who wins the fight"
+     },
+     "texto": {
+      "pt": "Quando duas regras brigam, ganha a mais ESPECÍFICA: style na tag > #id > .classe > tag. Se empatar, ganha a que vem DEPOIS no código. É por isso que \"mudei o CSS e nada aconteceu\": outra regra mais específica está ganhando.",
+      "en": "When two rules clash, the more SPECIFIC one wins: style on the tag > #id > .class > tag. If tied, the one that comes LATER in the code wins. That’s why \"I changed the CSS and nothing happened\": a more specific rule is winning."
+     },
+     "codigo": "<style>\n  #nota { color: green; }\n  .nota { color: red; }\n  p { color: blue; }\n</style>\n<p id=\"nota\" class=\"nota\">Que cor eu fico?</p>",
+     "previa": "<style>\n  #nota { color: green; }\n  .nota { color: red; }\n  p { color: blue; }\n</style>\n<p id=\"nota\" class=\"nota\">Que cor eu fico?</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h9b.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual seletor pega elementos com class=\"destaque\"?",
+      "en": "Which selector targets elements with class=\"destaque\"?"
+     },
+     "opcoes": [
+      "#destaque",
+      ".destaque",
+      "destaque",
+      "*destaque"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Ponto para classe, cerquilha para id.",
+      "en": "Dot for class, hash for id."
+     }
+    },
+    {
+     "id": "h9b.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "#total pega…",
+      "en": "#total targets…"
+     },
+     "opcoes": [
+      {
+       "pt": "Todas as tags total",
+       "en": "All total tags"
+      },
+      {
+       "pt": "O elemento com id=\"total\"",
+       "en": "The element with id=\"total\""
+      },
+      {
+       "pt": "Elementos com class=\"total\"",
+       "en": "Elements with class=\"total\""
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "# = id.",
+      "en": "# = id."
+     }
+    },
+    {
+     "id": "h9b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "De que cor fica o parágrafo?",
+      "en": "What color is the paragraph?"
+     },
+     "codigo": "<style>\n  p { color: blue; }\n  .x { color: red; }\n  #y { color: green; }\n</style>\n<p class=\"x\" id=\"y\">texto</p>",
+     "opcoes": [
+      {
+       "pt": "azul",
+       "en": "blue"
+      },
+      {
+       "pt": "vermelho",
+       "en": "red"
+      },
+      {
+       "pt": "verde",
+       "en": "green"
+      },
+      {
+       "pt": "preto",
+       "en": "black"
+      }
+     ],
+     "certa": 2,
+     "explicacao": {
+      "pt": "#id é mais específico que .classe e que a tag.",
+      "en": "#id is more specific than .class and the tag."
+     }
+    },
+    {
+     "id": "h9b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "De que cor fica o parágrafo?",
+      "en": "What color is the paragraph?"
+     },
+     "codigo": "<style>\n  p { color: blue; }\n  p { color: red; }\n</style>\n<p>texto</p>",
+     "opcoes": [
+      {
+       "pt": "azul",
+       "en": "blue"
+      },
+      {
+       "pt": "vermelho",
+       "en": "red"
+      },
+      {
+       "pt": "os dois",
+       "en": "both"
+      },
+      {
+       "pt": "preto",
+       "en": "black"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Mesmo seletor, mesma especificidade: ganha o que vem depois.",
+      "en": "Same selector, same specificity: the later one wins."
+     }
+    },
+    {
+     "id": "h9b.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Escreva o seletor para as linhas pares de uma tabela: tr:nth-child(?)",
+      "en": "Write the selector for even table rows: tr:nth-child(?)"
+     },
+     "resposta": "even",
+     "explicacao": {
+      "pt": "tr:nth-child(even) pinta as pares; odd, as ímpares.",
+      "en": "tr:nth-child(even) styles even rows; odd, the odd ones."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh09",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Tabela zebrada",
+   "en": "Zebra table"
+  },
+  "enunciado": {
+   "pt": "Na tabela abaixo, use CSS numa tag <style> para: deixar as linhas pares (tr:nth-child(even)) com fundo #eeeeee e a célula com class=\"neg\" com a cor #d62828.",
+   "en": "In the table below, use CSS in a <style> tag to: give even rows (tr:nth-child(even)) a #eeeeee background and make the cell with class=\"neg\" the color #d62828."
+  },
+  "inicial": "<style>\n  \n</style>\n<table>\n  <tr><td>Sul</td><td>120</td></tr>\n  <tr><td>Norte</td><td class=\"neg\">-15</td></tr>\n  <tr><td>Leste</td><td>40</td></tr>\n  <tr><td>Oeste</td><td>22</td></tr>\n</table>\n",
+  "solucao": "<style>\n  tr:nth-child(even) { background: #eeeeee; }\n  .neg { color: #d62828; }\n</style>\n<table>\n  <tr><td>Sul</td><td>120</td></tr>\n  <tr><td>Norte</td><td class=\"neg\">-15</td></tr>\n  <tr><td>Leste</td><td>40</td></tr>\n  <tr><td>Oeste</td><td>22</td></tr>\n</table>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "A 2ª linha tem fundo #eeeeee",
+     "en": "The 2nd row has a #eeeeee background"
+    },
+    "sel": "tr:nth-child(2)",
+    "css": {
+     "background-color": "#eeeeee"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "A 4ª linha também",
+     "en": "So does the 4th row"
+    },
+    "sel": "tr:nth-child(4)",
+    "css": {
+     "background-color": "#eeeeee"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "A 1ª linha continua sem fundo",
+     "en": "The 1st row still has no background"
+    },
+    "sel": "tr:nth-child(1)",
+    "css": {
+     "background-color": "rgba(0, 0, 0, 0)"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "A célula .neg está em #d62828",
+     "en": "The .neg cell is #d62828"
+    },
+    "sel": ".neg",
+    "css": {
+     "color": "#d62828"
+    }
+   }
+  ]
+ }
+}

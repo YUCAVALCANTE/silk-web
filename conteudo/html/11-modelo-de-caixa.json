@@ -1,0 +1,341 @@
+{
+ "cor": "#1f4fbf",
+ "corTexto": "#ffffff",
+ "titulo": {
+  "pt": "O modelo de caixa",
+  "en": "The box model"
+ },
+ "descricao": {
+  "pt": "padding, border, margin e display",
+  "en": "padding, border, margin and display"
+ },
+ "licoes": [
+  {
+   "id": "h11a",
+   "titulo": {
+    "pt": "Toda tag é uma caixa",
+    "en": "Every tag is a box"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Para o CSS, todo elemento é uma caixa com quatro camadas, de dentro para fora: o CONTEÚDO, o PADDING (espaço interno), a BORDER (borda) e a MARGIN (espaço externo, que afasta os vizinhos).",
+      "en": "To CSS, every element is a box with four layers, inside out: CONTENT, PADDING (inner space), BORDER and MARGIN (outer space, pushing neighbors away)."
+     },
+     "codigo": "<div style=\"background: #f4c20d; padding: 20px; border: 4px solid black; margin: 20px;\">\n  conteúdo\n</div>",
+     "previa": "<div style=\"background: #f4c20d; padding: 20px; border: 4px solid black; margin: 20px;\">\n  conteúdo\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Cima, direita, baixo, esquerda",
+      "en": "Top, right, bottom, left"
+     },
+     "texto": {
+      "pt": "Os valores podem ir por lado: padding-top, margin-left... ou juntos no sentido do relógio a partir de cima: padding: 10px 20px 10px 20px (cima, direita, baixo, esquerda). Com dois valores: padding: 10px 20px = cima/baixo 10, laterais 20.",
+      "en": "Values can go per side: padding-top, margin-left... or together clockwise from the top: padding: 10px 20px 10px 20px (top, right, bottom, left). With two values: padding: 10px 20px = top/bottom 10, sides 20."
+     }
+    },
+    {
+     "texto": {
+      "pt": "border tem três partes: espessura, estilo e cor. border: 2px solid #111. Estilos: solid, dashed, dotted. border-radius arredonda os cantos (50% num quadrado vira círculo).",
+      "en": "border has three parts: width, style and color. border: 2px solid #111. Styles: solid, dashed, dotted. border-radius rounds corners (50% on a square makes a circle)."
+     },
+     "codigo": "<div style=\"border: 3px dashed #d62828; padding: 8px;\">tracejada</div>\n<br>\n<div style=\"width: 60px; height: 60px; background: #1f4fbf; border-radius: 50%;\"></div>",
+     "previa": "<div style=\"border: 3px dashed #d62828; padding: 8px;\">tracejada</div>\n<br>\n<div style=\"width: 60px; height: 60px; background: #1f4fbf; border-radius: 50%;\"></div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h11a.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Espaço DENTRO da borda, entre ela e o texto:",
+      "en": "Space INSIDE the border, between it and the text:"
+     },
+     "opcoes": [
+      "margin",
+      "padding",
+      "gap",
+      "spacing"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "padding é interno; margin é externo.",
+      "en": "padding is inner; margin is outer."
+     }
+    },
+    {
+     "id": "h11a.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para afastar uma caixa da vizinha:",
+      "en": "To push a box away from its neighbor:"
+     },
+     "opcoes": [
+      "padding",
+      "margin",
+      "border",
+      "width"
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "margin é o espaço de fora.",
+      "en": "margin is the outside space."
+     }
+    },
+    {
+     "id": "h11a.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "padding: 10px 20px significa…",
+      "en": "padding: 10px 20px means…"
+     },
+     "opcoes": [
+      {
+       "pt": "cima/baixo 10, laterais 20",
+       "en": "top/bottom 10, sides 20"
+      },
+      {
+       "pt": "esquerda 10, direita 20",
+       "en": "left 10, right 20"
+      },
+      {
+       "pt": "tudo 30",
+       "en": "all 30"
+      },
+      {
+       "pt": "cima 10, resto 20",
+       "en": "top 10, rest 20"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Dois valores: vertical, horizontal.",
+      "en": "Two values: vertical, horizontal."
+     }
+    },
+    {
+     "id": "h11a.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".card {\n  border: 2px ___ black;\n  border-___: 8px;\n}",
+     "lacunas": [
+      "solid",
+      "radius"
+     ],
+     "extras": [
+      "bold",
+      "round"
+     ],
+     "explicacao": {
+      "pt": "Estilo da borda: solid. Cantos: border-radius.",
+      "en": "Border style: solid. Corners: border-radius."
+     }
+    },
+    {
+     "id": "h11a.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a ordem das camadas, de dentro para fora",
+      "en": "Order the layers, inside out"
+     },
+     "blocos": [
+      "conteúdo",
+      "padding",
+      "border",
+      "margin"
+     ],
+     "extras": [],
+     "explicacao": {
+      "pt": "Conteúdo, padding, borda, margem.",
+      "en": "Content, padding, border, margin."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h11b",
+   "titulo": {
+    "pt": "Largura, box-sizing e display",
+    "en": "Width, box-sizing and display"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "width e height definem o tamanho. Pegadinha: por padrão, width é só o CONTEÚDO, e padding e borda SOMAM por fora. Uma caixa de width: 200px com padding: 20px ocupa 240px.",
+      "en": "width and height set the size. Gotcha: by default, width is only the CONTENT, and padding and border ADD on the outside. A box with width: 200px and padding: 20px takes 240px."
+     },
+     "codigo": "<div style=\"width: 200px; padding: 20px; background: #f4c20d;\">content-box: 240px</div>\n<div style=\"width: 200px; padding: 20px; background: #9ec5ff; box-sizing: border-box;\">border-box: 200px</div>",
+     "previa": "<div style=\"width: 200px; padding: 20px; background: #f4c20d;\">content-box: 240px</div>\n<div style=\"width: 200px; padding: 20px; background: #9ec5ff; box-sizing: border-box;\">border-box: 200px</div>"
+    },
+    {
+     "texto": {
+      "pt": "box-sizing: border-box faz o width incluir padding e borda, que é o que todo mundo espera. Quase todo CSS moderno começa com * { box-sizing: border-box; }.",
+      "en": "box-sizing: border-box makes width include padding and border, which is what everyone expects. Almost every modern stylesheet starts with * { box-sizing: border-box; }."
+     }
+    },
+    {
+     "texto": {
+      "pt": "display muda o comportamento da caixa: block (linha inteira), inline (no texto, ignora width), inline-block (no texto, mas aceita tamanho), none (some da página, nem ocupa espaço). visibility: hidden esconde mas mantém o espaço.",
+      "en": "display changes how the box behaves: block (full line), inline (in text, ignores width), inline-block (in text, but takes a size), none (gone from the page, takes no space). visibility: hidden hides it but keeps the space."
+     },
+     "codigo": "<span style=\"display: inline-block; width: 80px; background: #f4c20d;\">80px</span>\n<span style=\"display: inline-block; width: 80px; background: #9ec5ff;\">80px</span>\n<p style=\"display: none;\">não aparece</p>",
+     "previa": "<span style=\"display: inline-block; width: 80px; background: #f4c20d;\">80px</span>\n<span style=\"display: inline-block; width: 80px; background: #9ec5ff;\">80px</span>\n<p style=\"display: none;\">não aparece</p>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h11b.1",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "width: 100px, padding: 10px, borda 0, box-sizing padrão. Qual a largura total em px?",
+      "en": "width: 100px, padding: 10px, border 0, default box-sizing. Total width in px?"
+     },
+     "resposta": "120",
+     "explicacao": {
+      "pt": "100 + 10 de cada lado = 120.",
+      "en": "100 + 10 on each side = 120."
+     }
+    },
+    {
+     "id": "h11b.2",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "E com box-sizing: border-box?",
+      "en": "And with box-sizing: border-box?"
+     },
+     "resposta": "100",
+     "explicacao": {
+      "pt": "O padding passa a caber dentro dos 100.",
+      "en": "The padding now fits inside the 100."
+     }
+    },
+    {
+     "id": "h11b.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para sumir com um elemento sem deixar buraco:",
+      "en": "To remove an element without leaving a gap:"
+     },
+     "opcoes": [
+      "display: none",
+      "visibility: hidden",
+      "opacity: 0",
+      "color: white"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "display: none tira da página; os outros escondem mas ocupam espaço.",
+      "en": "display: none removes it; the others hide it but keep the space."
+     }
+    },
+    {
+     "id": "h11b.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Um <span> com width: 200px fica com 200px?",
+      "en": "Does a <span> with width: 200px get 200px?"
+     },
+     "opcoes": [
+      {
+       "pt": "Sim",
+       "en": "Yes"
+      },
+      {
+       "pt": "Não: elementos inline ignoram width",
+       "en": "No: inline elements ignore width"
+      },
+      {
+       "pt": "Só com borda",
+       "en": "Only with a border"
+      },
+      {
+       "pt": "Só no Chrome",
+       "en": "Only in Chrome"
+      }
+     ],
+     "certa": 1,
+     "explicacao": {
+      "pt": "Use display: inline-block ou block para o width valer.",
+      "en": "Use display: inline-block or block for width to apply."
+     }
+    },
+    {
+     "id": "h11b.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "* { box-___: border-box; }",
+     "lacunas": [
+      "sizing"
+     ],
+     "extras": [
+      "model",
+      "size"
+     ],
+     "explicacao": {
+      "pt": "box-sizing.",
+      "en": "box-sizing."
+     }
+    }
+   ]
+  }
+ ],
+ "desafio": {
+  "id": "dh11",
+  "tipo": "pagina",
+  "titulo": {
+   "pt": "Caixa sob medida",
+   "en": "A box to size"
+  },
+  "enunciado": {
+   "pt": "Deixe a .caixa com: largura total exata de 300px (use box-sizing: border-box), padding de 20px, borda 3px solid preta e margin-bottom de 24px.",
+   "en": "Give .caixa: an exact total width of 300px (use box-sizing: border-box), 20px padding, a 3px solid black border and 24px margin-bottom."
+  },
+  "inicial": "<style>\n  .caixa {\n    width: 300px;\n  }\n</style>\n<div class=\"caixa\">Indicador</div>\n<p>Texto depois</p>\n",
+  "solucao": "<style>\n  .caixa {\n    width: 300px;\n    box-sizing: border-box;\n    padding: 20px;\n    border: 3px solid black;\n    margin-bottom: 24px;\n  }\n</style>\n<div class=\"caixa\">Indicador</div>\n<p>Texto depois</p>\n",
+  "checagens": [
+   {
+    "descricao": {
+     "pt": "box-sizing é border-box",
+     "en": "box-sizing is border-box"
+    },
+    "sel": ".caixa",
+    "css": {
+     "box-sizing": "border-box"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "padding de 20px",
+     "en": "20px padding"
+    },
+    "sel": ".caixa",
+    "css": {
+     "padding-left": "20px",
+     "padding-top": "20px"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "borda de 3px sólida",
+     "en": "3px solid border"
+    },
+    "sel": ".caixa",
+    "css": {
+     "border-top-width": "3px",
+     "border-top-style": "solid"
+    }
+   },
+   {
+    "descricao": {
+     "pt": "margin-bottom de 24px",
+     "en": "24px margin-bottom"
+    },
+    "sel": ".caixa",
+    "css": {
+     "margin-bottom": "24px"
+    }
+   }
+  ]
+ }
+}
