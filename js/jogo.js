@@ -39,7 +39,7 @@ dzQuase:'Quase: falta {n} meta(s). As que já passaram estão marcadas.',dzQuase
 rodando:'Rodando…',tempo:'O código demorou mais de 3 segundos e foi parado. Tem algum laço que nunca termina?',
 baixarPagina:'Baixar minha página (.html)',
 pt1dz:'Objetivo:',pt2dz:'O conceito, do bairro {b}:',pt3dz:'Um exemplo parecido:',faltaMeta:'Comece por esta meta:',
-cert:'Certificado',certHtml:'Certificado de HTML & CSS',certT:'Seu certificado',certTx:'Escreva o nome que vai aparecer no certificado. Ele é criado aqui no seu aparelho e não é enviado para lugar nenhum.',certNome:'Nome',certBaixar:'Baixar certificado',certFechar:'Fechar',certL1:'Certificado de conclusão',certL2:'reconstruiu Loom no Silk.web:',certLinhaH:'5 mundos e {l} lições de HTML & CSS.',certLinhaC:'10 mundos e {l} lições de HTML, CSS e JavaScript.',certData:'Em',
+cert:'Certificado',certHtml:'Certificado de HTML & CSS',certT:'Seu certificado',certTx:'Escreva o nome que vai aparecer no certificado. Ele é criado aqui no seu aparelho e não é enviado para lugar nenhum.',certNome:'Nome',certBaixar:'Baixar certificado',certFechar:'Fechar',certL1:'Certificado de conclusão',certL2:'reconstruiu Loom no Silk.web:',certLinhaH:'5 mundos e {l} lições de HTML & CSS.',certLinhaC:'10 mundos e {l} lições de HTML, CSS e JavaScript.',certData:'Em',certTxConta:'Seu certificado é emitido pela sua conta, com um código e um QR code que qualquer pessoa pode conferir no validador da Code Fauna. Escreva o nome como você quer que apareça.',certEmitir:'Emitir e baixar certificado',certEmitindo:'Emitindo o certificado…',certCodigo:'Código de validação',certValidar:'Conferir no validador',certValide:'Valide em',certSemConta:'Para o certificado ter código de validação e QR code, entre com a sua conta. Sem conta, ele é criado só aqui no aparelho e não pode ser conferido.',certSoLocal:'Este certificado é criado só aqui no aparelho, sem código de validação. O certificado completo, emitido pela conta, tem código e QR code.',certLocal:'Baixar sem código de validação',certErroEntrar:'Sua sessão terminou. Entre de novo para emitir o certificado.',certErroFalta:'Sua conta registra {f} de {m} lições. Termine as que faltam e tente de novo.',certErroNome:'O nome precisa ter entre 2 e 80 letras.',certErroRede:'Não deu para emitir agora. Tente de novo em instantes.',
 legal:'Ao entrar, você concorda com os <a href="termos.html">termos de uso</a> e a <a href="privacidade.html">política de privacidade</a>.',
 privacidade:'Privacidade',termos:'Termos',creditos:'Créditos',numeros:'Números abertos',baixar:'Baixar meus dados',apagar:'Apagar minha conta',apagarT:'Apagar sua conta?',apagarTx:'Isso apaga sua conta e todo o progresso salvo na nuvem, na hora e de vez, no Silk.web e no Coral.py (a conta é a mesma). Não dá para desfazer. O progresso guardado neste navegador também é apagado.',apagarSim:'Apagar de vez',apagarNao:'Cancelar',apagado:'Conta apagada. Obrigado por ter jogado!',apagarErro:'Não deu para apagar agora. Tente de novo em instantes.',
 metricas:'Métricas anônimas',ligadas:'ligadas',desligadas:'desligadas',ligar:'ligar',desligar:'desligar',
@@ -92,7 +92,7 @@ dzQuase:'Almost: {n} goal(s) left. The ones already met are marked.',dzQuaseJs:'
 rodando:'Running…',tempo:'The code took more than 3 seconds and was stopped. Is there a loop that never ends?',
 baixarPagina:'Download my page (.html)',
 pt1dz:'Goal:',pt2dz:'The concept, from the {b} district:',pt3dz:'A similar example:',faltaMeta:'Start with this goal:',
-cert:'Certificate',certHtml:'HTML & CSS certificate',certT:'Your certificate',certTx:'Type the name to show on the certificate. It is made here on your device and not sent anywhere.',certNome:'Name',certBaixar:'Download certificate',certFechar:'Close',certL1:'Certificate of completion',certL2:'rebuilt Loom on Silk.web:',certLinhaH:'5 worlds and {l} lessons of HTML & CSS.',certLinhaC:'10 worlds and {l} lessons of HTML, CSS and JavaScript.',certData:'On',
+cert:'Certificate',certHtml:'HTML & CSS certificate',certT:'Your certificate',certTx:'Type the name to show on the certificate. It is made here on your device and not sent anywhere.',certNome:'Name',certBaixar:'Download certificate',certFechar:'Close',certL1:'Certificate of completion',certL2:'rebuilt Loom on Silk.web:',certLinhaH:'5 worlds and {l} lessons of HTML & CSS.',certLinhaC:'10 worlds and {l} lessons of HTML, CSS and JavaScript.',certData:'On',certTxConta:'Your certificate is issued by your account, with a code and a QR code that anyone can check on the Code Fauna validator. Type the name as you want it to appear.',certEmitir:'Issue and download certificate',certEmitindo:'Issuing the certificate…',certCodigo:'Validation code',certValidar:'Check on the validator',certValide:'Validate at',certSemConta:'To give your certificate a validation code and a QR code, sign in to your account. Without an account it is made only here on your device and cannot be checked.',certSoLocal:'This certificate is made only here on your device, with no validation code. The full certificate, issued by your account, has a code and a QR code.',certLocal:'Download without a validation code',certErroEntrar:'Your session ended. Sign in again to issue the certificate.',certErroFalta:'Your account shows {f} of {m} lessons. Finish the rest and try again.',certErroNome:'The name must have 2 to 80 letters.',certErroRede:'Could not issue it right now. Try again in a moment.',
 legal:'By signing in, you agree to the <a href="termos.html#en">terms of use</a> and the <a href="privacidade.html#en">privacy policy</a>.',
 privacidade:'Privacy',termos:'Terms',creditos:'Credits',numeros:'Open numbers',baixar:'Download my data',apagar:'Delete my account',apagarT:'Delete your account?',apagarTx:'This deletes your account and all progress saved in the cloud, immediately and permanently, on both Silk.web and Coral.py (it is the same account). It cannot be undone. Progress stored in this browser is deleted too.',apagarSim:'Delete permanently',apagarNao:'Cancel',apagado:'Account deleted. Thanks for playing!',apagarErro:'Could not delete right now. Try again in a moment.',
 metricas:'Anonymous metrics',ligadas:'on',desligadas:'off',ligar:'turn on',desligar:'turn off',
@@ -264,15 +264,32 @@ const calmo=()=>lsGet(KMOV)==='1'||matchMedia('(prefers-reduced-motion: reduce)'
 // Certificados: HTML & CSS (mundos 1 a 5) e Loom completa (os 10). Desenhados num canvas, no próprio aparelho.
 let certAberto=null;
 const certTipo=()=>MUNDOS.every(m=>mundoFeito(m.w))?'completo':MUNDOS.slice(0,5).every(m=>mundoFeito(m.w))?'html':null;
-const caixaCert=()=>`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ceT"><div class="mbox"><div class="fala">${guia('silk','','pula')}<h3 id="ceT">${t('certT')}</h3></div><p>${t('certTx')}</p><label class="hint" for="certNome">${t('certNome')}</label><input id="certNome" class="field" maxlength="60" autocomplete="name" value="${esc(lsGet(KP+'cert-nome')||nomeU()||'')}"><div class="btns"><button class="btn" data-act="cert-baixar">${I.baixar}${t('certBaixar')}</button><button class="btn alt" data-act="cert-fechar">${t('certFechar')}</button></div></div></div>`;
-function baixarCert(){const nome=(document.getElementById('certNome').value||'').trim().slice(0,60);if(!nome){document.getElementById('certNome').focus();return}lsSet(KP+'cert-nome',nome);const tipo=certAberto;
+// Certificado completo com conta: emitido pelo banco da Code Fauna (código + QR, conferido no validador do hub).
+// Sem conta, ou o de HTML & CSS: criado só no aparelho, sem código.
+let CE=null;const CERT_JOGO='web';
+const certValidavel=()=>certAberto==='completo'&&!!U&&!!sb;
+const caixaCert=()=>{const val=certValidavel(),C=window.CodeFaunaCertificado,cod=CE&&CE.cert?CE.cert.codigo:'';
+  const tx=val?t('certTxConta'):certAberto==='completo'?t('certTx'):t('certTx')+' '+t('certSoLocal');
+  return `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="ceT"><div class="mbox"><div class="fala">${guia('silk','','pula')}<h3 id="ceT">${t('certT')}</h3></div><p>${tx}</p><label class="hint" for="certNome">${t('certNome')}</label><input id="certNome" class="field" maxlength="60" autocomplete="name" value="${esc(lsGet(KP+'cert-nome')||nomeU()||'')}"${CE&&CE.st==='emitindo'?' disabled':''}>${cod?`<div class="cert-ok"><div class="cert-qr">${C?C.qrSvg(cod,{alt:t('certValidar')+' '+cod}):''}</div><div><small>${t('certCodigo')}</small><b class="cert-cod">${esc(cod)}</b><a href="${esc(CE.cert.url||C.urlValidacao(cod))}" target="_blank" rel="noopener">${t('certValidar')}</a></div></div>`:''}<p class="cert-msg" role="status" aria-live="polite">${CE&&CE.st==='emitindo'?t('certEmitindo'):CE&&CE.msg?esc(CE.msg):''}</p><div class="btns"><button class="btn" data-act="cert-baixar"${CE&&CE.st==='emitindo'?' disabled':''}>${I.baixar}${val&&!cod?t('certEmitir'):t('certBaixar')}</button>${val&&CE&&CE.msg?`<button class="btn alt" data-act="cert-local">${t('certLocal')}</button>`:''}<button class="btn alt" data-act="cert-fechar">${t('certFechar')}</button></div>${certAberto==='completo'&&podeEntrar()?`<p class="small">${t('certSemConta')}</p><div class="btns">${botoesLogin()}</div>`:''}</div></div>`};
+async function emitirCert(nome){const C=window.CodeFaunaCertificado;if(!C){CE={st:'erro',msg:t('certErroRede')};return null}
+  CE={st:'emitindo'};render();
+  // O banco confere o progresso salvo na conta: primeiro termina o envio.
+  clearTimeout(nuvemT);try{await enviar()}catch(e){}
+  try{const cert=await C.emitir(sb,CERT_JOGO,nome);CE={st:'ok',cert};lsSet(KP+'cert-validado',JSON.stringify({u:U&&U.id,cert}));return cert}
+  catch(e){const m=e&&e.motivo;CE={st:'erro',msg:m==='precisa_entrar'?t('certErroEntrar'):m==='curso_incompleto'?t('certErroFalta').replace('{f}',e.feitos!=null?e.feitos:'?').replace('{m}',e.minimo!=null?e.minimo:ALL.length):m==='nome_invalido'?t('certErroNome'):t('certErroRede')};return null}}
+const certGuardado=()=>{try{const g=JSON.parse(lsGet(KP+'cert-validado')||'null');return g&&U&&g.u===U.id?g.cert:null}catch(e){return null}};
+async function baixarCert(local){const campo=document.getElementById('certNome');let nome=(campo.value||'').trim().replace(/\s+/g,' ').slice(0,60);if(!nome){campo.focus();return}lsSet(KP+'cert-nome',nome);const tipo=certAberto;let cert=null;
+  if(!local&&certValidavel()){cert=await emitirCert(nome);render();if(!cert)return;nome=cert.nome}
+  else if(CE&&CE.msg){CE=null;render()}
   const W=1600,H=1130,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#F2EDE6';x.fillRect(0,0,W,H);x.strokeStyle='#63508D';x.lineWidth=10;x.beginPath();x.roundRect(50,50,W-100,H-100,40);x.stroke();x.strokeStyle='#B9ADD7';x.lineWidth=3;x.beginPath();x.roundRect(72,72,W-144,H-144,28);x.stroke();
   const img=new Image();img.onload=()=>{x.drawImage(img,0,0,W,H);fimCert()};
   const prog=MUNDOS.map(m=>tipo==='completo'||m.w<5?1:0),sel=MUNDOS.map(m=>tipo==='completo'||m.w<5);
   const cid=cidadeSvg(prog,sel,false).replace(/<a [^>]*>|<\/a>|<title>[^<]*<\/title>/g,'').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" x="1080" y="700" width="420" height="310" ');
   const silk=`<svg xmlns="http://www.w3.org/2000/svg" x="${W/2-90}" y="96" width="180" height="180" viewBox="0 0 64 64">${guiaCorpo('silk')}</svg>`;
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${silk}${cid}</svg>`);
+  // QR de 230 px numa folha de 1600 px: cerca de 4 cm impresso em A4 deitado.
+  const qr=cert&&window.CodeFaunaCertificado?window.CodeFaunaCertificado.qrSvg(cert.codigo).replace(/<description[^>]*>[^<]*<\/description>/,'').replace('<svg ',`<svg x="${W/2-90}" y="770" width="230" height="230" `):'';
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${silk}${cid}${qr}</svg>`);
   function fimCert(){
   x.textAlign='center';const F=(w,sz,f)=>`${w} ${sz}px ${f}`,SANS='Nunito,Segoe UI,Roboto,Arial,sans-serif';
   x.fillStyle='#63508D';x.font=F('800',46,SANS);x.fillText('Silk.web'+(tipo==='html'?' · HTML & CSS':''),W/2,340);
@@ -281,9 +298,11 @@ function baixarCert(){const nome=(document.getElementById('certNome').value||'')
   x.fillStyle='#2B2238';x.fillText(nome,W/2,540);x.fillStyle='#83B6BA';x.fillRect(W/2-300,572,600,6);
   x.fillStyle='#2B2238';x.font=F('400',36,SANS);x.fillText(t('certL2'),W/2,650);
   const nl=tipo==='html'?ALL.filter(l=>l.w<5).length:ALL.length;x.fillText(t(tipo==='html'?'certLinhaH':'certLinhaC').replace('{l}',nl),W/2,702);
-  const dt=new Date().toLocaleDateString(S.lang==='en'?'en-GB':'pt-BR',{day:'numeric',month:'long',year:'numeric'});
-  x.textAlign='left';x.fillStyle='#5A5168';x.font=F('400',30,SANS);x.fillText(`${t('certData')} ${dt} · ${S.xp} XP`,140,900);x.fillText('yucavalcante.com/silk-web',140,950);
-  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificado-silk-web-'+tipo+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}}
+  const dt=new Date(cert?cert.emitido_em:Date.now()).toLocaleDateString(S.lang==='en'?'en-GB':'pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  x.textAlign='left';x.fillStyle='#5A5168';x.font=F('400',30,SANS);
+  if(cert){x.fillText(`${t('certData')} ${dt}`,140,850);x.fillText('yucavalcante.com/silk-web',140,895);x.fillStyle='#2B2238';x.font=F('700',32,'ui-monospace,Menlo,Consolas,monospace');x.fillText(cert.codigo,140,960);x.fillStyle='#5A5168';x.font=F('400',24,SANS);x.fillText(`${t('certValide')} yucavalcante.com/code-fauna/validar`,140,1002)}
+  else{x.fillText(`${t('certData')} ${dt} · ${S.xp} XP`,140,900);x.fillText('yucavalcante.com/silk-web',140,950)}
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificado-silk-web-'+(cert?cert.codigo:tipo)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)},'image/png')}}
 const metricasOk=()=>usaNuvem&&!/^(localhost|127.0.0.1)$/.test(location.hostname)&&lsGet(KM)!=='0'&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl;
 let filaEv=[],evT=null;
 function ev(tipo,o){if(!metricasOk())return;filaEv.push(Object.assign({tipo,jogo:'web',idioma:S.lang==='en'?'en':'pt'},o||{}));clearTimeout(evT);evT=setTimeout(enviarEv,4000)}
@@ -625,9 +644,10 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   else if(a==='baixar')baixarDados();
   else if(a==='fonte'){lsSet(KF,lsGet(KF)==='1'?'0':'1');aplicarPrefs();render();const f=document.querySelector('[data-act=fonte]');if(f)f.focus()}
   else if(a==='movimento'){lsSet(KMOV,lsGet(KMOV)==='1'?'0':'1');aplicarPrefs();render();const f=document.querySelector('[data-act=movimento]');if(f)f.focus()}
-  else if(a==='cert'){certAberto=b.dataset.v;render()}
-  else if(a==='cert-fechar'){certAberto=null;render()}
-  else if(a==='cert-baixar')baixarCert();
+  else if(a==='cert'){certAberto=b.dataset.v;const g=certGuardado();CE=g&&certAberto==='completo'?{st:'ok',cert:g}:null;render()}
+  else if(a==='cert-fechar'){certAberto=null;CE=null;render()}
+  else if(a==='cert-baixar')baixarCert(false);
+  else if(a==='cert-local')baixarCert(true);
   else if(a==='apagar'){apagando=true;render()}
   else if(a==='apagar-nao'){apagando=false;render()}
   else if(a==='apagar-sim'){b.disabled=true;apagarConta()}
@@ -656,7 +676,7 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('mundo'))ABERTO[+d.dataset.w]=d.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='cod'&&DZ){DZ.code=e.target.value;lsSet(KR+DZ.d.id,DZ.code);clearTimeout(pvT);pvT=setTimeout(atualizarPrevia,temScript(DZ.d)?500:150);return}if(e.target.id==='prev'&&DZ){DZ.prev=e.target.value;return}if(e.target.id==='ans'&&R){R.txt=e.target.value;const g=document.getElementById('go');if(g)g.disabled=!canCheck()}});
 let escEditor=false;
-document.addEventListener('keydown',e=>{if(CONC!==null&&e.key==='Escape'){CONC=null;render();return}if(COL&&e.key==='Escape'){COL=false;render();return}if(META&&e.key==='Escape'){META=false;render();return}if(certAberto&&e.key==='Escape'){certAberto=null;render();return}if(certAberto&&e.key==='Enter'&&e.target.id==='certNome'){baixarCert();return}if(apagando&&e.key==='Escape'){apagando=false;render();return}if(convite&&e.key==='Escape'){convite=false;render();return}
+document.addEventListener('keydown',e=>{if(CONC!==null&&e.key==='Escape'){CONC=null;render();return}if(COL&&e.key==='Escape'){COL=false;render();return}if(META&&e.key==='Escape'){META=false;render();return}if(certAberto&&e.key==='Escape'){certAberto=null;CE=null;render();return}if(certAberto&&e.key==='Enter'&&e.target.id==='certNome'){baixarCert(false);return}if(apagando&&e.key==='Escape'){apagando=false;render();return}if(convite&&e.key==='Escape'){convite=false;render();return}
   if(DZ){const ed=e.target.id==='cod';
     if(ed&&e.key==='Tab'&&!e.shiftKey&&!escEditor){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');DZ.code=e.target.value;return}
     escEditor=ed&&e.key==='Escape';if(ed&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();acaoRodar(DZ.d.tipo!=='js')}

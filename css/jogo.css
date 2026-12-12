@@ -344,3 +344,10 @@ html.calmo *{animation:none!important;transition:none!important}
 .estatico-mundos{padding-left:0;list-style:none;display:grid;gap:10px}
 .estatico-mundos h3{font:800 17px/1.3 var(--marca);margin:0}
 .estatico-mundos p{margin:2px 0 0;color:var(--mute);font-size:16px}
+/* Certificado com código de validação */
+.cert-ok{display:flex;gap:14px;align-items:center;background:var(--papel);border-radius:14px;padding:12px;box-shadow:inset 0 0 0 2px var(--lav2)}
+.cert-qr{flex:0 0 112px;width:112px;height:112px}
+.cert-qr svg{width:100%;height:100%;display:block}
+.cert-ok small{display:block;color:var(--ink2,#5A5168)}
+.cert-cod{display:block;font:700 18px var(--mono);letter-spacing:.04em;margin:2px 0 6px;word-break:break-all}
+.cert-msg:empty{display:none}
