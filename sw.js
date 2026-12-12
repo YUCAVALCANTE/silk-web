@@ -1,7 +1,7 @@
-// Deixa o Coral Web jogável sem internet depois da primeira visita.
+// Deixa o Silk.web jogável sem internet depois da primeira visita.
 // Arquivos do próprio jogo: tenta a rede primeiro (para as atualizações chegarem) e usa a cópia guardada se estiver offline.
 // Fontes e bibliotecas do jsDelivr: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
-const VERSAO = 'coral-web-v1';
+const VERSAO = 'silk-web-v1';
 const BASICO = [
   "./",
   "index.html",
@@ -11,8 +11,7 @@ const BASICO = [
   "manifest.webmanifest",
   "img/icone.svg",
   "img/icone-192.png",
-  "conteudo/trilhas.json",
-  "conteudo/html/indice.json",
+  "conteudo/cidade.json",
   "conteudo/html/01-o-que-e-a-web.json",
   "conteudo/html/02-texto.json",
   "conteudo/html/03-links-e-imagens.json",
@@ -27,12 +26,6 @@ const BASICO = [
   "conteudo/html/12-texto-e-unidades.json",
   "conteudo/html/13-flexbox.json",
   "conteudo/html/14-grid.json",
-  "conteudo/html/15-responsivo-e-posicao.json",
-  "conteudo/html/16-graficos-svg.json",
-  "conteudo/html/17-lendo-um-relatorio.json",
-  "conteudo/html/18-ferramentas-do-navegador.json",
-  "conteudo/html/19-imprimir-compartilhar-proteger.json",
-  "conteudo/js/indice.json",
   "conteudo/js/01-ola-console.json",
   "conteudo/js/02-variaveis-e-tipos.json",
   "conteudo/js/03-textos.json",
@@ -44,11 +37,16 @@ const BASICO = [
   "conteudo/js/09-listas.json",
   "conteudo/js/10-map-filter-reduce.json",
   "conteudo/js/11-objetos.json",
-  "conteudo/js/12-json-e-dados.json",
   "conteudo/js/13-o-dom.json",
   "conteudo/js/14-eventos.json",
+  "conteudo/html/15-responsivo-e-posicao.json",
+  "conteudo/js/12-json-e-dados.json",
   "conteudo/js/15-assincrono.json",
-  "conteudo/js/16-lendo-o-js-de-um-relatorio.json"
+  "conteudo/html/16-graficos-svg.json",
+  "conteudo/html/17-lendo-um-relatorio.json",
+  "conteudo/html/18-ferramentas-do-navegador.json",
+  "conteudo/js/16-lendo-o-js-de-um-relatorio.json",
+  "conteudo/html/19-imprimir-compartilhar-proteger.json"
 ];
 
 self.addEventListener('install', e => {

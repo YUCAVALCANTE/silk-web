@@ -14,5 +14,5 @@ jobs:
       - name: Abrir o jogo e o conteúdo
         run: |
           set -e
-          curl -sf -o /dev/null https://yucavalcante.com/coral-web/
-          curl -sf https://yucavalcante.com/coral-web/conteudo/trilhas.json | jq -e '.trilhas | length > 0'
+          curl -sf -o /dev/null https://yucavalcante.com/silk-web/
+          curl -sf https://yucavalcante.com/silk-web/conteudo/cidade.json | jq -e '.mundos | length == 10'

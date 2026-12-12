@@ -1,13 +1,13 @@
 {
-  "name": "Coral Web: aprenda HTML, CSS e JavaScript jogando",
-  "short_name": "Coral Web",
-  "description": "Jogo grátis e open source para aprender HTML, CSS e JavaScript do zero, em português e inglês.",
+  "name": "Silk.web: aprenda HTML, CSS e JavaScript reconstruindo uma cidade",
+  "short_name": "Silk.web",
+  "description": "Jogo grátis e open source para aprender HTML, CSS e JavaScript do zero, em português e inglês, reconstruindo a cidade de Loom.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2ede4",
-  "theme_color": "#f2ede4",
+  "background_color": "#F2EDE6",
+  "theme_color": "#63508D",
   "icons": [
     { "src": "img/icone-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "img/icone-512.png", "sizes": "512x512", "type": "image/png" },

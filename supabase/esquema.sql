@@ -1,11 +1,11 @@
--- Coral Web: banco de dados no Supabase.
+-- Silk.web (antigo Coral Web): banco de dados no Supabase.
 -- Usa o MESMO projeto do Coral.py: o login (Google/GitHub) é o mesmo, e cada jogo guarda o
 -- progresso na sua própria tabela. Rode tudo de uma vez no SQL Editor (New query -> cole -> Run).
 -- Pode rodar de novo sem problema, e a ordem entre este arquivo e o do Coral.py não importa:
 -- a parte compartilhada (seções 2 e 3) é idêntica nos dois.
 
 ------------------------------------------------------------------------------------------
--- 1. Progresso do Coral Web (cada pessoa só lê e grava a própria linha)
+-- 1. Progresso do Silk.web (cada pessoa só lê e grava a própria linha)
 ------------------------------------------------------------------------------------------
 create table if not exists public.progresso_web (
   user_id    uuid primary key references auth.users (id) on delete cascade,

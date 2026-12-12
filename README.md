@@ -1,47 +1,64 @@
-# Coral Web
+# Silk.web
 
-Jogo grátis e open source para aprender **HTML, CSS e JavaScript** do zero, em português e inglês, com visual inspirado na Bauhaus. O objetivo final é prático: **conseguir abrir, ler e entender um relatório em HTML**, como os que o pandas, o Jupyter, o Plotly e o Excel geram, e escrever o seu.
+**Learn to weave the web.** Jogo grátis e open source para aprender **HTML, CSS e JavaScript** do zero, em português e inglês. A cidade de Loom perdeu os fios que a ligavam: cada linha de código que você escreve tece um fio de volta e um prédio da cidade se ergue. O objetivo final é prático: **conseguir abrir, ler e entender um relatório em HTML**, como os que o pandas, o Jupyter, o Plotly e o Excel geram, e criar páginas suas.
 
-**Jogar:** https://yucavalcante.com/coral-web/ · Irmão do [Coral.py](https://yucavalcante.com/coral-py/), que ensina Python.
+**Jogar:** https://yucavalcante.com/silk-web/ · Irmão do [Coral.py](https://yucavalcante.com/coral-py/), que ensina Python. O Silk.web substitui o antigo Coral Web: o endereço antigo redireciona para cá e o progresso continua o mesmo.
 
 *English below.*
 
-## O que tem
+## A jornada
 
-Duas trilhas, cada uma com mundos, lições curtas e um desafio no fim de cada mundo.
+Quatro guias acompanham você: **Silk**, a aranha tecelã; **Milo**, o besouro cartógrafo (layout); **Luma**, a mariposa do farol (eventos e estado); e **Nia**, a abelha mensageira (dados).
 
-**HTML & CSS (19 mundos, 38 lições)**: tags, texto, links, imagens, listas, a página inteira, estrutura semântica, tabelas, formulários, seletores e especificidade, cores e cascata, modelo de caixa, unidades, flexbox, grid, responsivo e position, gráficos em SVG, **lendo um relatório HTML** (pandas, Styler, Plotly, Excel), ferramentas do navegador (F12) e **imprimir, compartilhar e proteger** (o que um arquivo HTML revela).
+| | Mundo | O que se aprende |
+|---|---|---|
+| 01 | Alicerces | HTML semântico: texto, links, imagens, listas, a página inteira, tabelas, formulários |
+| 02 | Cores | CSS: seletores, especificidade, cores e cascata |
+| 03 | Quarteirões | modelo de caixa, unidades e tipografia |
+| 04 | Conexões | flexbox |
+| 05 | Metrópole | grid |
+| 06 | Despertar | JavaScript: console, variáveis, textos, números, lógica, decisões, laços, funções, arrays, map/filter/reduce, objetos |
+| 07 | Interação | DOM e eventos |
+| 08 | Transformação | responsivo e position |
+| 09 | Redes | JSON e dados, código assíncrono e fetch, gráficos em SVG |
+| 10 | Criação | ler um relatório HTML e o JS dele, ferramentas do navegador, imprimir e proteger, e o **projeto final** |
 
-**JavaScript (16 mundos, 32 lições)**: console, variáveis e tipos, textos, números, lógica, decisões, laços, funções, arrays, map/filter/reduce, objetos, JSON e as contas de relatório (agrupar, médias, datas), DOM, eventos (o filtro de tabela), código assíncrono e fetch, e **lendo o JS de um relatório** com segurança (innerHTML, XSS, escapar dados).
+São 10 mundos, 35 bairros, 70 lições, 350 exercícios e 35 desafios. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
 
-Além disso:
+## Como se joga
 
-- **Prévia ao vivo** nos cartões: o HTML do exemplo aparece desenhado ao lado do código.
-- **Desafios de página** com metas conferidas na hora (seletor, texto, CSS calculado) e **desafios de JavaScript** rodando de verdade num Web Worker, sem travar a página.
-- Exercícios de escolher, digitar, montar com blocos e completar lacunas.
-- **Treinar** (revisão espaçada), **teste de nivelamento**, certificado por trilha, fonte maior opcional.
-- Jogue sem conta, ou entre com Google ou GitHub para guardar o progresso na nuvem (a conta é a mesma do Coral.py).
-- Funciona offline depois da primeira visita.
+- **Sem vidas, sem relógio, sem ranking.** Errar faz parte: a pergunta volta no fim da lição e ninguém é comparado com ninguém.
+- **Pistas em 3 níveis**: lembrar o objetivo, rever o conceito, um empurrãozinho (tirar opções, mostrar o começo da resposta). Nos desafios, depois de tentar, dá para ver a solução comentada e testar de novo.
+- **Observar, prever, construir, testar, refletir**: antes de ver a prévia de um exemplo, você pensa no que vai aparecer.
+- **Desafios** com cena isométrica: cada meta cumprida ergue um bloco. Desafios de página são conferidos na hora (seletor, texto, CSS calculado); desafios de JavaScript rodam de verdade num Web Worker.
+- **Selos de competência**: ganhos ao concluir os desafios de um mundo sem abrir a solução. Cada selo libera uma decoração para a cidade, que você liga ou desliga na coleção.
+- **XP**: 10 por missão, 5 por revisão, 30 por selo. Sem bônus de velocidade. O que libera o próximo mundo são os objetivos essenciais, não o XP.
+- **Revisar** (revisão espaçada, com as perguntas que mais confundiram primeiro), **reforçar um mundo**, **diagnóstico** opcional para pular o que já sabe, **caderno de conceitos** e **oficina livre** (HTML, CSS e JS, sem conferência) sempre à mão.
+- Ritmo de estudo opcional: dias estudados na semana, sem "perder a sequência".
+- Acessível: teclado em tudo, foco visível, fonte maior, movimento reduzido, som opcional e o mapa também como lista.
+- Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem (a conta é a mesma do Coral.py).
+- Funciona offline depois da primeira visita. Certificados de HTML & CSS (mundos 1 a 5) e completo.
 
 ## Como está organizado
 
 ```
 index.html              a página do jogo
-css/jogo.css            visual (Bauhaus/brutalista)
-js/jogo.js              o motor: telas, exercícios, prévia, desafios, progresso, login
+css/jogo.css            visual isométrico (lavanda, turquesa, pêssego, sálvia e marfim)
+js/jogo.js              o motor: mapa e cidade, guias, missões, pistas, desafios, projeto, progresso, login
 js/js-worker.js         roda o JavaScript dos desafios fora da página (com limite de 3 s)
 conteudo/
-  trilhas.json            as trilhas e a ordem delas
-  html/indice.json        ordem dos mundos da trilha HTML & CSS
-  html/NN-nome.json       um arquivo por mundo
-  js/...                  idem, trilha JavaScript
+  cidade.json             os 10 mundos de Loom: nome, guia, cor, narrativa, bairros e o projeto final
+  html/NN-nome.json       um bairro por arquivo (lições + desafio)
+  js/NN-nome.json         idem, bairros de JavaScript
   ids-publicados.txt      ids que já existem e não podem sumir
 testes/
-  verificar_conteudo.py   estrutura, traduções, ids, lista offline
+  verificar_conteudo.py   estrutura, traduções, ids, mundos, projeto, lista offline
   verificar_js.mjs        roda o JavaScript de cada exercício e desafio
-  desafios.html           confere no navegador as metas dos desafios de página
+  desafios.html           confere no navegador as metas dos desafios de página e do projeto final
 supabase/esquema.sql    banco: progresso_web, apagar conta, métricas anônimas
 ```
+
+O projeto final e a oficina livre rodam a página num `iframe` com `sandbox="allow-scripts"`, isolado do jogo; as metas são conferidas numa cópia sem scripts.
 
 ## Rodar localmente
 
@@ -58,11 +75,11 @@ python testes/verificar_conteudo.py   # estrutura, traduções, ids
 node testes/verificar_js.mjs          # roda cada "o que aparece no console?", cada lacuna e cada desafio de JS
 ```
 
-Para os desafios de página, abra http://localhost:8000/testes/desafios.html: ele desenha a solução e o código inicial de cada desafio e confere que a solução cumpre todas as metas e o código inicial não.
+Para os desafios de página, abra http://localhost:8000/testes/desafios.html: ele desenha a solução e o código inicial de cada desafio (e do projeto final, nos 4 lugares) e confere que a solução cumpre todas as metas e o código inicial não.
 
 ## Banco de dados (Supabase)
 
-O Coral Web usa o mesmo projeto Supabase do Coral.py. Rode `supabase/esquema.sql` no SQL Editor. Ele cria:
+O Silk.web usa o mesmo projeto Supabase do Coral.py. Rode `supabase/esquema.sql` no SQL Editor. Ele cria:
 
 - `progresso_web`: uma linha por pessoa logada, que só ela lê e grava (RLS);
 - `apagar_minha_conta()`: apaga a conta de quem chamou, e o progresso dos dois jogos vai junto (cascade);
@@ -72,7 +89,7 @@ A parte compartilhada é idêntica no `esquema.sql` do Coral.py, então tanto fa
 
 ## Privacidade
 
-Sem conta, nada sai do navegador. As métricas são anônimas, sem cookies, e respeitam Do Not Track e Global Privacy Control. Detalhes em [privacidade.html](privacidade.html).
+Sem conta, nada sai do navegador. O código que você escreve nunca é enviado. As métricas são anônimas, sem cookies, e respeitam Do Not Track e Global Privacy Control. Detalhes em [privacidade.html](privacidade.html).
 
 ## Contribuir
 
@@ -82,16 +99,16 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Código: [MIT](LICENSE).
 - Conteúdo das lições (`conteudo/`): [CC BY 4.0](conteudo/LICENSE). Use no trabalho e em aulas, citando a fonte.
-- Créditos: [creditos.html](creditos.html).
+- Créditos e referências: [creditos.html](creditos.html).
 
 ---
 
 ## English
 
-Free, open source game to learn HTML, CSS and JavaScript from scratch, in Portuguese and English, with a Bauhaus look. The goal is practical: being able to open, read and understand an HTML report (like the ones pandas, Jupyter, Plotly or Excel produce) and to write your own.
+**Learn to weave the web.** A free, open source game to learn HTML, CSS and JavaScript from scratch, in Portuguese and English. The city of Loom lost its threads: every line of code you write weaves one back and raises a building. The goal is practical: being able to open, read and understand an HTML report (like the ones pandas, Jupyter, Plotly or Excel produce) and to build your own pages.
 
-- Two trails: HTML & CSS (19 worlds) and JavaScript (16 worlds), each world ending in a challenge.
-- Live preview on cards, page challenges checked against goals, JavaScript challenges running in a Web Worker.
-- Spaced-repetition practice, placement test, per-trail certificate, offline play, optional sign-in.
-- Lessons live in `conteudo/<trail>/` as JSON with `{ "pt": ..., "en": ... }` texts. `testes/verificar_js.mjs` runs every JavaScript answer.
+- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 70 lessons, 35 challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
+- No lives, no timers, no ranking. Three-level hints, predict-then-check previews, competence seals earned without opening the solution, cosmetic decorations, optional diagnostic, review mode, concept notebook and a free workshop.
+- Page challenges checked against goals, JavaScript challenges running in a Web Worker, final project and workshop in a sandboxed iframe.
+- Content lives in `conteudo/cidade.json` (the worlds) and `conteudo/{html,js}/` (one district per JSON file, `{ "pt": ..., "en": ... }` texts). `testes/verificar_js.mjs` runs every JavaScript answer.
 - Code is MIT; lesson content is CC BY 4.0. See [CONTRIBUTING.md](CONTRIBUTING.md).

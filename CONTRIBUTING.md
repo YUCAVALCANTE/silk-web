@@ -4,11 +4,11 @@ Obrigado por querer ajudar! *English summary at the end.*
 
 ## Achou um erro numa lição?
 
-Abra uma [issue](https://github.com/YUCAVALCANTE/coral-web/issues) dizendo a trilha, o mundo, a lição, a pergunta e o que está errado.
+Abra uma [issue](https://github.com/YUCAVALCANTE/silk-web/issues) dizendo o mundo, o bairro, a lição, a pergunta e o que está errado.
 
 ## Mudar ou criar conteúdo
 
-O conteúdo fica em `conteudo/<trilha>/` (`html` ou `js`), um JSON por mundo, listado em `indice.json`. Cada texto tem as duas línguas:
+Os 10 mundos de Loom ficam em `conteudo/cidade.json` (nome, guia, cor, narrativa, a lista de bairros e o projeto final). Cada bairro é um JSON em `conteudo/html/` ou `conteudo/js/`, com lições e um desafio. Um arquivo novo precisa entrar na lista `bairros` de um mundo e na lista `BASICO` do `sw.js` (o teste avisa). Cada texto tem as duas línguas:
 
 ```json
 { "pt": "Olá", "en": "Hello" }
@@ -29,13 +29,14 @@ Cartões podem ter `codigo` e `previa` (HTML desenhado ao vivo ao lado; scripts 
 
 Desafios:
 
-- `"tipo": "pagina"`: a pessoa escreve HTML e CSS; `checagens` é uma lista de metas, cada uma com `descricao` e `sel` (seletor CSS) e no máximo um destes: `conta` (pelo menos N elementos), `texto`, `attr`, `css` (valor calculado, cores em qualquer formato), `rotulado` (campo ligado a um label), `colunas` (colunas de um grid), `base` (y + height das formas SVG), `cheio` (ocupa a largura do pai), `comentario` (procura num comentário do código). `"nao": true` inverte a meta.
+- `"tipo": "pagina"`: a pessoa escreve HTML e CSS; `checagens` é uma lista de metas, cada uma com `descricao` e `sel` (seletor CSS) e no máximo um destes: `conta` (pelo menos N elementos), `texto`, `attr`, `css` (valor calculado, cores em qualquer formato), `rotulado` (campo ligado a um label), `colunas` (colunas de um grid), `base` (y + height das formas SVG), `cheio` (ocupa a largura do pai), `comentario` (procura num comentário do código), `fonte` (procura um trecho no código, sem comentários; dispensa `sel`). `"nao": true` inverte a meta, `"algum": true` aceita se pelo menos um elemento cumprir, `"vazioOk": true` aceita quando não há nenhum elemento.
+- `"tipo": "projeto"` (só o projeto final, em `cidade.json`): como o de página, mas com `temas` (cada um com `nome` e `inicial`), e a página roda num `iframe` com sandbox, scripts incluídos.
 - `"tipo": "js"`: a pessoa escreve JavaScript; `saida` é o console esperado.
 
 Regras importantes:
 
 1. **Nunca troque nem apague o `id` de um exercício ou lição que já foi publicado.** É ele que guarda o progresso e a revisão das pessoas. O teste impede que um id de `ids-publicados.txt` suma.
-2. Escreva em português simples, frases curtas, sempre com a versão em inglês.
+2. Escreva em português simples, frases curtas, sempre com a versão em inglês. O tom é acolhedor: nada de punição, pressa ou comparação entre pessoas.
 3. Se a pergunta mostra código, a resposta precisa ser exatamente o que o console mostra. Para listas e objetos, prefira `join` ou `JSON.stringify` no exemplo.
 
 Antes de abrir o pull request:
@@ -57,4 +58,4 @@ Ao contribuir, você concorda que o código entra sob a licença MIT e o conteú
 
 ---
 
-**English.** Lessons are JSON files in `conteudo/<trail>/`, with `{ "pt", "en" }` texts. Never change or remove a published `id` (it stores people’s progress). Run `python testes/verificar_conteudo.py` and `node testes/verificar_js.mjs` before opening a pull request, and open `testes/desafios.html` if you changed page challenges. Code contributions are MIT; content contributions are CC BY 4.0.
+**English.** Worlds are listed in `conteudo/cidade.json`; each district is a JSON file in `conteudo/html/` or `conteudo/js/`, with `{ "pt", "en" }` texts. Never change or remove a published `id` (it stores people’s progress). Run `python testes/verificar_conteudo.py` and `node testes/verificar_js.mjs` before opening a pull request, and open `testes/desafios.html` if you changed page challenges. Code contributions are MIT; content contributions are CC BY 4.0.

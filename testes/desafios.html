@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
-<title>Teste dos desafios de página · Coral Web</title>
+<title>Teste dos desafios de página · Silk.web</title>
 <meta name="robots" content="noindex">
 <style>
   body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #111; background: #f2ede4; }
@@ -26,7 +26,7 @@
 <script>
 (async () => {
   const pega = u => fetch(u, { cache: 'no-store' }).then(r => r.json());
-  const { trilhas } = await pega('conteudo/trilhas.json');
+  const { mundos } = await pega('conteudo/cidade.json');
   const corpo = document.getElementById('linhas');
   let falhas = 0, total = 0;
   const conferir = async (d, codigo) => {
@@ -39,11 +39,15 @@
     host.remove();
     return r;
   };
-  for (const t of trilhas) {
-    const { mundos } = await pega(`conteudo/${t.id}/indice.json`);
-    for (const nome of mundos) {
-      const d = (await pega(`conteudo/${t.id}/${nome}`)).desafio;
-      if (!d || d.tipo !== 'pagina') continue;
+  const lista = [];
+  for (const m of mundos) {
+    for (const b of m.bairros) lista.push((await pega(`conteudo/${b}`)).desafio);
+    if (m.projeto) for (const tema of m.projeto.temas) lista.push(Object.assign({}, m.projeto, { id: m.projeto.id + ' (' + tema.id + ')', inicial: tema.inicial.pt }));
+  }
+  {
+    for (const d of lista) {
+      if (!d || (d.tipo !== 'pagina' && d.tipo !== 'projeto')) continue;
+      if (typeof d.solucao === 'object') d.solucao = d.solucao.pt;
       total++;
       const s = await conferir(d, d.solucao), i = await conferir(d, d.inicial);
       const ok = s.every(Boolean) && !i.every(Boolean);

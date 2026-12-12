@@ -1,9 +1,11 @@
-"""Confere a estrutura do conteúdo de todas as trilhas antes de publicar.
+"""Confere a estrutura do conteúdo do Silk.web antes de publicar.
+
+- conteudo/cidade.json tem os 10 mundos de Loom, e cada arquivo de html/ e js/ é bairro de um só mundo;
 
 - todo texto tem português e inglês;
 - cada exercício tem o que o seu tipo precisa (a resposta certa existe, há blocos para montar...);
 - desafios de página têm metas com descrição e seletor; desafios de JS têm a saída esperada;
-- ids de lições e exercícios são únicos entre as trilhas;
+- ids de lições e exercícios são únicos em todo o jogo;
 - nenhum id já publicado sumiu: o progresso e a revisão das pessoas ficam guardados por id.
   Os ids publicados ficam em conteudo/ids-publicados.txt (rode com --atualizar para acrescentar
   os novos depois de conferir).
@@ -59,6 +61,23 @@ def conferir_exercicio(e, o, erros):
             erros.append(f"{o}: um bloco extra é igual a uma resposta certa")
 
 
+def conferir_metas(metas, nome, erros):
+    if len(metas) < 2:
+        erros.append(f"{nome}: menos de 2 metas")
+    for i, m in enumerate(metas, 1):
+        if not texto_ok(m.get("descricao")):
+            erros.append(f"{nome} meta {i}: falta descrição em pt e en")
+        if "fonte" in m:
+            if not str(m["fonte"]).strip():
+                erros.append(f"{nome} meta {i}: 'fonte' vazio")
+            continue
+        if not str(m.get("sel", "")).strip():
+            erros.append(f"{nome} meta {i}: falta o seletor")
+        extras = set(m) - {"descricao", "sel", "nao", "algum", "vazioOk"}
+        if len(extras - METAS) or len(extras) > 1:
+            erros.append(f"{nome} meta {i}: tipo de conferência desconhecido ou mais de um: {sorted(extras)}")
+
+
 def conferir_desafio(d, nome, erros):
     for campo in ("titulo", "enunciado"):
         if not texto_ok(d.get(campo)):
@@ -67,15 +86,7 @@ def conferir_desafio(d, nome, erros):
         if not str(d.get(campo, "")).strip():
             erros.append(f"{nome} desafio: falta {campo}")
     if d.get("tipo") == "pagina":
-        metas = d.get("checagens", [])
-        if len(metas) < 2:
-            erros.append(f"{nome} desafio: menos de 2 metas")
-        for i, m in enumerate(metas, 1):
-            if not texto_ok(m.get("descricao")) or not str(m.get("sel", "")).strip():
-                erros.append(f"{nome} meta {i}: falta descrição (pt e en) ou seletor")
-            extras = set(m) - {"descricao", "sel", "nao"}
-            if len(extras - METAS) or len(extras) > 1:
-                erros.append(f"{nome} meta {i}: tipo de conferência desconhecido ou mais de um: {sorted(extras)}")
+        conferir_metas(d.get("checagens", []), nome, erros)
     elif d.get("tipo") == "js":
         if not str(d.get("saida", "")).strip():
             erros.append(f"{nome} desafio: falta a saída esperada")
@@ -83,29 +94,60 @@ def conferir_desafio(d, nome, erros):
         erros.append(f"{nome} desafio: tipo deve ser 'pagina' ou 'js'")
 
 
+GUIAS = {"silk", "milo", "luma", "nia"}
+
+
+def conferir_projeto(pj, erros):
+    nome = "projeto final"
+    for campo in ("titulo", "enunciado"):
+        if not texto_ok(pj.get(campo)):
+            erros.append(f"{nome}: falta {campo} em pt e en")
+    temas = pj.get("temas", [])
+    if len(temas) < 2:
+        erros.append(f"{nome}: menos de 2 lugares para escolher")
+    for t in temas:
+        if not texto_ok(t.get("nome")) or not texto_ok(t.get("inicial")):
+            erros.append(f"{nome} tema {t.get('id')}: falta nome ou código inicial em pt e en")
+    sol = pj.get("solucao")
+    if not (texto_ok(sol) or (isinstance(sol, str) and sol.strip())):
+        erros.append(f"{nome}: falta a solução")
+    conferir_metas(pj.get("checagens", []), nome, erros)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    erros, ids, resumo = [], [], []
-    trilhas = json.loads((CONTEUDO / "trilhas.json").read_text(encoding="utf-8"))["trilhas"]
-    for t in trilhas:
-        if not texto_ok(t.get("titulo")):
-            erros.append(f"trilha {t.get('id')}: título sem pt e en")
-        pasta = CONTEUDO / t["id"]
-        indice = json.loads((pasta / "indice.json").read_text(encoding="utf-8"))["mundos"]
-        arquivos = sorted(p.name for p in pasta.glob("[0-9]*.json"))
-        if sorted(indice) != arquivos:
-            erros.append(f"{t['id']}/indice.json não lista exatamente os mundos da pasta: {sorted(set(indice) ^ set(arquivos))}")
-        n_lic = n_ex = n_des = 0
-        for nome in indice:
-            m = json.loads((pasta / nome).read_text(encoding="utf-8"))
-            onde_m = f"{t['id']}/{nome}"
+    erros, ids = [], []
+    cidade = json.loads((CONTEUDO / "cidade.json").read_text(encoding="utf-8"))["mundos"]
+    if len(cidade) != 10:
+        erros.append(f"cidade.json deve ter os 10 mundos de Loom, tem {len(cidade)}")
+    bairros = [b for m in cidade for b in m.get("bairros", [])]
+    if len(set(bairros)) != len(bairros):
+        erros.append("um bairro aparece em mais de um mundo")
+    arquivos = sorted(f"{p.parent.name}/{p.name}" for pasta in ("html", "js") for p in (CONTEUDO / pasta).glob("[0-9]*.json"))
+    if sorted(bairros) != arquivos:
+        erros.append(f"cidade.json não lista exatamente os arquivos de conteudo/html e conteudo/js: {sorted(set(bairros) ^ set(arquivos))}")
+    n_lic = n_ex = n_des = 0
+    for k, mundo in enumerate(cidade, 1):
+        onde_w = f"mundo {k} ({mundo.get('id')})"
+        for campo in ("nome", "competencia", "resultado", "abertura"):
+            if not texto_ok(mundo.get(campo)):
+                erros.append(f"{onde_w}: falta {campo} em pt e en")
+        if mundo.get("guia") not in GUIAS:
+            erros.append(f"{onde_w}: guia desconhecido {mundo.get('guia')!r}")
+        if not mundo.get("bairros"):
+            erros.append(f"{onde_w}: mundo sem bairros")
+        for nome in mundo.get("bairros", []):
+            caminho = CONTEUDO / nome
+            if not caminho.exists():
+                continue
+            m = json.loads(caminho.read_text(encoding="utf-8"))
             for campo in ("titulo", "descricao"):
                 if not texto_ok(m.get(campo)):
-                    erros.append(f"{onde_m}: falta {campo} em pt e en")
+                    erros.append(f"{nome}: falta {campo} em pt e en")
             for l in m["licoes"]:
                 ids.append(l["id"])
                 n_lic += 1
-                onde = f'{onde_m} {l["id"]}'
+                onde = f'{nome} {l["id"]}'
                 if not texto_ok(l.get("titulo")):
                     erros.append(f"{onde}: título sem pt e en")
                 if not l.get("cartoes"):
@@ -125,13 +167,17 @@ def main():
             if d:
                 ids.append(d.get("id", "?"))
                 n_des += 1
-                conferir_desafio(d, onde_m, erros)
-        resumo.append(f"{t['id']}: {len(indice)} mundos, {n_lic} lições, {n_des} desafios, {n_ex} exercícios")
+                conferir_desafio(d, nome, erros)
+        if mundo.get("projeto"):
+            ids.append(mundo["projeto"].get("id", "?"))
+            conferir_projeto(mundo["projeto"], erros)
+    if not cidade or not cidade[-1].get("projeto"):
+        erros.append("o último mundo precisa do projeto final")
+    resumo = [f"{len(cidade)} mundos, {len(bairros)} bairros, {n_lic} lições, {n_des} desafios, {n_ex} exercícios"]
     sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
-    for t in trilhas:
-        for nome in ["indice.json"] + json.loads((CONTEUDO / t["id"] / "indice.json").read_text(encoding="utf-8"))["mundos"]:
-            if f'"conteudo/{t['id']}/{nome}"' not in sw:
-                erros.append(f"sw.js não guarda conteudo/{t['id']}/{nome} para jogar sem internet (acrescente à lista BASICO)")
+    for nome in ["cidade.json"] + bairros:
+        if f'"conteudo/{nome}"' not in sw:
+            erros.append(f"sw.js não guarda conteudo/{nome} para jogar sem internet (acrescente à lista BASICO)")
     repetidos = sorted({i for i in ids if ids.count(i) > 1})
     if repetidos:
         erros.append(f"ids repetidos: {repetidos}")

@@ -1,6 +1,6 @@
 name: Testes
 
-# Roda a cada envio e a cada pull request: confere a estrutura do conteúdo das duas trilhas e
+# Roda a cada envio e a cada pull request: confere a estrutura do conteúdo dos 10 mundos de Loom e
 # roda de verdade o JavaScript de cada exercício e desafio, para nenhuma resposta errada ir ao ar.
 # (Os desafios de página são conferidos no navegador, em testes/desafios.html.)
 on:

@@ -1,0 +1,410 @@
+{
+ "mundos": [
+  {
+   "id": "alicerces",
+   "nome": {
+    "pt": "Alicerces",
+    "en": "Foundations"
+   },
+   "cor": "#A3B899",
+   "guia": "silk",
+   "competencia": {
+    "pt": "HTML semântico",
+    "en": "Semantic HTML"
+   },
+   "resultado": {
+    "pt": "O primeiro quarteirão",
+    "en": "The first block"
+   },
+   "abertura": {
+    "pt": "Loom acordou sem placas. Ninguém sabe onde fica a biblioteca, qual rua é qual, onde termina uma casa e começa outra. Antes de pintar qualquer parede, a cidade precisa existir: nomes, títulos, caminhos, tabelas e formulários. É isso que o HTML faz: diz o que cada coisa é.",
+    "en": "Loom woke up without its signs. Nobody knows where the library is, which street is which, where one house ends and the next begins. Before painting any wall, the city has to exist: names, headings, paths, tables and forms. That is what HTML does: it says what each thing is."
+   },
+   "bairros": [
+    "html/01-o-que-e-a-web.json",
+    "html/02-texto.json",
+    "html/03-links-e-imagens.json",
+    "html/04-listas.json",
+    "html/05-a-pagina-inteira.json",
+    "html/06-estrutura-semantica.json",
+    "html/07-tabelas.json",
+    "html/08-formularios.json"
+   ]
+  },
+  {
+   "id": "cores",
+   "nome": {
+    "pt": "Cores",
+    "en": "Colors"
+   },
+   "cor": "#E6AC83",
+   "guia": "silk",
+   "competencia": {
+    "pt": "CSS básico",
+    "en": "CSS basics"
+   },
+   "resultado": {
+    "pt": "Uma identidade visual",
+    "en": "A visual identity"
+   },
+   "abertura": {
+    "pt": "As casas voltaram, mas estão todas cinza e iguais. A biblioteca quer ser reconhecida de longe e a praça quer cor. O CSS escolhe quem recebe cada estilo e decide quem ganha quando duas regras disputam o mesmo elemento.",
+    "en": "The houses are back, but they are all grey and alike. The library wants to be recognised from afar and the square wants colour. CSS picks who gets each style and decides who wins when two rules compete for the same element."
+   },
+   "bairros": [
+    "html/09-css-seletores.json",
+    "html/10-cores-e-cascata.json"
+   ]
+  },
+  {
+   "id": "quarteiroes",
+   "nome": {
+    "pt": "Quarteirões",
+    "en": "Districts"
+   },
+   "cor": "#E6AC83",
+   "guia": "milo",
+   "competencia": {
+    "pt": "Modelo de caixa e unidades",
+    "en": "Box model and units"
+   },
+   "resultado": {
+    "pt": "Espaços organizados",
+    "en": "Organised spaces"
+   },
+   "abertura": {
+    "pt": "Sou o Milo e desenho os mapas de Loom. Os cartões de serviço estão grudados uns nos outros e o texto escapa das bordas. Toda tag é uma caixa: conteúdo, preenchimento, borda e margem. Vamos medir tudo, com as unidades certas.",
+    "en": "I am Milo and I draw the maps of Loom. The service cards are stuck to each other and the text spills over the edges. Every tag is a box: content, padding, border and margin. Let us measure everything, with the right units."
+   },
+   "bairros": [
+    "html/11-modelo-de-caixa.json",
+    "html/12-texto-e-unidades.json"
+   ]
+  },
+  {
+   "id": "conexoes",
+   "nome": {
+    "pt": "Conexões",
+    "en": "Connections"
+   },
+   "cor": "#B9ADD7",
+   "guia": "milo",
+   "competencia": {
+    "pt": "Flexbox",
+    "en": "Flexbox"
+   },
+   "resultado": {
+    "pt": "Uma praça funcional",
+    "en": "A working square"
+   },
+   "abertura": {
+    "pt": "A praça dos encontros está bagunçada: bancos tortos, barracas amontoadas, uma em cima da outra. Com Flexbox você organiza os itens em um eixo e controla o espaço entre eles. Qual eixo você precisa controlar?",
+    "en": "The meeting square is a mess: crooked benches, stalls piled on top of each other. With Flexbox you line items up along one axis and control the space between them. Which axis do you need to control?"
+   },
+   "bairros": [
+    "html/13-flexbox.json"
+   ]
+  },
+  {
+   "id": "metropole",
+   "nome": {
+    "pt": "Metrópole",
+    "en": "Metropolis"
+   },
+   "cor": "#B9ADD7",
+   "guia": "milo",
+   "competencia": {
+    "pt": "Grid",
+    "en": "Grid"
+   },
+   "resultado": {
+    "pt": "Um bairro planejado",
+    "en": "A planned district"
+   },
+   "abertura": {
+    "pt": "Um bairro inteiro precisa de ruas em linhas e colunas. Com Grid você desenha a grade primeiro e encaixa cada serviço no seu lugar, como num painel bem montado. Grid ou Flexbox? Depende do problema: vamos descobrir.",
+    "en": "A whole district needs streets in rows and columns. With Grid you draw the grid first and fit each service into its place, like a well-built dashboard. Grid or Flexbox? It depends on the problem: let us find out."
+   },
+   "bairros": [
+    "html/14-grid.json"
+   ]
+  },
+  {
+   "id": "despertar",
+   "nome": {
+    "pt": "Despertar",
+    "en": "Awakening"
+   },
+   "cor": "#83B6BA",
+   "guia": "luma",
+   "competencia": {
+    "pt": "Fundamentos de JavaScript",
+    "en": "JavaScript fundamentals"
+   },
+   "resultado": {
+    "pt": "Faróis acesos",
+    "en": "Lighthouses on"
+   },
+   "abertura": {
+    "pt": "Sou a Luma, cuido dos faróis. A cidade tem forma e cor, mas não pensa: os faróis não sabem quando acender. O JavaScript dá lógica a Loom: guardar valores, fazer contas, decidir, repetir, criar funções e organizar listas e objetos.",
+    "en": "I am Luma, keeper of the lighthouses. The city has shape and colour, but it does not think: the lighthouses do not know when to switch on. JavaScript gives Loom logic: storing values, doing maths, deciding, repeating, writing functions and organising lists and objects."
+   },
+   "bairros": [
+    "js/01-ola-console.json",
+    "js/02-variaveis-e-tipos.json",
+    "js/03-textos.json",
+    "js/04-numeros-e-contas.json",
+    "js/05-comparacoes-e-logica.json",
+    "js/06-decisoes.json",
+    "js/07-lacos.json",
+    "js/08-funcoes.json",
+    "js/09-listas.json",
+    "js/10-map-filter-reduce.json",
+    "js/11-objetos.json"
+   ]
+  },
+  {
+   "id": "interacao",
+   "nome": {
+    "pt": "Interação",
+    "en": "Interaction"
+   },
+   "cor": "#83B6BA",
+   "guia": "luma",
+   "competencia": {
+    "pt": "DOM e eventos",
+    "en": "DOM and events"
+   },
+   "resultado": {
+    "pt": "Serviços que respondem",
+    "en": "Services that respond"
+   },
+   "abertura": {
+    "pt": "Os moradores apertam botões e nada acontece. Com o DOM, o JavaScript encontra os elementos da página e muda o que eles mostram; com eventos, responde a cliques e teclas. O que deve mudar quando o evento acontece?",
+    "en": "People press buttons and nothing happens. With the DOM, JavaScript finds the elements on the page and changes what they show; with events, it responds to clicks and keys. What should change when the event happens?"
+   },
+   "bairros": [
+    "js/13-o-dom.json",
+    "js/14-eventos.json"
+   ]
+  },
+  {
+   "id": "transformacao",
+   "nome": {
+    "pt": "Transformação",
+    "en": "Transformation"
+   },
+   "cor": "#B9ADD7",
+   "guia": "nia",
+   "competencia": {
+    "pt": "Responsividade e posição",
+    "en": "Responsiveness and position"
+   },
+   "resultado": {
+    "pt": "Uma cidade adaptável",
+    "en": "An adaptable city"
+   },
+   "abertura": {
+    "pt": "Sou a Nia, levo mensagens por Loom. Muita gente visita a cidade pelo celular, e o portal de serviços só funciona em tela grande. Vamos fazer a página se adaptar a qualquer tela e pôr cada elemento na camada certa.",
+    "en": "I am Nia, I carry messages across Loom. Many people visit the city on their phones, and the services portal only works on big screens. Let us make the page adapt to any screen and put each element on the right layer."
+   },
+   "bairros": [
+    "html/15-responsivo-e-posicao.json"
+   ]
+  },
+  {
+   "id": "redes",
+   "nome": {
+    "pt": "Redes",
+    "en": "Networks"
+   },
+   "cor": "#83B6BA",
+   "guia": "nia",
+   "competencia": {
+    "pt": "Dados, JSON e gráficos",
+    "en": "Data, JSON and charts"
+   },
+   "resultado": {
+    "pt": "Uma rede de informação",
+    "en": "An information network"
+   },
+   "abertura": {
+    "pt": "A estação de notícias recebe dados de longe, e às vezes eles demoram, chegam vazios ou falham. Você vai ler JSON, fazer as contas de um relatório, esperar sem travar a página, tratar erros e desenhar os números num gráfico. Uma resposta vazia é diferente de uma falha.",
+    "en": "The news station receives data from far away, and sometimes it is slow, arrives empty or fails. You will read JSON, do a report’s maths, wait without freezing the page, handle errors and draw the numbers as a chart. An empty answer is not the same as a failure."
+   },
+   "bairros": [
+    "js/12-json-e-dados.json",
+    "js/15-assincrono.json",
+    "html/16-graficos-svg.json"
+   ]
+  },
+  {
+   "id": "criacao",
+   "nome": {
+    "pt": "Criação",
+    "en": "Creator"
+   },
+   "cor": "#63508D",
+   "guia": "silk",
+   "competencia": {
+    "pt": "Ler, integrar e criar",
+    "en": "Read, integrate and create"
+   },
+   "resultado": {
+    "pt": "O seu distrito",
+    "en": "Your own district"
+   },
+   "abertura": {
+    "pt": "Loom voltou a funcionar. Antes de erguer o seu distrito, vamos aprender a ler o que outras pessoas e ferramentas constroem: relatórios em HTML, o painel do navegador, o script de um relatório e os cuidados antes de imprimir ou compartilhar. Depois, o projeto final é todo seu.",
+    "en": "Loom works again. Before raising your own district, let us learn to read what other people and tools build: HTML reports, the browser’s dev tools, a report’s script and what to check before printing or sharing. Then the final project is all yours."
+   },
+   "bairros": [
+    "html/17-lendo-um-relatorio.json",
+    "html/18-ferramentas-do-navegador.json",
+    "js/16-lendo-o-js-de-um-relatorio.json",
+    "html/19-imprimir-compartilhar-proteger.json"
+   ],
+   "projeto": {
+    "id": "projeto-final",
+    "tipo": "projeto",
+    "titulo": {
+     "pt": "Projeto final: o seu distrito",
+     "en": "Final project: your district"
+    },
+    "enunciado": {
+     "pt": "Escolha um lugar de Loom e crie a página dele, do seu jeito. Não existe uma resposta única: as metas conferem estrutura com significado, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica. Os scripts rodam na prévia, então teste a sua interação clicando nela.",
+     "en": "Pick a place in Loom and build its page, your way. There is no single answer: the goals check meaningful structure, a layout that adapts, at least one JavaScript interaction and basic accessibility. Scripts run in the preview, so test your interaction by clicking it."
+    },
+    "temas": [
+     {
+      "id": "biblioteca",
+      "nome": {
+       "pt": "Biblioteca",
+       "en": "Library"
+      },
+      "inicial": {
+       "pt": "<!-- Projeto final: Biblioteca de Loom. Mude, apague e acrescente o que quiser. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Biblioteca de Loom</h1>\n<p>Livros, oficinas e um café para quem gosta de ler.</p>\n",
+       "en": "<!-- Final project: Loom Library. Change, delete and add whatever you like. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Loom Library</h1>\n<p>Books, workshops and a café for people who love reading.</p>\n"
+      }
+     },
+     {
+      "id": "mercado",
+      "nome": {
+       "pt": "Mercado",
+       "en": "Market"
+      },
+      "inicial": {
+       "pt": "<!-- Projeto final: Mercado de Loom. Mude, apague e acrescente o que quiser. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Mercado de Loom</h1>\n<p>Frutas, pães e artesanato da cidade, todo sábado.</p>\n",
+       "en": "<!-- Final project: Loom Market. Change, delete and add whatever you like. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Loom Market</h1>\n<p>Fruit, bread and local crafts, every Saturday.</p>\n"
+      }
+     },
+     {
+      "id": "jardim",
+      "nome": {
+       "pt": "Jardim",
+       "en": "Garden"
+      },
+      "inicial": {
+       "pt": "<!-- Projeto final: Jardim de Loom. Mude, apague e acrescente o que quiser. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Jardim de Loom</h1>\n<p>Trilhas, canteiros e um lago com bancos à sombra.</p>\n",
+       "en": "<!-- Final project: Loom Garden. Change, delete and add whatever you like. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Loom Garden</h1>\n<p>Trails, flower beds and a pond with shaded benches.</p>\n"
+      }
+     },
+     {
+      "id": "cultural",
+      "nome": {
+       "pt": "Centro cultural",
+       "en": "Cultural centre"
+      },
+      "inicial": {
+       "pt": "<!-- Projeto final: Centro Cultural de Loom. Mude, apague e acrescente o que quiser. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Centro Cultural de Loom</h1>\n<p>Música, cinema e exposições, com entrada gratuita.</p>\n",
+       "en": "<!-- Final project: Loom Cultural Centre. Change, delete and add whatever you like. -->\n<style>\n  body { font-family: system-ui, sans-serif; margin: 0; }\n</style>\n<h1>Loom Cultural Centre</h1>\n<p>Music, cinema and exhibitions, free entry.</p>\n"
+      }
+     }
+    ],
+    "solucao": "<style>\n  body { font-family: system-ui, sans-serif; margin: 0; color: #2b2238; }\n  header, main, footer { padding: 16px; }\n  header { background: #e6e0f0; }\n  nav ul { display: flex; gap: 12px; list-style: none; padding: 0; margin: 8px 0 0; }\n  main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }\n  section { border: 2px solid #b9add7; border-radius: 12px; padding: 12px; }\n  @media (max-width: 600px) {\n    main { grid-template-columns: 1fr; }\n  }\n</style>\n<header>\n  <h1>Biblioteca de Loom</h1>\n  <nav aria-label=\"Seções\">\n    <ul>\n      <li><a href=\"#acervo\">Acervo</a></li>\n      <li><a href=\"#oficinas\">Oficinas</a></li>\n    </ul>\n  </nav>\n</header>\n<main>\n  <section id=\"acervo\">\n    <h2>Acervo</h2>\n    <label for=\"busca\">Buscar um livro</label>\n    <input id=\"busca\" type=\"search\">\n  </section>\n  <section id=\"oficinas\">\n    <h2>Oficinas</h2>\n    <p>Leitura em voz alta, todo sábado às 10h.</p>\n    <button id=\"aviso\" aria-pressed=\"false\">Avise-me</button>\n  </section>\n</main>\n<footer>\n  <p>Rua dos Fios, 10 · aberta de terça a domingo</p>\n</footer>\n<script>\n  const botao = document.getElementById(\"aviso\");\n  botao.addEventListener(\"click\", () => {\n    const ligado = botao.getAttribute(\"aria-pressed\") === \"true\";\n    botao.setAttribute(\"aria-pressed\", String(!ligado));\n    botao.textContent = ligado ? \"Avise-me\" : \"Aviso ligado\";\n  });\n</script>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "Um <header> com o <h1> do lugar",
+       "en": "A <header> with the place’s <h1>"
+      },
+      "sel": "header h1",
+      "conta": 1
+     },
+     {
+      "descricao": {
+       "pt": "O conteúdo principal dentro de <main>",
+       "en": "The main content inside <main>"
+      },
+      "sel": "main",
+      "conta": 1
+     },
+     {
+      "descricao": {
+       "pt": "Pelo menos duas seções com título <h2> no <main>",
+       "en": "At least two sections with an <h2> heading in <main>"
+      },
+      "sel": "main h2",
+      "conta": 2
+     },
+     {
+      "descricao": {
+       "pt": "Um <footer> no fim da página",
+       "en": "A <footer> at the end of the page"
+      },
+      "sel": "footer",
+      "conta": 1
+     },
+     {
+      "descricao": {
+       "pt": "Toda imagem tem texto alternativo (alt)",
+       "en": "Every image has alternative text (alt)"
+      },
+      "sel": "img:not([alt])",
+      "conta": 1,
+      "nao": true
+     },
+     {
+      "descricao": {
+       "pt": "Todo campo de formulário tem rótulo (label)",
+       "en": "Every form field has a label"
+      },
+      "sel": "input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea",
+      "rotulado": true,
+      "vazioOk": true
+     },
+     {
+      "descricao": {
+       "pt": "Um layout com flex ou grid",
+       "en": "A layout with flex or grid"
+      },
+      "sel": "header, header *, main, main *, footer, footer *",
+      "algum": true,
+      "css": {
+       "display": [
+        "flex",
+        "grid",
+        "inline-flex",
+        "inline-grid"
+       ]
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Uma regra @media para telas pequenas",
+       "en": "An @media rule for small screens"
+      },
+      "fonte": "@media"
+     },
+     {
+      "descricao": {
+       "pt": "Uma interação em JavaScript (addEventListener)",
+       "en": "A JavaScript interaction (addEventListener)"
+      },
+      "fonte": "addEventListener"
+     }
+    ]
+   }
+  }
+ ]
+}

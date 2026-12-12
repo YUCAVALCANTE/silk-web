@@ -1,4 +1,4 @@
-// Roda de verdade o JavaScript da trilha e confere as respostas:
+// Roda de verdade o JavaScript do Silk.web e confere as respostas:
 //  - perguntas "O que aparece no console?" (escolha e digitar) com código;
 //  - lacunas que têm "saida" (preenche as lacunas e roda);
 //  - desafios js: a solução tem de dar a saída esperada e o código inicial, não.
@@ -30,11 +30,11 @@ const PERGUNTAS_SAIDA = ['out', 'typ'];
 let total = 0, problemas = 0;
 const falha = (id, msg) => { problemas++; console.log('✗', id, msg); };
 
-const trilha = 'js';
-const dir = RAIZ + 'conteudo/' + trilha + '/';
-const { mundos } = JSON.parse(readFileSync(dir + 'indice.json', 'utf8'));
-for (const arq of mundos) {
-  const m = JSON.parse(readFileSync(dir + arq, 'utf8'));
+// Os bairros de JavaScript estão espalhados pelos mundos de Loom, listados em conteudo/cidade.json.
+const cidade = JSON.parse(readFileSync(RAIZ + 'conteudo/cidade.json', 'utf8'));
+const bairros = cidade.mundos.flatMap(m => m.bairros).filter(b => b.startsWith('js/'));
+for (const arq of bairros) {
+  const m = JSON.parse(readFileSync(RAIZ + 'conteudo/' + arq, 'utf8'));
   for (const l of m.licoes) for (const e of l.exercicios) {
     if (PERGUNTAS_SAIDA.includes(e.pergunta) && e.codigo) {
       total++;
