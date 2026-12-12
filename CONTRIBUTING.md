@@ -51,7 +51,7 @@ python testes/verificar_conteudo.py
 node testes/verificar_js.mjs
 ```
 
-e, se mexeu em desafios de página, abra `testes/desafios.html` por um servidor local (o GitHub também roda os desafios de página e a auditoria de acessibilidade em cada pull request). Se criou exercícios novos, registre os ids com `python testes/verificar_conteudo.py --atualizar`.
+e, se mexeu em desafios de página, abra `testes/desafios.html` por um servidor local (o GitHub também roda os desafios de página e a auditoria de acessibilidade em cada pull request). Se criou exercícios novos, registre os ids com `python testes/verificar_conteudo.py --atualizar`. Se mudou mundos, bairros ou o número de lições, rode `python ferramentas/pagina_estatica.py` para atualizar o texto do `index.html` que os buscadores leem.
 
 ## Mudar o código
 
