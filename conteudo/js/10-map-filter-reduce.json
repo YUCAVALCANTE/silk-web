@@ -210,6 +210,117 @@
      }
     }
    ]
+  },
+  {
+   "id": "j10c",
+   "titulo": {
+    "pt": "Encadear e agrupar",
+    "en": "Chaining and grouping"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "map, filter e sort devolvem listas, então dá para ENCADEAR: um depois do outro, na mesma expressão. Leia de cima para baixo, como uma receita.",
+      "en": "map, filter and sort return lists, so you can CHAIN them: one after another, in the same expression. Read it top to bottom, like a recipe."
+     },
+     "codigo": "const vendas = [120, -15, 300, 80];\nconst total = vendas\n  .filter(v => v > 0)      // tira devoluções\n  .map(v => v * 0.9)       // aplica desconto\n  .reduce((s, v) => s + v, 0);\nconsole.log(total);   // 450"
+    },
+    {
+     "titulo": {
+      "pt": "Agrupar com reduce",
+      "en": "Grouping with reduce"
+     },
+     "texto": {
+      "pt": "reduce não serve só para somar: o acumulado pode ser um OBJETO. Assim você conta ou agrupa itens por categoria, como numa tabela dinâmica.",
+      "en": "reduce isn’t only for sums: the accumulator can be an OBJECT. That lets you count or group items by category, like a pivot table."
+     },
+     "codigo": "const bairros = [\"html\", \"js\", \"html\"];\nconst conta = bairros.reduce((c, b) => {\n  c[b] = (c[b] || 0) + 1;\n  return c;\n}, {});\nconsole.log(conta.html);   // 2"
+    },
+    {
+     "titulo": {
+      "pt": "Sem mexer no original",
+      "en": "Without touching the original"
+     },
+     "texto": {
+      "pt": "Cuidado: sort muda a lista original. Para ordenar sem estragar os dados, copie antes com [...lista]. map e filter já devolvem listas novas.",
+      "en": "Careful: sort changes the original list. To sort without messing up your data, copy it first with [...lista]. map and filter already return new lists."
+     },
+     "codigo": "const notas = [7, 3, 9];\nconst ordenadas = [...notas].sort((a, b) => a - b);\nconsole.log(notas.join(\",\"));      // 7,3,9\nconsole.log(ordenadas.join(\",\"));  // 3,7,9"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j10c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "console.log([1, 2, 3, 4, 5].filter(n => n % 2 === 1).map(n => n * 10).join(\",\"));",
+     "resposta": "10,30,50",
+     "explicacao": {
+      "pt": "filter fica com os ímpares; map multiplica por 10.",
+      "en": "filter keeps the odd ones; map multiplies by 10."
+     }
+    },
+    {
+     "id": "j10c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const precos = [10, 25, 5];\nconsole.log(precos.map(p => p * 2).reduce((s, p) => s + p, 0));",
+     "resposta": "80",
+     "explicacao": {
+      "pt": "Dobra cada preço (20, 50, 10) e soma.",
+      "en": "Doubles each price (20, 50, 10) and adds them up."
+     }
+    },
+    {
+     "id": "j10c.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const cores = [\"lilás\", \"pêssego\", \"lilás\"];\nconst c = cores.reduce((acc, x) => {\n  acc[x] = (acc[x] || 0) + 1;\n  return acc;\n}, {});\nconsole.log(c[\"lilás\"]);",
+     "opcoes": [
+      "2",
+      "1",
+      "3",
+      "undefined"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Duas cores são \"lilás\".",
+      "en": "Two colors are \"lilás\"."
+     }
+    },
+    {
+     "id": "j10c.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const a = [3, 1, 2];\nconst b = [...a].sort((x, y) => x - y);\nconsole.log(a.join(\",\"), b.join(\",\"));",
+     "resposta": "3,1,2 1,2,3",
+     "explicacao": {
+      "pt": "A cópia foi ordenada; a original ficou igual.",
+      "en": "The copy was sorted; the original stayed the same."
+     }
+    },
+    {
+     "id": "j10c.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a soma só dos valores positivos",
+      "en": "Build the sum of only the positive values"
+     },
+     "blocos": [
+      "vendas",
+      ".filter(v => v > 0)",
+      ".reduce((s, v) => s + v, 0)"
+     ],
+     "extras": [
+      ".sort()",
+      ".find(v => v > 0)"
+     ],
+     "explicacao": {
+      "pt": "Primeiro filtra, depois resume.",
+      "en": "Filter first, then sum up."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

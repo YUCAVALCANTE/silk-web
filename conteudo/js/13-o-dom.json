@@ -283,6 +283,156 @@
      }
     }
    ]
+  },
+  {
+   "id": "j13c",
+   "titulo": {
+    "pt": "Várias peças, atributos e classes",
+    "en": "Many pieces, attributes and classes"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "querySelectorAll devolve TODOS os elementos que batem com o seletor, numa lista. Use forEach ou for...of para mexer em cada um.",
+      "en": "querySelectorAll returns ALL the elements that match the selector, in a list. Use forEach or for...of to change each one."
+     },
+     "codigo": "document.querySelectorAll(\".preco\").forEach(el => {\n  el.textContent = \"R$ \" + el.textContent;\n});"
+    },
+    {
+     "titulo": {
+      "pt": "Ligar e desligar",
+      "en": "On and off"
+     },
+     "texto": {
+      "pt": "classList.toggle(\"aberto\") liga a classe se estiver desligada e desliga se estiver ligada. classList.contains diz se ela está lá. Assim o CSS faz o visual e o JS só troca a classe.",
+      "en": "classList.toggle(\"aberto\") turns the class on if it’s off and off if it’s on. classList.contains tells you whether it’s there. That way CSS handles the look and JS just swaps the class."
+     },
+     "codigo": "menu.classList.toggle(\"aberto\");\nif (menu.classList.contains(\"aberto\")) {\n  botao.setAttribute(\"aria-expanded\", \"true\");\n}"
+    },
+    {
+     "titulo": {
+      "pt": "Dados no HTML",
+      "en": "Data in the HTML"
+     },
+     "texto": {
+      "pt": "Atributos data-* guardam informação no próprio HTML. No JS, eles aparecem em el.dataset, com o nome em camelCase. E el.remove() tira o elemento da página.",
+      "en": "data-* attributes store information right in the HTML. In JS, they show up in el.dataset, with the name in camelCase. And el.remove() takes the element off the page."
+     },
+     "codigo": "<!-- <li data-preco-base=\"40\">Fio</li> -->\nconst li = document.querySelector(\"li\");\nconsole.log(li.dataset.precoBase);   // \"40\"\nli.remove();"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j13c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para pegar todas as linhas da tabela, e não só a primeira:",
+      "en": "To get all the table rows, not just the first one:"
+     },
+     "opcoes": [
+      "document.querySelectorAll(\"tr\")",
+      "document.querySelector(\"tr\")",
+      "document.getElementById(\"tr\")",
+      "document.tr"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "querySelectorAll devolve todos; querySelector, só o primeiro.",
+      "en": "querySelectorAll returns all of them; querySelector, only the first."
+     }
+    },
+    {
+     "id": "j13c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "menu já tem a classe \"aberto\". O que menu.classList.toggle(\"aberto\") faz?",
+      "en": "menu already has the \"aberto\" class. What does menu.classList.toggle(\"aberto\") do?"
+     },
+     "opcoes": [
+      {
+       "pt": "Tira a classe",
+       "en": "Removes the class"
+      },
+      {
+       "pt": "Põe a classe de novo",
+       "en": "Adds the class again"
+      },
+      {
+       "pt": "Dá erro",
+       "en": "Throws an error"
+      },
+      {
+       "pt": "Nada",
+       "en": "Nothing"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "toggle inverte: estava ligada, então desliga.",
+      "en": "toggle flips it: it was on, so it turns off."
+     }
+    },
+    {
+     "id": "j13c.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Como ler data-cor-fundo=\"lilas\" no JavaScript?",
+      "en": "How do you read data-cor-fundo=\"lilas\" in JavaScript?"
+     },
+     "opcoes": [
+      "el.dataset.corFundo",
+      "el.dataset.cor-fundo",
+      "el.data.corFundo",
+      "el.corFundo"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "No dataset, o hífen vira camelCase.",
+      "en": "In dataset, the hyphen becomes camelCase."
+     }
+    },
+    {
+     "id": "j13c.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "document.___(\".aviso\").forEach(el => {\n  el.___();\n});",
+     "lacunas": [
+      "querySelectorAll",
+      "remove"
+     ],
+     "extras": [
+      "querySelector",
+      "hidden"
+     ],
+     "explicacao": {
+      "pt": "Pega todos os avisos e tira cada um da página.",
+      "en": "Gets every notice and takes each one off the page."
+     }
+    },
+    {
+     "id": "j13c.5",
+     "tipo": "montar",
+     "pergunta": {
+      "pt": "Monte a linha que avisa o leitor de tela que o menu abriu",
+      "en": "Build the line that tells screen readers the menu is open"
+     },
+     "blocos": [
+      "botao",
+      ".setAttribute(",
+      "\"aria-expanded\",",
+      "\"true\"",
+      ");"
+     ],
+     "extras": [
+      ".dataset(",
+      "\"open\""
+     ],
+     "explicacao": {
+      "pt": "aria-expanded=\"true\" diz que o que o botão controla está aberto.",
+      "en": "aria-expanded=\"true\" says what the button controls is open."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

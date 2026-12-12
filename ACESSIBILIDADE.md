@@ -40,7 +40,7 @@ O GDD (seção 11) define como meta **avaliar a aderência à WCAG 2.2 nível AA
 2. **Teste com pessoas**, incluindo quem usa só teclado, ampliação de tela ou leitor de tela, seguindo a seção 12 do GDD.
 3. **Celular real:** o teste foi feito com emulação. Faltam aparelhos de verdade, com teclado virtual e zoom do navegador.
 4. **Modo escuro:** o jogo usa só o tema claro. Não é exigência da WCAG, mas pode ser pedido por jogadores.
-5. **Rodar a auditoria a cada mudança:** o script `testes/acessibilidade.mjs` ainda não roda na integração contínua, porque precisa do Playwright e do axe-core instalados.
+5. ~~**Rodar a auditoria a cada mudança.**~~ Feito: `testes/acessibilidade.mjs` roda no GitHub a cada envio e a cada pull request (job "navegador" em `.github/workflows/testes.yml`), junto com os desafios de página.
 
 ## Como rodar
 

@@ -195,6 +195,115 @@
      }
     }
    ]
+  },
+  {
+   "id": "j11c",
+   "titulo": {
+    "pt": "Percorrer e copiar objetos",
+    "en": "Looping over and copying objects"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Object.keys(obj) dá a lista de chaves; Object.values, a de valores; Object.entries, pares [chave, valor]. Com eles, dá para usar for...of e map num objeto.",
+      "en": "Object.keys(obj) gives the list of keys; Object.values, the values; Object.entries, [key, value] pairs. With them, you can use for...of and map on an object."
+     },
+     "codigo": "const estoque = { fio: 12, agulha: 3 };\nfor (const [item, qtd] of Object.entries(estoque)) {\n  console.log(item, qtd);\n}"
+    },
+    {
+     "titulo": {
+      "pt": "Copiar com ...",
+      "en": "Copying with ..."
+     },
+     "texto": {
+      "pt": "{ ...obj } copia um objeto. Escrevendo chaves depois, você muda só a cópia. É o jeito comum de atualizar dados sem estragar o original.",
+      "en": "{ ...obj } copies an object. Writing keys after it changes only the copy. It’s the usual way to update data without messing up the original."
+     },
+     "codigo": "const loja = { nome: \"Fiação\", aberta: false };\nconst hoje = { ...loja, aberta: true };\nconsole.log(loja.aberta, hoje.aberta);   // false true"
+    },
+    {
+     "titulo": {
+      "pt": "Quando falta um pedaço",
+      "en": "When a piece is missing"
+     },
+     "texto": {
+      "pt": "Dados de verdade às vezes vêm faltando um pedaço. obj?.campo devolve undefined em vez de dar erro quando obj não existe. E ?? escolhe um valor padrão só quando o da esquerda é null ou undefined.",
+      "en": "Real data sometimes comes with a piece missing. obj?.campo returns undefined instead of throwing when obj doesn’t exist. And ?? picks a default only when the left side is null or undefined."
+     },
+     "codigo": "const pessoa = { nome: \"Ana\" };\nconsole.log(pessoa.endereco?.cidade);        // undefined\nconsole.log(pessoa.endereco?.cidade ?? \"—\"); // —"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j11c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const v = { sul: 120, norte: 80, leste: 50 };\nconsole.log(Object.keys(v).length);",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "Três chaves.",
+      "en": "Three keys."
+     }
+    },
+    {
+     "id": "j11c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const v = { sul: 120, norte: 80 };\nconsole.log(Object.values(v).reduce((s, x) => s + x, 0));",
+     "resposta": "200",
+     "explicacao": {
+      "pt": "Soma os valores 120 e 80.",
+      "en": "Adds the values 120 and 80."
+     }
+    },
+    {
+     "id": "j11c.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "const a = { ok: false };\nconst b = { ...a, ok: true };\nconsole.log(a.ok, b.ok);",
+     "opcoes": [
+      "false true",
+      "true true",
+      "false false",
+      "true false"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A cópia mudou; o original não.",
+      "en": "The copy changed; the original didn’t."
+     }
+    },
+    {
+     "id": "j11c.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const cfg = { tema: null };\nconsole.log(cfg.tema ?? \"claro\");",
+     "resposta": "claro",
+     "explicacao": {
+      "pt": "tema é null, então ?? usa o padrão.",
+      "en": "tema is null, so ?? uses the default."
+     }
+    },
+    {
+     "id": "j11c.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const precos = { fio: 4, botao: 1 };\nfor (const [nome, p] of Object.___(precos)) {\n  console.log(nome + \": \" + p);\n}\nconsole.log(precos.linha___.cor);",
+     "lacunas": [
+      "entries",
+      "?"
+     ],
+     "extras": [
+      "keys",
+      "."
+     ],
+     "saida": "fio: 4\nbotao: 1\nundefined",
+     "explicacao": {
+      "pt": "entries dá os pares; ?. evita o erro quando linha não existe.",
+      "en": "entries gives the pairs; ?. avoids the error when linha doesn’t exist."
+     }
+    }
+   ]
   }
  ],
  "desafio": {
