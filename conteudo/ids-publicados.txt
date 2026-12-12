@@ -454,3 +454,12 @@ j16b.4
 j16b.5
 dj16
 projeto-final
+tr01
+tr02
+tr03
+tr04
+tr05
+tr06
+tr07
+tr08
+tr09

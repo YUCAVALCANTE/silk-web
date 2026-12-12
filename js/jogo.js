@@ -13,7 +13,7 @@ caderno:'Caderno de conceitos',cadernoTx:'Tudo o que você já viu, mundo por mu
 oficina:'Oficina livre',oficinaCurta:'Oficina',oficinaTx:'Um espaço para testar qualquer HTML, CSS e JavaScript, sem metas. Os scripts rodam na prévia, isolados do jogo.',
 colecao:'Coleção',colecaoTx:'Cada selo de mundo libera um enfeite para a praça de Loom. Eles não mudam nada no aprendizado: escolha os que quiser ver.',colecaoLock:'Selo do mundo {n}',mostrar:'Mostrar na praça',
 cidade:'Loom',cidadeTx:'{n} de 10 mundos reconstruídos',cidadeAlt:'A cidade de Loom em blocos isométricos: cada prédio é um mundo e cresce conforme as lições e desafios são concluídos.',
-selo:'Selo de competência',seloTx:'Para ganhar o selo, conclua os desafios do mundo sem abrir a solução. Pistas valem.',seloOk:'Selo conquistado',dzSozinho:'feito sem ver a solução',seloNovo:'Novo selo: {m}!',seloFalta:'{n} desafio(s) para o selo',seloApoio:'Refaça sem abrir a solução para ganhar o selo.',
+selo:'Selo de competência',seloTx:'Para ganhar o selo, resolva a transferência do mundo: o mesmo conceito numa situação nova, sem solução pronta. Pistas valem.',seloOk:'Selo conquistado',dzSozinho:'feito sem ver a solução',seloNovo:'Novo selo: {m}!',seloFalta:'falta a transferência',seloApoio:'Refaça sem abrir a solução para ganhar o selo.',transf:'Transferência',transfLock:'Conclua as lições e os desafios deste mundo para liberar a transferência.',transfInicio:'Aqui não há solução pronta: é você aplicando o que aprendeu numa situação nova. Pistas valem, e errar não custa nada.',interativoDica:'Escreva HTML, CSS em &lt;style&gt; e JavaScript em &lt;script&gt;. Testar clica nos controles da sua página e confere o que muda. Tab indenta; Esc e depois Tab sai do editor.',testando:'Testando a sua página…',
 travado:'Conclua o mundo anterior (ou faça o diagnóstico) para abrir este.',lockLicao:'Termine a lição anterior deste mundo para liberar esta.',desafioLock:'Termine as lições deste bairro para liberar o desafio.',projetoLock:'Termine as lições do mundo Criação para liberar o projeto final.',
 competencia:'Competência',resultado:'Na cidade',abrir:'abrir',
 novaIdeia:'Nova ideia',entendi:'Entendi',verificar:'Verificar',certo:['Isso!','Muito bem!','Perfeito!','Boa!'],quase:'Ainda não',respCerta:'Resposta certa:',porque:'Por que:',voltaDepois:'Essa pergunta volta no fim da lição, para você tentar de novo.',
@@ -62,7 +62,7 @@ caderno:'Concept notebook',cadernoTx:'Everything you have seen, world by world. 
 oficina:'Free workshop',oficinaCurta:'Workshop',oficinaTx:'A place to try any HTML, CSS and JavaScript, with no goals. Scripts run in the preview, isolated from the game.',
 colecao:'Collection',colecaoTx:'Each world seal unlocks a decoration for Loom’s square. They change nothing about learning: pick the ones you want to see.',colecaoLock:'World {n} seal',mostrar:'Show in the square',
 cidade:'Loom',cidadeTx:'{n} of 10 worlds rebuilt',cidadeAlt:'The city of Loom in isometric blocks: each building is a world and grows as lessons and challenges are completed.',
-selo:'Skill seal',seloTx:'To earn the seal, complete the world’s challenges without opening the solution. Hints are fine.',seloOk:'Seal earned',dzSozinho:'done without the solution',seloNovo:'New seal: {m}!',seloFalta:'{n} challenge(s) to the seal',seloApoio:'Redo it without opening the solution to earn the seal.',
+selo:'Skill seal',seloTx:'To earn the seal, solve the world’s transfer: the same concept in a new situation, with no ready-made solution. Hints are fine.',seloOk:'Seal earned',dzSozinho:'done without the solution',seloNovo:'New seal: {m}!',seloFalta:'the transfer is left',seloApoio:'Redo it without opening the solution to earn the seal.',transf:'Transfer',transfLock:'Finish this world’s lessons and challenges to unlock the transfer.',transfInicio:'There is no ready-made solution here: it is you applying what you learned to a new situation. Hints are fine, and mistakes cost nothing.',interativoDica:'Write HTML, CSS in &lt;style&gt; and JavaScript in &lt;script&gt;. Test clicks your page’s controls and checks what changes. Tab indents; Esc then Tab leaves the editor.',testando:'Testing your page…',
 travado:'Finish the previous world (or take the placement) to open this one.',lockLicao:'Finish this world’s previous lesson to unlock this one.',desafioLock:'Finish this district’s lessons to unlock the challenge.',projetoLock:'Finish the Creator world’s lessons to unlock the final project.',
 competencia:'Skill',resultado:'In the city',abrir:'open',
 novaIdeia:'New idea',entendi:'Got it',verificar:'Check',certo:['Yes!','Well done!','Perfect!','Nice!'],quase:'Not yet',respCerta:'Correct answer:',porque:'Why:',voltaDepois:'This question comes back at the end of the lesson, so you can try again.',
@@ -203,10 +203,11 @@ async function carregarConteudo(){
   const pega=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
   const cid=await pega('conteudo/cidade.json');
   MUNDOS=await Promise.all(cid.mundos.map(async(m,w)=>{const bs=(await Promise.all(m.bairros.map(n=>pega('conteudo/'+n)))).map(deJson);
+    const cv=x=>x&&Object.assign({},x,{titulo:conv(x.titulo),enunciado:conv(x.enunciado),checagens:x.checagens&&x.checagens.map(c=>Object.assign({},c,{descricao:conv(c.descricao)})),interacoes:x.interacoes&&x.interacoes.map(c=>Object.assign({},c,{descricao:conv(c.descricao)})),pistas:x.pistas&&x.pistas.map(p=>({tx:conv(p.texto),code:p.codigo})),transf:true});
     const pj=m.projeto&&Object.assign({},m.projeto,{titulo:conv(m.projeto.titulo),enunciado:conv(m.projeto.enunciado),temas:m.projeto.temas.map(x=>({id:x.id,t:conv(x.nome),inicial:conv(x.inicial)})),checagens:m.projeto.checagens.map(c=>Object.assign({},c,{descricao:conv(c.descricao)}))});
-    return {id:m.id,w,t:conv(m.nome),comp:conv(m.competencia),res:conv(m.resultado),c:m.cor,guia:m.guia,ab:conv(m.abertura),us:bs,projeto:pj}}));
+    return {id:m.id,w,t:conv(m.nome),comp:conv(m.competencia),res:conv(m.resultado),c:m.cor,guia:m.guia,ab:conv(m.abertura),us:bs,projeto:pj,tr:cv(m.transferencia)}}));
   MUNDOS.forEach(m=>m.us.forEach(u=>{u.w=m.w;u.ui=UNITS.length;UNITS.push(u);u.ls.forEach(l=>{Object.assign(l,{u,ui:u.ui,w:m.w,g:ALL.length});ALL.push(l)})}));
-  MUNDOS.forEach(m=>{m.ls=ALL.filter(l=>l.w===m.w);m.dz=m.us.filter(u=>u.desafio).map(u=>u.desafio).concat(m.projeto?[m.projeto]:[])});
+  MUNDOS.forEach(m=>{m.ls=ALL.filter(l=>l.w===m.w);m.dz=m.us.filter(u=>u.desafio).map(u=>u.desafio).concat(m.projeto?[m.projeto]:[]);if(!m.tr&&m.projeto)m.tr=m.projeto;if(m.tr&&m.tr!==m.projeto)m.dz.push(m.tr)});
   ALL.forEach(l=>l.qs.forEach(q=>{QL[q.id]=l;QM[q.id]=l.w}))}
 function limparHtml(src){const doc=new DOMParser().parseFromString('<body>'+String(src)+'</body>','text/html');
   doc.querySelectorAll('script,iframe,frame,frameset,object,embed,link,meta,base,noscript,template,portal').forEach(n=>n.remove());
@@ -329,8 +330,9 @@ function licaoAberta(l){if(S.done[l.id])return true;if(!mundoAberto(l.w))return 
 const proxima=()=>ALL.find(l=>!S.done[l.id]&&licaoAberta(l));
 const dzStatus=d=>S.desafios[d.id];
 const progMundo=m=>{const tot=m.ls.length+m.dz.length,f=m.ls.filter(l=>S.done[l.id]).length+m.dz.filter(d=>dzStatus(d)).length;return tot?f/tot:0};
-const temSelo=m=>m.dz.length>0&&m.dz.every(d=>dzStatus(d)===true);
-const seloFalta=m=>m.dz.filter(d=>dzStatus(d)!==true).length;
+const temSelo=m=>!!m.tr&&dzStatus(m.tr)===true;
+const seloOk=m=>temSelo(m)||!!S.selos[m.id];
+const transfAberta=m=>mundoFeito(m.w)&&m.us.every(u=>!u.desafio||dzStatus(u.desafio));
 const optHtml=o=>Array.isArray(o)?`<span>${esc(tr(o))}</span>`:`<code>${esc(o)}</code>`;
 const lingua=src=>/^\s*</.test(src)||/<\/?[a-z][a-z0-9]*[\s>\/]/i.test(src)&&!/\b(const|let|function|=>|console)\b/.test(src)?'html':/^[^\n]*\{[^}]*:[^}]*;?\s*\}?/m.test(src)&&!/\b(const|let|var|function|return|if|console|=>)\b/.test(src)&&/[a-z-]+\s*:\s*[^;]+;/.test(src)?'css':'js';
 function hlRe(src,re,cls){let out='',i=0;src.replace(re,(...m)=>{const off=m[m.length-2],g=m.slice(1,m.length-2);const k=g.findIndex(x=>x!==undefined);out+=esc(src.slice(i,off))+`<span class="${cls[k]}">${esc(m[0])}</span>`;i=off+m[0].length;return m[0]});return out+esc(src.slice(i))}
@@ -344,9 +346,9 @@ const codeBlock=c=>c?`<pre class="code" data-lg="${lingua(c)}"><code>${hl(c)}</c
 const logo=()=>`<span class="logo" aria-hidden="true">${guiaSvg('silk')}</span>`;
 const langSel=()=>{const pt=S.lang==='pt';return `<div class="lang" role="group" aria-label="Idioma / Language"><button data-act="lang" data-v="pt" aria-pressed="${pt}">PT</button><button data-act="lang" data-v="en" aria-pressed="${!pt}">EN</button></div>`};
 function topBar(){return `<header class="top"><div class="wrap larga"><a class="brand" href="./">${logo()}<span>Silk<b>.web</b></span></a><span class="stat" title="${t('xp')}">${I.fio}${S.xp} XP</span><span class="stat" title="${t('diasTx').replace('{n}',semana())}">${I.dia}${t('diasCurto').replace('{n}',semana())}</span><button class="icbtn" data-act="som" aria-label="${t('som')}" aria-pressed="${SOM}">${SOM?I.som:I.mudo}</button>${langSel()}${podeEntrar()?`<button class="link entrar" data-act="convite">${t('entrarCurto')}</button>`:''}${U&&U.user_metadata&&U.user_metadata.avatar_url?`<img class="ava" src="${esc(U.user_metadata.avatar_url)}" alt="${esc(nomeU())}" title="${esc(nomeU())}">`:''}</div></header>`}
-const nodeDz=(d,lib,u,proj)=>{const st=dzStatus(d);return `<li class="item dz${st===true?' feito':st?' apoio':''}${lib?'':' trava'}"><button class="node" data-act="${proj?'projeto':'desafio'}" data-u="${u}" aria-label="${proj?'':t('desafio')+': '}${esc(tr(d.titulo))}${st===true?' · '+t('dzSozinho'):st?' · '+t('seloApoio'):''}">${st?I.check:lib?I.bloco:I.lock}</button><span class="lbl"><small>${proj?t('projeto'):t('desafio')}</small>${esc(tr(d.titulo))}</span></li>`};
+const nodeDz=(d,lib,u,proj)=>{const st=dzStatus(d),tf=proj==='transf';return `<li class="item dz${st===true?' feito':st?' apoio':''}${lib?'':' trava'}"><button class="node" data-act="${tf?'transferencia':proj?'projeto':'desafio'}" data-u="${u}" aria-label="${tf?t('transf')+': ':proj?'':t('desafio')+': '}${esc(tr(d.titulo))}${st===true?' · '+t('dzSozinho'):st?' · '+t('seloApoio'):''}">${st?I.check:lib?I.bloco:I.lock}</button><span class="lbl"><small>${tf?t('transf'):proj?t('projeto'):t('desafio')}</small>${esc(tr(d.titulo))}</span></li>`};
 function renderMap(){
-  const prox=proxima(),n=feitas(),nm=MUNDOS.filter(m=>mundoFeito(m.w)).length,prog=MUNDOS.map(progMundo),selos=MUNDOS.map(temSelo),wAtual=prox?prox.w:-1;
+  const prox=proxima(),n=feitas(),nm=MUNDOS.filter(m=>mundoFeito(m.w)).length,prog=MUNDOS.map(progMundo),selos=MUNDOS.map(seloOk),wAtual=prox?prox.w:-1;
   const lv=nivel(S.xp),lo=LV[lv],hi=LV[lv+1],pct=hi?(S.xp-lo)/(hi-lo)*100:100,dv=n?devidas().length:0,ct=certTipo(),gAtual=prox?MUNDOS[prox.w].guia:'silk';
   let h=topBar()+`<main class="wrap larga mapa"><section class="hero"><figure class="card cidade-card">${cidadeSvg(prog,selos)}<figcaption><b>${t('cidade')}</b> · ${t('cidadeTx').replace('{n}',nm)}</figcaption></figure>
   <div class="card painel"><div class="fala">${guia(gAtual)}<div class="balao"><small>${prox?esc(tr(MUNDOS[prox.w].t))+' · '+esc(tr(prox.u.t)):t('cidade')}</small><p>${prox?esc(tr(prox.t)):t('tudoFeito')}</p></div></div>
@@ -357,10 +359,11 @@ function renderMap(){
   MUNDOS.forEach(m=>{const w=m.w,ab=mundoAberto(w),feito=mundoFeito(w),open=ABERTO[w]!==undefined?ABERTO[w]:w===wAtual,nf=m.ls.filter(l=>S.done[l.id]).length,sl=temSelo(m);
     h+=`<details class="mundo${ab?'':' trava'}${feito?' feito':''}" id="m${w}" data-w="${w}" style="--m:${m.c}"${open?' open':''}><summary><span class="num">${String(w+1).padStart(2,'0')}</span><span class="tit"><b>${esc(tr(m.t))}</b><small>${esc(tr(m.comp))} · ${nf}/${m.ls.length} ${t('licoes')}</small><span class="barra"><i style="width:${Math.round(progMundo(m)*100)}%"></i></span></span>${sl?`<span class="selo" title="${t('seloOk')}">${I.selo}<span class="sr">${t('seloOk')}</span></span>`:''}${ab?'':`<span class="cad" title="${t('travado')}">${I.lock}<span class="sr">${t('travado')}</span></span>`}</summary>
     <div class="mcorpo"><div class="fala">${guia(m.guia)}<div class="balao"><small>${GUIAS[m.guia]} · ${t('narrativa')}</small><p>${esc(tr(m.ab))}</p></div></div>${ab?'':`<p class="aviso">${I.lock}${t('travado')}</p>`}
-    <p class="small"><b>${t('resultado')}:</b> ${esc(tr(m.res))} · <b>${t('selo')}:</b> ${sl?t('seloOk'):`${t('seloFalta').replace('{n}',seloFalta(m))}`} <span class="dica" title="${t('seloTx')}">(?)</span></p>`;
+    <p class="small"><b>${t('resultado')}:</b> ${esc(tr(m.res))} · <b>${t('selo')}:</b> ${sl?t('seloOk'):t('seloFalta')} <span class="dica" title="${t('seloTx')}">(?)</span></p>`;
     m.us.forEach(u=>{const lib=u.ls.every(l=>S.done[l.id]);h+=`<div class="bairro"><h3><small>${t('bairro')}</small>${esc(tr(u.t))}</h3><ol class="itens">`;
       u.ls.forEach(l=>{const done=S.done[l.id],aberta=licaoAberta(l),cur=prox&&prox.g===l.g;h+=`<li class="item${done?' feito':''}${aberta?'':' trava'}${cur?' atual':''}"><button class="node" data-act="open" data-g="${l.g}" aria-label="${esc(tr(l.t))}${done?' · '+t('metaOk'):''}">${done?I.check:aberta?I.play:I.lock}</button><span class="lbl">${esc(tr(l.t))}</span></li>`});
       if(u.desafio)h+=nodeDz(u.desafio,lib,u.ui,false);h+='</ol></div>'});
+    if(m.tr&&m.tr!==m.projeto)h+=`<div class="bairro"><h3><small>${t('transf')}</small>${esc(tr(m.tr.titulo))}</h3><ol class="itens">${nodeDz(m.tr,transfAberta(m),w,'transf')}</ol></div>`;
     if(m.projeto)h+=`<div class="bairro"><h3><small>${t('projeto')}</small>${esc(tr(m.projeto.titulo))}</h3><ol class="itens">${nodeDz(m.projeto,mundoFeito(w),w,true)}</ol></div>`;
     if(nf)h+=`<button class="btn alt mini" data-act="reforcar" data-w="${w}">${I.estrela}${t('reforcar')}</button>`;
     h+='</div></details>'});
@@ -473,17 +476,21 @@ function conferir1(raiz,m,src){
   if(m.css){const um=e=>{const cs=getComputedStyle(e);return Object.entries(m.css).every(([k,v])=>{const real=cs.getPropertyValue(k);
     if(/color/.test(k))return normCss(real)===normCss(corRgb(v));if(Array.isArray(v))return v.map(normCss).includes(normCss(real));return normCss(real)===normCss(v)})};return m.algum?els.some(um):um(el)}
   return true}
-const temScript=d=>d.tipo==='projeto'||d.tipo==='livre';
+const temScript=d=>d.tipo==='projeto'||d.tipo==='livre'||d.tipo==='interativo';
+const todasMetas=d=>(d.checagens||[]).concat(d.interacoes||[]);
 const OFICINA={id:'oficina',tipo:'livre',titulo:L('Oficina livre','Free workshop'),enunciado:L('Teste o que quiser: HTML, CSS e JavaScript. Nada aqui é conferido.','Try anything: HTML, CSS and JavaScript. Nothing here is checked.'),inicial:L('<style>\n  body { font-family: system-ui, sans-serif; }\n  button { padding: 8px 14px; }\n</style>\n<h1>Oficina</h1>\n<button id="b">Clique</button>\n<p id="saida"></p>\n<script>\n  let n = 0;\n  document.getElementById("b").addEventListener("click", () => {\n    n++;\n    document.getElementById("saida").textContent = "Cliques: " + n;\n  });\n</script>\n','<style>\n  body { font-family: system-ui, sans-serif; }\n  button { padding: 8px 14px; }\n</style>\n<h1>Workshop</h1>\n<button id="b">Click</button>\n<p id="out"></p>\n<script>\n  let n = 0;\n  document.getElementById("b").addEventListener("click", () => {\n    n++;\n    document.getElementById("out").textContent = "Clicks: " + n;\n  });\n</script>\n')};
 function abrirDz(d,u,w){const ini=d.temas?null:tr(d.inicial)||d.inicial;const tema=d.temas?(lsGet(KR+d.id+'-tema')||d.temas[0].id):null;
   DZ={d,u,w,tema,code:lsGet(KR+d.id)||(d.temas?tr(d.temas.find(x=>x.id===tema).inicial):ini),out:'',status:'',tries:0,sol:false,usouSol:false,running:false,metas:null,pista:0,prev:'',outLinhas:null,selo:null};render();window.scrollTo(0,0)}
 function metasPagina(){const el=document.querySelector('.pv[data-checa]');if(!el||!el.shadowRoot||!DZ.d.checagens)return [];return DZ.d.checagens.map(m=>conferirMeta(el.shadowRoot,m,DZ.code))}
+const metasTela=()=>{const ms=metasPagina();return DZ.d.interacoes?ms.concat(DZ.metasI||DZ.d.interacoes.map(()=>false)):ms};
 function ganhouDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],tinha=temSelo(m),antes=S.desafios[d.id];ev('desafio_ok',{licao:d.id});
   if(!antes)S.xp+=10;if(antes!==true)S.desafios[d.id]=DZ.usouSol?'apoio':true;
   if(!tinha&&temSelo(m)&&!S.selos[m.id]){S.selos[m.id]=true;S.xp+=30;DZ.selo=m.w;sfx('up')}else sfx('win');
   marcarDia();save();festa()}
 async function acaoRodar(conferir){if(DZ.running)return;const el=document.getElementById('cod');if(el)DZ.code=el.value;
-  if(DZ.d.tipo!=='js'){if(DZ.d.tipo==='livre')return;pintarChecagem();DZ.metas=metasPagina();const falta=DZ.metas.filter(x=>!x).length;DZ.status=falta?'quase':'ok';
+  if(DZ.d.tipo!=='js'){if(DZ.d.tipo==='livre')return;pintarChecagem();DZ.metas=metasPagina();
+    if(DZ.d.interacoes){DZ.running=true;DZ.msg=t('testando');render();const r=await testarInterativo(DZ.d,DZ.code);if(!DZ)return;DZ.running=false;DZ.msg='';DZ.metasI=r;pintarChecagem();DZ.metas=metasPagina().concat(r)}
+    const falta=DZ.metas.filter(x=>!x).length;DZ.status=falta?'quase':'ok';
     if(falta){DZ.tries++;sfx('bad')}else ganhouDesafio();render();const b=document.querySelector('[data-act=conferir]');if(b)b.focus();return}
   DZ.running=true;DZ.status='';DZ.msg=t('rodando');DZ.out='';render();
   const r=await rodarJs(DZ.code);if(!DZ)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
@@ -493,31 +500,43 @@ async function acaoRodar(conferir){if(DZ.running)return;const el=document.getEle
   render();const b=document.querySelector(conferir?'[data-act=conferir]':'[data-act=rodar]');if(b)b.focus()}
 let pvT=null;
 function pintarChecagem(){const el=document.querySelector('.pv[data-checa]');if(el)pintarPrevia(el,DZ.code)}
-function srcIframe(code){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'+code+'</body></html>'}
+function srcIframe(code,teste){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'+code+(teste?TESTE_IFRAME:'')+'</body></html>'}
+// Metas de interação: o código de teste entra no fim da página, num iframe escondido. Cada meta pode clicar em
+// seletores e depois confere um atributo ou um texto. As metas rodam em ordem, na mesma página, como uma pessoa faria.
+const TESTE_IFRAME='<script>addEventListener("message",function(e){var q=e.data;if(!q||q.silkTeste!==1)return;var n=function(v){return String(v==null?"":v).toLowerCase().replace(/\\s+/g," ").trim()};var r=q.metas.map(function(m){try{(m.clicar||[]).forEach(function(s){var el=document.querySelector(s);if(el)el.click()});var els=[].slice.call(document.querySelectorAll(m.sel)),ok;if(!els.length)ok=false;else if(m.attr)ok=Object.keys(m.attr).every(function(k){var v=m.attr[k];return els.some(function(el){return el.hasAttribute(k)&&(v===true||n(el.getAttribute(k)).indexOf(n(v))>=0)})});else if(m.texto!==undefined)ok=els.some(function(el){return n(el.textContent).indexOf(n(m.texto))>=0});else ok=true;return m.nao?!ok:ok}catch(x){return false}});parent.postMessage({silkTeste:1,id:q.id,r:r},"*")});<\/script>';
+let testeSeq=0;
+function testarInterativo(d,code){return new Promise(fim=>{if(!d.interacoes||!d.interacoes.length)return fim([]);const f=document.createElement('iframe'),id=++testeSeq;
+  f.setAttribute('sandbox','allow-scripts');f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.style.cssText='position:absolute;left:-9999px;width:600px;height:400px;border:0';
+  const acabar=r=>{clearTimeout(tm);removeEventListener('message',ouvir);f.remove();fim(r)};
+  const ouvir=e=>{if(e.source===f.contentWindow&&e.data&&e.data.silkTeste===1&&e.data.id===id)acabar(e.data.r)};
+  const tm=setTimeout(()=>acabar(d.interacoes.map(()=>false)),3000);
+  addEventListener('message',ouvir);f.onload=()=>setTimeout(()=>{try{f.contentWindow.postMessage({silkTeste:1,id,metas:d.interacoes.map(m=>({clicar:m.clicar,sel:m.sel,attr:m.attr,texto:m.texto,nao:m.nao}))},'*')}catch(x){acabar(d.interacoes.map(()=>false))}},60);
+  f.srcdoc=srcIframe(code,true);document.body.appendChild(f)})}
 function atualizarPrevia(){if(!DZ)return;const d=DZ.d;
   if(temScript(d)){const f=document.getElementById('pvframe');if(f)f.srcdoc=srcIframe(DZ.code)}
   if(d.tipo==='pagina'){const el=document.querySelector('.pv[data-desafio]');if(el)pintarPrevia(el,DZ.code)}
-  if(d.checagens){pintarChecagem();const ms=metasPagina();document.querySelectorAll('.metas li').forEach((li,i)=>{li.classList.toggle('ok',!!ms[i]);const s=li.querySelector('.sr');if(s)s.textContent=': '+(ms[i]?t('metaOk'):t('metaNao'))});const c=document.querySelector('.cena-box');if(c)c.innerHTML=cenaSvg(ms,MUNDOS[DZ.w].c)}}
+  if(d.checagens){pintarChecagem();const ms=metasTela();document.querySelectorAll('.metas li').forEach((li,i)=>{li.classList.toggle('ok',!!ms[i]);const s=li.querySelector('.sr');if(s)s.textContent=': '+(ms[i]?t('metaOk'):t('metaNao'))});const c=document.querySelector('.cena-box');if(c)c.innerHTML=cenaSvg(ms,MUNDOS[DZ.w].c)}}
 function dzPista(){const d=DZ.d;if(DZ.pista>=3)return;DZ.pista++;render();const p=document.getElementById('pista');if(p)p.focus()}
 function dzPistaHtml(){const d=DZ.d,u=DZ.u!==null&&DZ.u!==undefined?UNITS[DZ.u]:null;if(!DZ.pista)return '';let h=`<div class="pista" id="pista" tabindex="-1" role="status"><b>${t('pistaN').replace('{n}',DZ.pista)}</b><p><small>${t('pt1dz')}</small>${esc(tr(d.enunciado))}</p>`;
   if(d.checagens){const ms=DZ.metas||metasPagina(),i=ms.findIndex(x=>!x);if(i>=0)h+=`<p><small>${t('faltaMeta')}</small>${esc(tr(d.checagens[i].descricao))}</p>`}
+  if(d.pistas){d.pistas.slice(0,DZ.pista-1).forEach((p,i)=>{h+=`<p><small>${i?t('pt3dz'):t('pt2dz').replace(/,.*$/,':').replace(' {b}','')}</small>${esc(tr(p.tx))}</p>${codeBlock(p.code)}`});return h+'</div>'}
   if(DZ.pista>=2&&u){const c=cardsOf(u.ls[0])[0];h+=`<p><small>${t('pt2dz').replace('{b}',esc(tr(u.t)))}</small>${esc(tr(c.tx))}</p>${codeBlock(c.code)}`}
   if(DZ.pista>=3&&u){const pal=s=>new Set(String(s||'').match(/[A-Za-z_][\w.-]+/g)||[]),w=pal(d.solucao);let best=null,bs=-1;u.ls.forEach(l=>cardsOf(l).forEach(c=>{if(!c.code)return;let n=0;pal(c.code).forEach(x=>{if(w.has(x))n++});if(n>bs){bs=n;best=c}}));if(best)h+=`<p><small>${t('pt3dz')}</small>${esc(tr(best.tx))}</p>${codeBlock(best.code)}`}
   return h+'</div>'}
 function renderDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],js=d.tipo==='js',livre=d.tipo==='livre',proj=d.tipo==='projeto',g=livre?'silk':m.guia,u=DZ.u!==null&&DZ.u!==undefined&&!proj&&!livre?UNITS[DZ.u]:null;
-  const ms=DZ.metas,oks=d.checagens?(ms||d.checagens.map(()=>false)):js?(DZ.outLinhas||normSaida(d.saida).split('\n').map(()=>false)).slice(0,8):[];
-  const metas=d.checagens?`<h3 class="ch">${t('metas')}</h3><ul class="metas">${d.checagens.map((x,i)=>{const ok=ms&&ms[i];return `<li class="${ok?'ok':''}"><span class="mk" aria-hidden="true">${I.check}</span>${esc(tr(x.descricao))}<span class="sr">: ${ok?t('metaOk'):t('metaNao')}</span></li>`}).join('')}</ul>`:'';
-  let msg=livre?tr(d.enunciado):DZ.status==='ok'?`<b>${t('dzOk')}</b> ${t('dzOkTx')}`:DZ.status==='quase'?(js?t('dzQuaseJs'):t('dzQuase').replace('{n}',(ms||[]).filter(x=>!x).length)):DZ.msg||(js?t('dzInicioJs'):t('dzInicio'));
+  const ms=DZ.metas,oks=d.checagens?(ms||todasMetas(d).map(()=>false)):js?(DZ.outLinhas||normSaida(d.saida).split('\n').map(()=>false)).slice(0,8):[];
+  const metas=d.checagens?`<h3 class="ch">${t('metas')}</h3><ul class="metas">${todasMetas(d).map((x,i)=>{const ok=ms&&ms[i];return `<li class="${ok?'ok':''}"><span class="mk" aria-hidden="true">${I.check}</span>${esc(tr(x.descricao))}<span class="sr">: ${ok?t('metaOk'):t('metaNao')}</span></li>`}).join('')}</ul>`:'';
+  let msg=livre?tr(d.enunciado):DZ.status==='ok'?`<b>${t('dzOk')}</b> ${t('dzOkTx')}`:DZ.status==='quase'?(js?t('dzQuaseJs'):t('dzQuase').replace('{n}',(ms||[]).filter(x=>!x).length)):DZ.msg||(d.transf?t('transfInicio'):js?t('dzInicioJs'):t('dzInicio'));
   if(DZ.selo!==null)msg+=` <b>${t('seloNovo').replace('{m}',esc(tr(MUNDOS[DZ.selo].t)))}</b>`;else if(DZ.status==='ok'&&S.desafios[d.id]==='apoio')msg+=' '+t('seloApoio');
-  const titulo=livre?t('oficina'):`${proj?t('projeto'):t('desafio')}${u?' · '+esc(tr(u.t)):''}`;
+  const titulo=livre?t('oficina'):`${d.transf&&!proj?t('transf'):proj?t('projeto'):t('desafio')}${u?' · '+esc(tr(u.t)):''}`;
   const temas=d.temas?`<fieldset class="temas"><legend>${t('escolhaTema')}</legend>${d.temas.map(x=>`<button class="chip" data-act="tema" data-v="${x.id}" aria-pressed="${DZ.tema===x.id}">${esc(tr(x.t))}</button>`).join('')}</fieldset>`:'';
   const saida=temScript(d)?`<figure class="previa"><figcaption>${t('previaJs')}</figcaption><iframe id="pvframe" class="pvframe" sandbox="allow-scripts allow-modals" title="${t('previa')}"></iframe></figure>${d.checagens?'<div class="pv oculto" data-checa="1" aria-hidden="true"></div>':''}`
     :js?`<h3 class="ch">${t('console')}</h3><pre class="code saida" aria-live="polite">${esc(DZ.out)}</pre>${DZ.prev&&DZ.out?`<p class="small">${t('voceprevia')}</p><pre class="code prev">${esc(DZ.prev)}</pre>`:''}<h3 class="ch">${t('esperado')}</h3><pre class="code saida esp">${esc(d.saida)}</pre>`
     :`<figure class="previa"><figcaption>${t('previa')}</figcaption><div class="pv" data-desafio="1"></div></figure><div class="pv oculto" data-checa="1" aria-hidden="true"></div>`;
-  const links=livre?'':`<button class="link" data-act="dz-pista" ${DZ.pista>=3?'disabled':''}>${I.lampada}${t('pista')} (${DZ.pista}/3)</button><button class="link" data-act="recomecar">${t('recomecar')}</button>${u?`<button class="link" data-act="conceito" data-u="${u.ui}">${I.livro}${t('revisarConceito')}</button>`:''}${(DZ.tries>=2||DZ.pista>=3)&&!DZ.sol&&DZ.status!=='ok'?`<button class="link" data-act="ver-sol">${t('verSol')}</button>`:''}${DZ.status==='ok'&&!DZ.sol&&d.solucao?`<button class="link" data-act="ver-sol-ok">${t('outraSol')}</button>`:''}`;
+  const links=livre?'':`<button class="link" data-act="dz-pista" ${DZ.pista>=3?'disabled':''}>${I.lampada}${t('pista')} (${DZ.pista}/3)</button><button class="link" data-act="recomecar">${t('recomecar')}</button>${u?`<button class="link" data-act="conceito" data-u="${u.ui}">${I.livro}${t('revisarConceito')}</button>`:''}${(DZ.tries>=2||DZ.pista>=3)&&!DZ.sol&&DZ.status!=='ok'&&!(d.transf&&!proj)?`<button class="link" data-act="ver-sol">${t('verSol')}</button>`:''}${DZ.status==='ok'&&!DZ.sol&&d.solucao?`<button class="link" data-act="ver-sol-ok">${t('outraSol')}</button>`:''}`;
   app.innerHTML=`<div class="tela desafio">${cabeca(esc(livre?t('oficina'):tr(m.t)),titulo,'fecha-desafio')}<main class="wrap larga dzgrid${livre?' livre':''}">
   <section class="card cena-card"><h2>${esc(tr(d.titulo))}</h2>${livre?'':`<div class="cena-box">${cenaSvg(oks.length?oks:[false],m.c)}</div>`}${metas}</section>
-  <section class="card oficina"><h3>${t('oficinaCurta')}</h3><div class="balao enun"><p>${esc(tr(d.enunciado))}</p></div>${temas}<label class="hint" for="cod">${temScript(d)?t('projetoDica'):d.tipo==='pagina'?t('paginaDica'):t('editorDica')}</label><textarea id="cod" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${Math.min(26,Math.max(10,DZ.code.split('\n').length+2))}">${esc(DZ.code)}</textarea>
+  <section class="card oficina"><h3>${t('oficinaCurta')}</h3><div class="balao enun"><p>${esc(tr(d.enunciado))}</p></div>${temas}<label class="hint" for="cod">${d.tipo==='interativo'?t('interativoDica'):temScript(d)?t('projetoDica'):d.tipo==='pagina'?t('paginaDica'):t('editorDica')}</label><textarea id="cod" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="${Math.min(26,Math.max(10,DZ.code.split('\n').length+2))}">${esc(DZ.code)}</textarea>
   ${js?`<label class="hint" for="prev">${t('previsao')}</label><textarea id="prev" class="field prevtx" rows="2" spellcheck="false">${esc(DZ.prev)}</textarea>`:''}
   <div class="btns esq">${js?`<button class="btn alt" data-act="rodar" ${DZ.running?'disabled':''}>${t('rodar')}</button>`:''}${livre?'':`<button class="btn" data-act="conferir" ${DZ.running?'disabled':''}>${t('testar')}</button>`}${temScript(d)?`<button class="btn alt" data-act="baixar-pagina">${I.baixar}${t('baixarPagina')}</button>`:''}</div></section>
   <section class="card saida-card">${saida}</section>
@@ -563,12 +582,13 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   else if(a==='metricas'){lsSet(KM,lsGet(KM)==='0'?'1':'0');if(lsGet(KM)==='0')filaEv=[];render()}
   else if(a==='nivel'){lsSet(KV,'1');startNivel()}
   else if(a==='desafio'){const u=UNITS[+b.dataset.u];if(u.ls.every(l=>S.done[l.id]))abrirDz(u.desafio,u.ui,u.w);else toast(t('desafioLock'))}
+  else if(a==='transferencia'){const m=MUNDOS[+b.dataset.u];if(transfAberta(m))abrirDz(m.tr,null,m.w);else toast(t('transfLock'))}
   else if(a==='projeto'){const w=+b.dataset.u;if(mundoFeito(w))abrirDz(MUNDOS[w].projeto,null,w);else toast(t('projetoLock'))}
   else if(a==='tema'){const x=DZ.d.temas.find(y=>y.id===b.dataset.v);DZ.tema=x.id;lsSet(KR+DZ.d.id+'-tema',x.id);DZ.code=tr(x.inicial);lsSet(KR+DZ.d.id,DZ.code);DZ.metas=null;DZ.status='';render()}
   else if(a==='rodar')acaoRodar(false);
   else if(a==='conferir')acaoRodar(true);
   else if(a==='dz-pista')dzPista();
-  else if(a==='recomecar'){const d=DZ.d;DZ.code=d.temas?tr(d.temas.find(x=>x.id===DZ.tema).inicial):tr(d.inicial)||d.inicial;lsSet(KR+d.id,DZ.code);DZ.out='';DZ.status='';DZ.metas=null;DZ.msg='';DZ.outLinhas=null;render()}
+  else if(a==='recomecar'){const d=DZ.d;DZ.code=d.temas?tr(d.temas.find(x=>x.id===DZ.tema).inicial):tr(d.inicial)||d.inicial;lsSet(KR+d.id,DZ.code);DZ.out='';DZ.status='';DZ.metas=null;DZ.metasI=null;DZ.msg='';DZ.outLinhas=null;render()}
   else if(a==='ver-sol'){DZ.sol=true;DZ.usouSol=true;render()}
   else if(a==='ver-sol-ok'){DZ.sol=true;render()}
   else if(a==='baixar-pagina')baixarArquivo((DZ.d.id==='oficina'?'oficina':'silk-web-'+(DZ.tema||'projeto'))+'.html',srcIframe(DZ.code),'text/html');

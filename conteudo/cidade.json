@@ -29,7 +29,79 @@
     "html/06-estrutura-semantica.json",
     "html/07-tabelas.json",
     "html/08-formularios.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr01",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "O mercado sem placas",
+     "en": "The market without signs"
+    },
+    "enunciado": {
+     "pt": "O Mercado de Loom copiou a página antiga da biblioteca: tudo é <div> e <b>, e os links dizem só \"clique aqui\". Reorganize a página com significado: o nome num cabeçalho, os links num menu de navegação com textos que dizem aonde levam, as seções no conteúdo principal com títulos e o endereço num rodapé. Não há solução pronta: a página é sua.",
+     "en": "The Loom Market copied the library's old page: everything is <div> and <b>, and the links just say \"click here\". Rebuild the page with meaning: the name in a header, the links in a navigation menu with text that says where they go, the sections in the main content with headings, and the address in a footer. There is no ready-made solution: the page is yours."
+    },
+    "inicial": "<div class=\"topo\"><b style=\"font-size: 32px\">Mercado de Loom</b></div>\n<div class=\"menu\">\n  <a href=\"#frutas\">clique aqui</a> |\n  <a href=\"#horario\">clique aqui</a>\n</div>\n<div id=\"frutas\">\n  <b>Frutas da estação</b>\n  <p>Caqui, manga e jabuticaba chegam toda terça.</p>\n</div>\n<div id=\"horario\">\n  <b>Horário</b>\n  <p>De terça a domingo, das 7h às 13h.</p>\n</div>\n<div class=\"rodape\">Feira dos tecelões · Praça Central</div>\n",
+    "solucao": "<header>\n  <h1>Mercado de Loom</h1>\n  <nav>\n    <a href=\"#frutas\">Frutas da estação</a> |\n    <a href=\"#horario\">Horário de funcionamento</a>\n  </nav>\n</header>\n<main>\n  <section id=\"frutas\">\n    <h2>Frutas da estação</h2>\n    <p>Caqui, manga e jabuticaba chegam toda terça.</p>\n  </section>\n  <section id=\"horario\">\n    <h2>Horário</h2>\n    <p>De terça a domingo, das 7h às 13h.</p>\n  </section>\n</main>\n<footer>Feira dos tecelões · Praça Central</footer>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "O nome do mercado é o <h1>, dentro de um <header>",
+       "en": "The market's name is the <h1>, inside a <header>"
+      },
+      "sel": "header h1",
+      "texto": "Mercado de Loom"
+     },
+     {
+      "descricao": {
+       "pt": "Os dois links ficam num <nav>",
+       "en": "Both links sit in a <nav>"
+      },
+      "sel": "nav a",
+      "conta": 2
+     },
+     {
+      "descricao": {
+       "pt": "Cada seção tem um título <h2> dentro do <main>",
+       "en": "Each section has an <h2> heading inside <main>"
+      },
+      "sel": "main h2",
+      "conta": 2
+     },
+     {
+      "descricao": {
+       "pt": "Nenhum link diz só \"clique aqui\"",
+       "en": "No link just says \"click here\""
+      },
+      "sel": "a",
+      "texto": "clique aqui",
+      "nao": true
+     },
+     {
+      "descricao": {
+       "pt": "O endereço fica num <footer>",
+       "en": "The address sits in a <footer>"
+      },
+      "sel": "footer",
+      "texto": "Praça Central"
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Tamanho de letra não é significado. Pergunte a cada pedaço: o que ele é? Um título, um menu, uma seção, um rodapé? Cada resposta tem uma tag.",
+       "en": "Font size is not meaning. Ask each piece: what is it? A heading, a menu, a section, a footer? Each answer has a tag."
+      }
+     },
+     {
+      "texto": {
+       "pt": "De outra página: o texto do link diz o destino.",
+       "en": "From another page: the link text says where it goes."
+      },
+      "codigo": "<nav>\n  <a href=\"#acervo\">Acervo da biblioteca</a>\n</nav>\n<main>\n  <h2 id=\"acervo\">Acervo</h2>\n</main>"
+     }
+    ]
+   }
   },
   {
    "id": "cores",
@@ -54,7 +126,85 @@
    "bairros": [
     "html/09-css-seletores.json",
     "html/10-cores-e-cascata.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr02",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "O cartaz do teatro",
+     "en": "The theatre poster"
+    },
+    "enunciado": {
+     "pt": "O Teatro de Loom quer ser reconhecido de longe. Dê ao topo o fundo lavanda #63508D com o título em branco, faça o aviso de destaque vencer a regra .aviso e ficar vermelho #b3240f (o aviso comum continua cinza) e dê ao botão um contorno visível quando ele recebe foco pelo teclado.",
+     "en": "The Loom Theatre wants to be recognised from afar. Give the top bar the lavender background #63508D with the heading in white, make the highlighted notice win over the .aviso rule and turn red #b3240f (the regular notice stays grey), and give the button a visible outline when it gets keyboard focus."
+    },
+    "inicial": "<style>\n  .aviso { color: gray; }\n</style>\n<header class=\"topo\"><h1>Teatro de Loom</h1></header>\n<p class=\"aviso\">Hoje: A tecelã e o farol, às 19h.</p>\n<p class=\"aviso destaque\">Ingressos esgotados para sábado!</p>\n<a href=\"#programa\" class=\"botao\">Ver programação</a>\n",
+    "solucao": "<style>\n  .topo { background-color: #63508D; padding: 8px 16px; }\n  .topo h1 { color: #ffffff; }\n  .aviso { color: gray; }\n  .aviso.destaque { color: #b3240f; font-weight: bold; }\n  .botao:focus-visible { outline: 3px solid #63508D; outline-offset: 2px; }\n</style>\n<header class=\"topo\"><h1>Teatro de Loom</h1></header>\n<p class=\"aviso\">Hoje: A tecelã e o farol, às 19h.</p>\n<p class=\"aviso destaque\">Ingressos esgotados para sábado!</p>\n<a href=\"#programa\" class=\"botao\">Ver programação</a>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "O topo tem fundo #63508D",
+       "en": "The top bar has a #63508D background"
+      },
+      "sel": ".topo",
+      "css": {
+       "background-color": "#63508D"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "O título do topo é branco",
+       "en": "The top heading is white"
+      },
+      "sel": ".topo h1",
+      "css": {
+       "color": "#ffffff"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "O aviso de destaque fica #b3240f",
+       "en": "The highlighted notice is #b3240f"
+      },
+      "sel": ".aviso.destaque",
+      "css": {
+       "color": "#b3240f"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "O aviso comum continua cinza",
+       "en": "The regular notice stays grey"
+      },
+      "sel": ".aviso:not(.destaque)",
+      "css": {
+       "color": "gray"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Uma regra de foco (:focus ou :focus-visible) para o botão",
+       "en": "A focus rule (:focus or :focus-visible) for the button"
+      },
+      "fonte": ":focus"
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Quando duas regras disputam o mesmo elemento, vence a mais específica. Um seletor com duas classes pesa mais que um com uma.",
+       "en": "When two rules compete for the same element, the more specific one wins. A selector with two classes weighs more than one with a single class."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Na biblioteca:",
+       "en": "At the library:"
+      },
+      "codigo": ".placa { color: black; }\n.placa.urgente { color: darkred; }\n.link:focus-visible { outline: 3px solid navy; }"
+     }
+    ]
+   }
   },
   {
    "id": "quarteiroes",
@@ -79,7 +229,92 @@
    "bairros": [
     "html/11-modelo-de-caixa.json",
     "html/12-texto-e-unidades.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr03",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "As placas da estação",
+     "en": "The station signs"
+    },
+    "enunciado": {
+     "pt": "Na estação de Loom, as placas das plataformas estão grudadas umas nas outras e o texto é pequeno. Dê a cada .placa 16px de respiro interno em todos os lados, uma borda sólida de 2px, 12px de distância para a placa de baixo, texto de 20px e faça a largura contar a borda e o respiro (box-sizing).",
+     "en": "At Loom station, the platform signs are stuck together and the text is small. Give each .placa 16px of inner space on every side, a 2px solid border, 12px of distance to the sign below, 20px text, and make the width include the border and the inner space (box-sizing)."
+    },
+    "inicial": "<style>\n  .placa { background: #F2EDE6; }\n</style>\n<div class=\"placa\">Plataforma 1 · Trem para o Porto</div>\n<div class=\"placa\">Plataforma 2 · Trem para a Colina</div>\n",
+    "solucao": "<style>\n  .placa {\n    background: #F2EDE6;\n    padding: 16px;\n    border: 2px solid #63508D;\n    margin-bottom: 12px;\n    font-size: 20px;\n    box-sizing: border-box;\n  }\n</style>\n<div class=\"placa\">Plataforma 1 · Trem para o Porto</div>\n<div class=\"placa\">Plataforma 2 · Trem para a Colina</div>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "16px de padding em todos os lados",
+       "en": "16px of padding on every side"
+      },
+      "sel": ".placa",
+      "css": {
+       "padding-top": "16px",
+       "padding-right": "16px",
+       "padding-bottom": "16px",
+       "padding-left": "16px"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Borda sólida de 2px",
+       "en": "2px solid border"
+      },
+      "sel": ".placa",
+      "css": {
+       "border-top-width": "2px",
+       "border-top-style": "solid"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "12px de distância para a placa de baixo",
+       "en": "12px of distance to the sign below"
+      },
+      "sel": ".placa",
+      "css": {
+       "margin-bottom": "12px"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Texto de 20px",
+       "en": "20px text"
+      },
+      "sel": ".placa",
+      "css": {
+       "font-size": "20px"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "A largura conta borda e padding (border-box)",
+       "en": "The width includes border and padding (border-box)"
+      },
+      "sel": ".placa",
+      "css": {
+       "box-sizing": "border-box"
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "De dentro para fora: conteúdo, padding (respiro interno), borda e margin (distância para os vizinhos).",
+       "en": "From the inside out: content, padding (inner space), border and margin (distance to neighbours)."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Num cartão:",
+       "en": "On a card:"
+      },
+      "codigo": ".cartao {\n  padding: 10px;\n  border: 1px dashed gray;\n  margin-bottom: 8px;\n  box-sizing: border-box;\n}"
+     }
+    ]
+   }
   },
   {
    "id": "conexoes",
@@ -103,7 +338,94 @@
    },
    "bairros": [
     "html/13-flexbox.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr04",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "A barra de serviços",
+     "en": "The services bar"
+    },
+    "enunciado": {
+     "pt": "A praça já está organizada; agora a barra de serviços precisa do mesmo cuidado. Faça a .servicos virar flex, com os serviços espalhados de ponta a ponta (o espaço sobra entre eles), centralizados na vertical e quebrando linha quando faltar espaço. O Farol é o mais procurado: leve-o para o começo da barra sem mexer no HTML.",
+     "en": "The square is organised; now the services bar needs the same care. Make .servicos a flex container, with the services spread from end to end (the leftover space goes between them), vertically centered and wrapping when space runs out. The Lighthouse is the most visited: move it to the start of the bar without touching the HTML."
+    },
+    "inicial": "<style>\n  .servicos { }\n  .servico { border: 2px solid #63508D; padding: 8px 12px; }\n</style>\n<nav class=\"servicos\">\n  <a class=\"servico\" href=\"#\">Correio</a>\n  <a class=\"servico\" href=\"#\">Biblioteca</a>\n  <a class=\"servico\" href=\"#\">Mercado</a>\n  <a class=\"servico farol\" href=\"#\">Farol</a>\n</nav>\n",
+    "solucao": "<style>\n  .servicos {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    flex-wrap: wrap;\n  }\n  .servico { border: 2px solid #63508D; padding: 8px 12px; }\n  .farol { order: -1; }\n</style>\n<nav class=\"servicos\">\n  <a class=\"servico\" href=\"#\">Correio</a>\n  <a class=\"servico\" href=\"#\">Biblioteca</a>\n  <a class=\"servico\" href=\"#\">Mercado</a>\n  <a class=\"servico farol\" href=\"#\">Farol</a>\n</nav>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": ".servicos é flex",
+       "en": ".servicos is flex"
+      },
+      "sel": ".servicos",
+      "css": {
+       "display": "flex"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Espaço sobrando entre os serviços (space-between)",
+       "en": "Leftover space between the services (space-between)"
+      },
+      "sel": ".servicos",
+      "css": {
+       "justify-content": "space-between"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Centralizados na vertical",
+       "en": "Vertically centered"
+      },
+      "sel": ".servicos",
+      "css": {
+       "align-items": "center"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Quebram linha",
+       "en": "They wrap"
+      },
+      "sel": ".servicos",
+      "css": {
+       "flex-wrap": "wrap"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "O Farol vem primeiro (order negativo)",
+       "en": "The Lighthouse comes first (negative order)"
+      },
+      "sel": ".farol",
+      "css": {
+       "order": [
+        "-1",
+        "-2",
+        "-3",
+        "-10",
+        "-99"
+       ]
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "O eixo principal é a linha da barra. justify-content cuida desse eixo; align-items cuida do outro. A ordem visual dos itens pode mudar com order, sem tocar no HTML.",
+       "en": "The main axis is the bar's line. justify-content handles that axis; align-items handles the other one. The visual order can change with order, without touching the HTML."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Num menu de bancos:",
+       "en": "In a bench menu:"
+      },
+      "codigo": ".bancos { display: flex; justify-content: space-around; }\n.bancos .favorito { order: -1; }"
+     }
+    ]
+   }
   },
   {
    "id": "metropole",
@@ -127,7 +449,92 @@
    },
    "bairros": [
     "html/14-grid.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr05",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "O mapa do bairro planejado",
+     "en": "The planned district map"
+    },
+    "enunciado": {
+     "pt": "O mapa do novo bairro de Loom precisa de uma grade. Faça o .mapa virar grid com duas colunas e 8px de espaço entre as células. O .topo e a .base ocupam a largura inteira; o menu .lado e o .centro ficam lado a lado no meio. Você escolhe como: grid-template-areas, grid-column ou outro jeito.",
+     "en": "The map of Loom's new district needs a grid. Make .mapa a grid with two columns and 8px of space between cells. The .topo and .base take the full width; the .lado menu and the .centro sit side by side in the middle. You choose how: grid-template-areas, grid-column or another way."
+    },
+    "inicial": "<style>\n  .mapa { }\n  .mapa > * { border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"mapa\">\n  <header class=\"topo\">Loom · Bairro Novo</header>\n  <nav class=\"lado\">Ruas</nav>\n  <main class=\"centro\">Mapa</main>\n  <footer class=\"base\">Legenda</footer>\n</div>\n",
+    "solucao": "<style>\n  .mapa {\n    display: grid;\n    grid-template-columns: 120px 1fr;\n    grid-template-areas:\n      \"topo topo\"\n      \"lado centro\"\n      \"base base\";\n    gap: 8px;\n  }\n  .mapa > * { border: 2px solid #111; padding: 8px; }\n  .topo { grid-area: topo; }\n  .lado { grid-area: lado; }\n  .centro { grid-area: centro; }\n  .base { grid-area: base; }\n</style>\n<div class=\"mapa\">\n  <header class=\"topo\">Loom · Bairro Novo</header>\n  <nav class=\"lado\">Ruas</nav>\n  <main class=\"centro\">Mapa</main>\n  <footer class=\"base\">Legenda</footer>\n</div>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": ".mapa é grid",
+       "en": ".mapa is a grid"
+      },
+      "sel": ".mapa",
+      "css": {
+       "display": "grid"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Duas colunas",
+       "en": "Two columns"
+      },
+      "sel": ".mapa",
+      "colunas": 2
+     },
+     {
+      "descricao": {
+       "pt": "8px entre as células",
+       "en": "8px between cells"
+      },
+      "sel": ".mapa",
+      "css": {
+       "column-gap": "8px",
+       "row-gap": "8px"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "O .topo ocupa a largura inteira",
+       "en": "The .topo takes the full width"
+      },
+      "sel": ".topo",
+      "cheio": true
+     },
+     {
+      "descricao": {
+       "pt": "A .base ocupa a largura inteira",
+       "en": "The .base takes the full width"
+      },
+      "sel": ".base",
+      "cheio": true
+     },
+     {
+      "descricao": {
+       "pt": "O .centro divide a linha com o .lado",
+       "en": "The .centro shares the row with .lado"
+      },
+      "sel": ".centro",
+      "cheio": true,
+      "nao": true
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Grid pensa em linhas e colunas ao mesmo tempo. Um item pode atravessar várias colunas, por nome de área ou por número de linha.",
+       "en": "Grid thinks in rows and columns at once. An item can span several columns, by area name or by line number."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com números de linha:",
+       "en": "With line numbers:"
+      },
+      "codigo": ".painel { display: grid; grid-template-columns: 1fr 2fr; gap: 4px; }\n.titulo { grid-column: 1 / -1; }"
+     }
+    ]
+   }
   },
   {
    "id": "despertar",
@@ -161,7 +568,37 @@
     "js/09-listas.json",
     "js/10-map-filter-reduce.json",
     "js/11-objetos.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr06",
+    "tipo": "js",
+    "titulo": {
+     "pt": "Os faróis cansados",
+     "en": "The tired lighthouses"
+    },
+    "enunciado": {
+     "pt": "Luma cuida dos faróis de Loom. Escreva precisamRevisao(lista), que devolve os nomes dos faróis com mais de 1000 horas acesos, e media(lista), que devolve a média de horas. Saída esperada:\nRevisar: Farol Norte, Farol do Cais\nMédia: 850 horas",
+     "en": "Luma looks after Loom's lighthouses. Write precisamRevisao(list), which returns the names of the lighthouses lit for more than 1000 hours, and media(list), which returns the average hours. Expected output:\nRevisar: Farol Norte, Farol do Cais\nMédia: 850 horas"
+    },
+    "inicial": "const farois = [\n  { nome: \"Farol Norte\", horas: 1200 },\n  { nome: \"Farol Sul\", horas: 400 },\n  { nome: \"Farol do Cais\", horas: 1500 },\n  { nome: \"Farol da Colina\", horas: 300 },\n];\nfunction precisamRevisao(lista) {\n  // devolva os nomes dos faróis com mais de 1000 horas\n  return [];\n}\nfunction media(lista) {\n  // devolva a média de horas\n  return 0;\n}\nconsole.log(\"Revisar: \" + precisamRevisao(farois).join(\", \"));\nconsole.log(\"Média: \" + media(farois) + \" horas\");\n",
+    "solucao": "const farois = [\n  { nome: \"Farol Norte\", horas: 1200 },\n  { nome: \"Farol Sul\", horas: 400 },\n  { nome: \"Farol do Cais\", horas: 1500 },\n  { nome: \"Farol da Colina\", horas: 300 },\n];\nfunction precisamRevisao(lista) {\n  return lista.filter(f => f.horas > 1000).map(f => f.nome);\n}\nfunction media(lista) {\n  let soma = 0;\n  for (const f of lista) soma += f.horas;\n  return soma / lista.length;\n}\nconsole.log(\"Revisar: \" + precisamRevisao(farois).join(\", \"));\nconsole.log(\"Média: \" + media(farois) + \" horas\");\n",
+    "saida": "Revisar: Farol Norte, Farol do Cais\nMédia: 850 horas",
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Divida em perguntas pequenas: quais objetos passam no teste? De cada um, o que interessa? Para a média, some tudo e divida pela quantidade.",
+       "en": "Split it into small questions: which objects pass the test? From each, what matters? For the average, add everything up and divide by the count."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com bancos da praça:",
+       "en": "With the square's benches:"
+      },
+      "codigo": "const bancos = [{ id: 1, usos: 30 }, { id: 2, usos: 5 }];\nconst cheios = bancos.filter(b => b.usos > 10).map(b => b.id);\nconsole.log(cheios); // [1]"
+     }
+    ]
+   }
   },
   {
    "id": "interacao",
@@ -186,7 +623,105 @@
    "bairros": [
     "js/13-o-dom.json",
     "js/14-eventos.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr07",
+    "tipo": "interativo",
+    "titulo": {
+     "pt": "O painel de horários",
+     "en": "The opening hours panel"
+    },
+    "enunciado": {
+     "pt": "Na praça, um botão deve abrir e fechar o painel de horários. Cada clique alterna o painel, e o botão avisa o estado com aria-expanded (\"true\" aberto, \"false\" fechado), para quem usa leitor de tela. Por ser um <button>, ele já funciona pelo teclado.",
+     "en": "In the square, a button should open and close the opening hours panel. Each click toggles the panel, and the button reports the state with aria-expanded (\"true\" open, \"false\" closed), for screen reader users. Being a <button>, it already works from the keyboard."
+    },
+    "inicial": "<button id=\"abrir\">Horários</button>\n<div id=\"painel\" hidden>\n  <p>Biblioteca: 8h às 18h</p>\n  <p>Mercado: 7h às 13h</p>\n</div>\n<script>\n  const botao = document.getElementById(\"abrir\");\n  const painel = document.getElementById(\"painel\");\n  // quando o botão for clicado, abra ou feche o painel\n</script>\n",
+    "solucao": "<button id=\"abrir\" aria-expanded=\"false\" aria-controls=\"painel\">Horários</button>\n<div id=\"painel\" hidden>\n  <p>Biblioteca: 8h às 18h</p>\n  <p>Mercado: 7h às 13h</p>\n</div>\n<script>\n  const botao = document.getElementById(\"abrir\");\n  const painel = document.getElementById(\"painel\");\n  botao.addEventListener(\"click\", () => {\n    const aberto = botao.getAttribute(\"aria-expanded\") === \"true\";\n    botao.setAttribute(\"aria-expanded\", String(!aberto));\n    painel.hidden = aberto;\n  });\n</script>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "O controle é um <button> (funciona pelo teclado)",
+       "en": "The control is a <button> (works from the keyboard)"
+      },
+      "sel": "button#abrir",
+      "conta": 1
+     },
+     {
+      "descricao": {
+       "pt": "O botão começa com aria-expanded=\"false\"",
+       "en": "The button starts with aria-expanded=\"false\""
+      },
+      "sel": "#abrir",
+      "attr": {
+       "aria-expanded": "false"
+      }
+     }
+    ],
+    "interacoes": [
+     {
+      "descricao": {
+       "pt": "Um clique abre o painel",
+       "en": "One click opens the panel"
+      },
+      "clicar": [
+       "#abrir"
+      ],
+      "sel": "#painel",
+      "attr": {
+       "hidden": true
+      },
+      "nao": true
+     },
+     {
+      "descricao": {
+       "pt": "Aberto, o botão diz aria-expanded=\"true\"",
+       "en": "When open, the button says aria-expanded=\"true\""
+      },
+      "sel": "#abrir",
+      "attr": {
+       "aria-expanded": "true"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Outro clique fecha o painel",
+       "en": "Another click closes the panel"
+      },
+      "clicar": [
+       "#abrir"
+      ],
+      "sel": "#painel",
+      "attr": {
+       "hidden": true
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Fechado, o botão volta a aria-expanded=\"false\"",
+       "en": "When closed, the button goes back to aria-expanded=\"false\""
+      },
+      "sel": "#abrir",
+      "attr": {
+       "aria-expanded": "false"
+      }
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Evento, estado, atualização: quando o clique acontece, descubra o estado atual, inverta-o e mostre o novo estado no painel e no botão.",
+       "en": "Event, state, update: when the click happens, find the current state, flip it, and show the new state on the panel and the button."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com uma lâmpada:",
+       "en": "With a lamp:"
+      },
+      "codigo": "luz.addEventListener(\"click\", () => {\n  const ligada = luz.getAttribute(\"aria-pressed\") === \"true\";\n  luz.setAttribute(\"aria-pressed\", String(!ligada));\n});"
+     }
+    ]
+   }
   },
   {
    "id": "transformacao",
@@ -210,7 +745,88 @@
    },
    "bairros": [
     "html/15-responsivo-e-posicao.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr08",
+    "tipo": "pagina",
+    "titulo": {
+     "pt": "O portal do porto",
+     "en": "The harbour portal"
+    },
+    "enunciado": {
+     "pt": "O portal do porto de Loom quebra no celular: alguém desligou o limite da foto e ela estoura a tela. Deixe o .topo grudado no alto ao rolar (sticky, top 0), faça a .foto nunca passar da largura (max-width: 100%), ponha os .cartoes em flex com quebra de linha, dê a cada .cartao uma base flexível de 200px que cresce para ocupar o espaço, e escreva uma regra @media para telas pequenas.",
+     "en": "The Loom harbour portal breaks on phones: someone switched off the photo's limit and it overflows the screen. Keep .topo stuck to the top while scrolling (sticky, top 0), make .foto never wider than the space (max-width: 100%), put .cartoes in a wrapping flex, give each .cartao a flexible 200px basis that grows to fill the space, and write an @media rule for small screens."
+    },
+    "inicial": "<style>\n  .topo { background: #83B6BA; padding: 8px; }\n  .cartao { border: 2px solid #111; padding: 8px; }\n  .foto { max-width: none; }\n</style>\n<header class=\"topo\">Porto de Loom</header>\n<img class=\"foto\" width=\"1200\" height=\"300\" alt=\"Barcos no porto de Loom ao amanhecer\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='300'%3E%3Crect width='1200' height='300' fill='%2383B6BA'/%3E%3C/svg%3E\">\n<div class=\"cartoes\">\n  <div class=\"cartao\">Balsas</div>\n  <div class=\"cartao\">Pesca</div>\n  <div class=\"cartao\">Farol</div>\n</div>\n",
+    "solucao": "<style>\n  .topo { background: #83B6BA; padding: 8px; position: sticky; top: 0; }\n  .foto { max-width: 100%; height: auto; }\n  .cartoes { display: flex; flex-wrap: wrap; gap: 8px; }\n  .cartao { border: 2px solid #111; padding: 8px; flex: 1 1 200px; }\n  @media (max-width: 600px) {\n    .topo { font-size: 18px; }\n  }\n</style>\n<header class=\"topo\">Porto de Loom</header>\n<img class=\"foto\" width=\"1200\" height=\"300\" alt=\"Barcos no porto de Loom ao amanhecer\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='300'%3E%3Crect width='1200' height='300' fill='%2383B6BA'/%3E%3C/svg%3E\">\n<div class=\"cartoes\">\n  <div class=\"cartao\">Balsas</div>\n  <div class=\"cartao\">Pesca</div>\n  <div class=\"cartao\">Farol</div>\n</div>\n",
+    "checagens": [
+     {
+      "descricao": {
+       "pt": "O topo gruda no alto (sticky, top 0)",
+       "en": "The top bar sticks to the top (sticky, top 0)"
+      },
+      "sel": ".topo",
+      "css": {
+       "position": "sticky",
+       "top": "0px"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "A foto nunca passa da largura (max-width: 100%)",
+       "en": "The photo is never wider than the space (max-width: 100%)"
+      },
+      "sel": ".foto",
+      "css": {
+       "max-width": "100%"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Os cartões ficam em flex com quebra de linha",
+       "en": "The cards are in a wrapping flex"
+      },
+      "sel": ".cartoes",
+      "css": {
+       "display": "flex",
+       "flex-wrap": "wrap"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Cada cartão começa em 200px e cresce",
+       "en": "Each card starts at 200px and grows"
+      },
+      "sel": ".cartao",
+      "css": {
+       "flex-basis": "200px",
+       "flex-grow": "1"
+      }
+     },
+     {
+      "descricao": {
+       "pt": "Uma regra @media para telas pequenas",
+       "en": "An @media rule for small screens"
+      },
+      "fonte": "@media"
+     }
+    ],
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Responsivo é deixar o conteúdo decidir: larguras máximas em vez de fixas, itens que quebram linha e, só quando precisar, uma regra @media.",
+       "en": "Responsive means letting the content decide: maximum widths instead of fixed ones, items that wrap and, only when needed, an @media rule."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Numa galeria:",
+       "en": "In a gallery:"
+      },
+      "codigo": ".galeria { display: flex; flex-wrap: wrap; }\n.galeria img { max-width: 100%; flex: 1 1 150px; }\n.menu { position: sticky; top: 0; }"
+     }
+    ]
+   }
   },
   {
    "id": "redes",
@@ -236,7 +852,37 @@
     "js/12-json-e-dados.json",
     "js/15-assincrono.json",
     "html/16-graficos-svg.json"
-   ]
+   ],
+   "transferencia": {
+    "id": "tr09",
+    "tipo": "js",
+    "titulo": {
+     "pt": "A agenda de eventos",
+     "en": "The events schedule"
+    },
+    "enunciado": {
+     "pt": "A estação de Loom aprendeu a lidar com notícias que falham; agora a agenda de eventos precisa do mesmo cuidado. Mude mostrar(dia) para tratar os três casos: com eventos, liste-os; com uma lista vazia, avise que não há eventos; se a busca falhar, mostre o erro e convide a tentar de novo. Saída esperada:\nCarregando sábado...\n9h Feira dos tecelões\n19h Concerto no farol\nCarregando segunda...\nNenhum evento neste dia.\nCarregando domingo...\nNão deu para carregar: sem conexão. Tente de novo.",
+     "en": "Loom station learned to handle news that fails; now the events schedule needs the same care. Change mostrar(day) to handle the three cases: with events, list them; with an empty list, say there are no events; if the fetch fails, show the error and invite the person to try again. Expected output:\nCarregando sábado...\n9h Feira dos tecelões\n19h Concerto no farol\nCarregando segunda...\nNenhum evento neste dia.\nCarregando domingo...\nNão deu para carregar: sem conexão. Tente de novo."
+    },
+    "inicial": "function buscarEventos(dia) {\n  return new Promise((ok, falha) => setTimeout(() => {\n    if (dia === \"domingo\") falha(new Error(\"sem conexão\"));\n    else if (dia === \"segunda\") ok(\"[]\");\n    else ok('[{\"nome\":\"Feira dos tecelões\",\"hora\":\"9h\"},{\"nome\":\"Concerto no farol\",\"hora\":\"19h\"}]');\n  }, 5));\n}\nasync function mostrar(dia) {\n  console.log(\"Carregando \" + dia + \"...\");\n  const texto = await buscarEventos(dia);\n  const eventos = JSON.parse(texto);\n  for (const e of eventos) console.log(e.hora + \" \" + e.nome);\n}\nawait mostrar(\"sábado\");\nawait mostrar(\"segunda\");\nawait mostrar(\"domingo\");\n",
+    "solucao": "function buscarEventos(dia) {\n  return new Promise((ok, falha) => setTimeout(() => {\n    if (dia === \"domingo\") falha(new Error(\"sem conexão\"));\n    else if (dia === \"segunda\") ok(\"[]\");\n    else ok('[{\"nome\":\"Feira dos tecelões\",\"hora\":\"9h\"},{\"nome\":\"Concerto no farol\",\"hora\":\"19h\"}]');\n  }, 5));\n}\nasync function mostrar(dia) {\n  console.log(\"Carregando \" + dia + \"...\");\n  try {\n    const texto = await buscarEventos(dia);\n    const eventos = JSON.parse(texto);\n    if (eventos.length === 0) {\n      console.log(\"Nenhum evento neste dia.\");\n      return;\n    }\n    for (const e of eventos) console.log(e.hora + \" \" + e.nome);\n  } catch (erro) {\n    console.log(\"Não deu para carregar: \" + erro.message + \". Tente de novo.\");\n  }\n}\nawait mostrar(\"sábado\");\nawait mostrar(\"segunda\");\nawait mostrar(\"domingo\");\n",
+    "saida": "Carregando sábado...\n9h Feira dos tecelões\n19h Concerto no farol\nCarregando segunda...\nNenhum evento neste dia.\nCarregando domingo...\nNão deu para carregar: sem conexão. Tente de novo.",
+    "pistas": [
+     {
+      "texto": {
+       "pt": "Uma resposta vazia é diferente de uma falha. A vazia chega normalmente, só não tem itens; a falha precisa ser apanhada com try/catch.",
+       "en": "An empty answer is different from a failure. The empty one arrives normally, it just has no items; the failure must be caught with try/catch."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Com a lista de livros:",
+       "en": "With the book list:"
+      },
+      "codigo": "try {\n  const livros = await buscarLivros();\n  if (livros.length === 0) console.log(\"Nenhum livro.\");\n} catch (e) {\n  console.log(\"Falhou: \" + e.message);\n}"
+     }
+    ]
+   }
   },
   {
    "id": "criacao",

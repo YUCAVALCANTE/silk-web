@@ -32,6 +32,9 @@ Desafios:
 - `"tipo": "pagina"`: a pessoa escreve HTML e CSS; `checagens` é uma lista de metas, cada uma com `descricao` e `sel` (seletor CSS) e no máximo um destes: `conta` (pelo menos N elementos), `texto`, `attr`, `css` (valor calculado, cores em qualquer formato), `rotulado` (campo ligado a um label), `colunas` (colunas de um grid), `base` (y + height das formas SVG), `cheio` (ocupa a largura do pai), `comentario` (procura num comentário do código), `fonte` (procura um trecho no código, sem comentários; dispensa `sel`). `"nao": true` inverte a meta, `"algum": true` aceita se pelo menos um elemento cumprir, `"vazioOk": true` aceita quando não há nenhum elemento.
 - `"tipo": "projeto"` (só o projeto final, em `cidade.json`): como o de página, mas com `temas` (cada um com `nome` e `inicial`), e a página roda num `iframe` com sandbox, scripts incluídos.
 - `"tipo": "js"`: a pessoa escreve JavaScript; `saida` é o console esperado.
+- `"tipo": "interativo"` (por enquanto só em transferências): a página roda num `iframe` com scripts. Além das `checagens`, tem `interacoes`: metas conferidas em ordem, na mesma página, cada uma com `descricao`, `sel`, `clicar` opcional (lista de seletores clicados antes de conferir) e `attr` ou `texto`; `"nao": true` inverte.
+
+Transferências: cada mundo de 1 a 9 tem em `cidade.json` uma `transferencia`, o desafio que dá o selo. Ela tem os mesmos campos de um desafio e duas `pistas` próprias (`texto` e `codigo` opcional): a primeira lembra o conceito, a segunda mostra um exemplo parecido em outro contexto. O jogo não mostra a solução da transferência; ela existe só para os testes. No mundo 10, a transferência é o projeto final.
 
 Regras importantes:
 

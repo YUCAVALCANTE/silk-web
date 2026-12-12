@@ -5,6 +5,7 @@
 - todo texto tem português e inglês;
 - cada exercício tem o que o seu tipo precisa (a resposta certa existe, há blocos para montar...);
 - desafios de página têm metas com descrição e seletor; desafios de JS têm a saída esperada;
+- os mundos 1 a 9 têm uma transferência (o desafio do selo) com duas pistas próprias; no mundo 10 ela é o projeto final;
 - ids de lições e exercícios são únicos em todo o jogo;
 - nenhum id já publicado sumiu: o progresso e a revisão das pessoas ficam guardados por id.
   Os ids publicados ficam em conteudo/ids-publicados.txt (rode com --atualizar para acrescentar
@@ -78,20 +79,47 @@ def conferir_metas(metas, nome, erros):
             erros.append(f"{nome} meta {i}: tipo de conferência desconhecido ou mais de um: {sorted(extras)}")
 
 
-def conferir_desafio(d, nome, erros):
+def conferir_interacoes(metas, nome, erros):
+    if not metas:
+        erros.append(f"{nome}: página interativa sem metas de interação")
+    for i, m in enumerate(metas, 1):
+        if not texto_ok(m.get("descricao")):
+            erros.append(f"{nome} interação {i}: falta descrição em pt e en")
+        if not str(m.get("sel", "")).strip():
+            erros.append(f"{nome} interação {i}: falta o seletor")
+        if not isinstance(m.get("clicar", []), list):
+            erros.append(f"{nome} interação {i}: 'clicar' deve ser uma lista de seletores")
+        extras = set(m) - {"descricao", "sel", "nao", "clicar"}
+        if not extras <= {"attr", "texto"} or len(extras) > 1:
+            erros.append(f"{nome} interação {i}: confere com 'attr' ou 'texto', um só: {sorted(extras)}")
+
+
+def conferir_transferencia(d, nome, erros):
+    conferir_desafio(d, nome, erros, ("pagina", "js", "interativo"))
+    pistas = d.get("pistas", [])
+    if len(pistas) != 2:
+        erros.append(f"{nome}: a transferência precisa de 2 pistas (o conceito e um exemplo parecido)")
+    for i, p in enumerate(pistas, 1):
+        if not texto_ok(p.get("texto")):
+            erros.append(f"{nome} pista {i}: falta texto em pt e en")
+
+
+def conferir_desafio(d, nome, erros, tipos=("pagina", "js")):
     for campo in ("titulo", "enunciado"):
         if not texto_ok(d.get(campo)):
             erros.append(f"{nome} desafio: falta {campo} em pt e en")
     for campo in ("inicial", "solucao"):
         if not str(d.get(campo, "")).strip():
             erros.append(f"{nome} desafio: falta {campo}")
-    if d.get("tipo") == "pagina":
+    if d.get("tipo") not in tipos:
+        erros.append(f"{nome} desafio: tipo deve ser um destes: {', '.join(tipos)}")
+    elif d.get("tipo") in ("pagina", "interativo"):
         conferir_metas(d.get("checagens", []), nome, erros)
+        if d["tipo"] == "interativo":
+            conferir_interacoes(d.get("interacoes", []), nome, erros)
     elif d.get("tipo") == "js":
         if not str(d.get("saida", "")).strip():
             erros.append(f"{nome} desafio: falta a saída esperada")
-    else:
-        erros.append(f"{nome} desafio: tipo deve ser 'pagina' ou 'js'")
 
 
 GUIAS = {"silk", "milo", "luma", "nia"}
@@ -126,7 +154,7 @@ def main():
     arquivos = sorted(f"{p.parent.name}/{p.name}" for pasta in ("html", "js") for p in (CONTEUDO / pasta).glob("[0-9]*.json"))
     if sorted(bairros) != arquivos:
         erros.append(f"cidade.json não lista exatamente os arquivos de conteudo/html e conteudo/js: {sorted(set(bairros) ^ set(arquivos))}")
-    n_lic = n_ex = n_des = 0
+    n_lic = n_ex = n_des = n_tr = 0
     for k, mundo in enumerate(cidade, 1):
         onde_w = f"mundo {k} ({mundo.get('id')})"
         for campo in ("nome", "competencia", "resultado", "abertura"):
@@ -168,12 +196,19 @@ def main():
                 ids.append(d.get("id", "?"))
                 n_des += 1
                 conferir_desafio(d, nome, erros)
+        tf = mundo.get("transferencia")
+        if tf:
+            ids.append(tf.get("id", "?"))
+            n_tr += 1
+            conferir_transferencia(tf, f"{onde_w} transferência", erros)
+        elif not mundo.get("projeto"):
+            erros.append(f"{onde_w}: falta a transferência (o desafio que dá o selo)")
         if mundo.get("projeto"):
             ids.append(mundo["projeto"].get("id", "?"))
             conferir_projeto(mundo["projeto"], erros)
     if not cidade or not cidade[-1].get("projeto"):
         erros.append("o último mundo precisa do projeto final")
-    resumo = [f"{len(cidade)} mundos, {len(bairros)} bairros, {n_lic} lições, {n_des} desafios, {n_ex} exercícios"]
+    resumo = [f"{len(cidade)} mundos, {len(bairros)} bairros, {n_lic} lições, {n_des} desafios, {n_tr} transferências, {n_ex} exercícios"]
     sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
     for nome in ["cidade.json"] + bairros:
         if f'"conteudo/{nome}"' not in sw:
