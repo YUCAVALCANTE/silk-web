@@ -59,8 +59,8 @@ HTML, CSS e JavaScript puros, sem etapa de build. Rode `python -m http.server 80
 
 ## Licença das contribuições
 
-Ao contribuir, você concorda que o código entra sob a licença MIT e o conteúdo das lições sob CC BY 4.0, como o resto do projeto.
+Ao contribuir, você concorda que o código entra sob a licença AGPL-3.0 e o conteúdo e a arte sob CC BY-NC-SA 4.0, como o resto do projeto.
 
 ---
 
-**English.** Worlds are listed in `conteudo/cidade.json`; each district is a JSON file in `conteudo/html/` or `conteudo/js/`, with `{ "pt", "en" }` texts. Never change or remove a published `id` (it stores people’s progress). Run `python testes/verificar_conteudo.py` and `node testes/verificar_js.mjs` before opening a pull request, and open `testes/desafios.html` if you changed page challenges. Code contributions are MIT; content contributions are CC BY 4.0.
+**English.** Worlds are listed in `conteudo/cidade.json`; each district is a JSON file in `conteudo/html/` or `conteudo/js/`, with `{ "pt", "en" }` texts. Never change or remove a published `id` (it stores people’s progress). Run `python testes/verificar_conteudo.py` and `node testes/verificar_js.mjs` before opening a pull request, and open `testes/desafios.html` if you changed page challenges. Code contributions are AGPL-3.0; content and art contributions are CC BY-NC-SA 4.0.
