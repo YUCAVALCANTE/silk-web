@@ -50,3 +50,5 @@ jobs:
         run: node testes/desafios-ci.mjs http://localhost:8000/
       - name: Acessibilidade
         run: node testes/acessibilidade.mjs http://localhost:8000/
+      - name: Certificado com código de validação (Supabase falso)
+        run: node testes/certificado.mjs http://localhost:8000/
