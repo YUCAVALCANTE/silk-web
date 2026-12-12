@@ -83,6 +83,20 @@ svg.ic{width:20px;height:20px;flex:none}
 .fala.grande .guia{width:96px}
 .pula{animation:pula .6s ease-out}
 @keyframes pula{35%{transform:translateY(-10px)}70%{transform:translateY(2px)}}
+/* Silk viva: balança no fio, pisca e mexe as pernas; ao acertar dá um pulinho e acena; no "hmm" inclina a cabeça. */
+.guia .s-corpo,.guia .s-olhos,.guia .s-pe,.guia .s-pd,.guia .s-cabeca{transform-box:view-box}
+.guia .s-corpo{transform-origin:32px 0;animation:s-balanco 4.8s ease-in-out infinite}
+.guia .s-olhos{transform-origin:32px 26.5px;animation:s-pisca 5.2s infinite}
+.guia .s-pe{transform-origin:25px 38px;animation:s-pernas 2.4s ease-in-out infinite}
+.guia .s-pd{transform-origin:39px 38px;animation:s-pernas 2.4s ease-in-out infinite reverse}
+.guia .s-hmm .s-cabeca{transform-origin:32px 36px;animation:s-inclina .5s ease-out forwards}
+.guia.pula .s-pd{animation:s-acena .7s ease-in-out 2}
+.logo .s-corpo,.logo .s-pe,.logo .s-pd{animation:none}
+@keyframes s-balanco{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes s-pisca{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes s-pernas{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes s-inclina{to{transform:rotate(-9deg)}}
+@keyframes s-acena{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 
 /* Mapa */
 .mapa{padding-top:22px;padding-bottom:30px}
