@@ -112,6 +112,18 @@ svg.ic{width:20px;height:20px;flex:none}
 .painel .fala .guia{width:72px}
 .painel .balao p{font:800 20px/1.25 var(--marca)}
 .boas .painel .balao p{font:inherit}
+.painel .balao p.falta,.painel .balao p.small{font:600 14px/1.4 var(--sans,inherit);color:var(--mute);margin-top:6px}
+.painel .volta .balao p{font:inherit}
+.volta-t{margin:0 0 6px;font:800 22px/1.2 var(--marca)}
+.volta .btns{margin-top:10px}
+.meta-card{width:100%;max-width:520px;text-align:left}
+.meta-card h3{margin:0}
+.meta-card .btns,.mbox .btns{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+.meta-card .btns .btn,.mbox .btns .btn{width:auto}
+[data-act=meta][aria-pressed=true]{background:var(--lav);color:#fff;border-color:var(--lav)}
+.meta-ok{color:var(--lav);margin:0}
+/* No celular, o painel com "Continuar" vem antes da cidade: a ação principal fica na primeira tela. */
+@media(max-width:899px){.mapa .hero .cidade-card{order:2}.mapa .hero .cidade-card svg{max-height:320px}}
 .lvl{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:4px}
 .lvl b{font:800 14px var(--marca);background:var(--lav3);color:var(--lav);border-radius:999px;padding:3px 10px}
 .meter{height:12px;border-radius:999px;background:var(--lav3);overflow:hidden}

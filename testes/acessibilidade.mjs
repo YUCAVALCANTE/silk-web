@@ -41,6 +41,12 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await p.goto(BASE); await p.waitForTimeout(1200); await auditar(p, 'boas-vindas');
   await p.evaluate(s => { localStorage.setItem('silk-web-v1', JSON.stringify(s)); localStorage.setItem('silk-web-visitante', '1'); }, S);
   await p.reload(); await p.waitForSelector('#m6', { state: 'attached' }); await auditar(p, 'mapa');
+  await ir('.modal', () => p.click('[data-act=abre-meta]')); await auditar(p, 'meta semanal');
+  await ir(null, () => p.click('[data-act=meta][data-v="3"]')); await auditar(p, 'meta escolhida');
+  await ir(null, () => p.click('[data-act=fecha-meta]'));
+  await p.evaluate(s => { const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); localStorage.setItem('silk-web-v1', JSON.stringify(Object.assign({}, s, { dias: [d - 9] }))); localStorage.removeItem('silk-web-volta'); }, S);
+  await p.reload(); await p.waitForSelector('.volta'); await p.waitForTimeout(400); await auditar(p, 'de volta depois de dias parado');
+  await p.evaluate(s => localStorage.setItem('silk-web-v1', JSON.stringify(s)), S); await p.reload(); await p.waitForSelector('#m6', { state: 'attached' });
   await ir('.tela', () => abrirMundo(7), () => p.click('#m7 [data-act=open]')); await auditar(p, 'lição');
   await p.goto(BASE); await p.waitForSelector('#m0', { state: 'attached' });
   await ir('#cod', () => abrirMundo(0), () => p.click('#m0 [data-act=desafio]')); await auditar(p, 'desafio de página');

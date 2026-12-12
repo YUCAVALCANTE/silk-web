@@ -24,6 +24,17 @@
   const saida = document.getElementById('saida');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = n => Number(n).toLocaleString('pt-BR');
+  async function nomesDasLicoes() {
+    const nomes = {};
+    try {
+      const cidade = await (await fetch('conteudo/cidade.json')).json();
+      for (const m of cidade.mundos) for (const arq of m.bairros) {
+        const j = await (await fetch('conteudo/' + arq)).json();
+        for (const l of j.licoes) nomes[l.id] = m.nome.pt + ' · ' + l.titulo.pt;
+      }
+    } catch (e) {}
+    return nomes;
+  }
   try {
     const r = await fetch(URL_SB + '/rest/v1/rpc/painel', {
       method: 'POST',
@@ -37,6 +48,11 @@
     let h = `<h2>Visitas</h2><p><strong>${fmt(d.visitas)}</strong> aberturas do jogo.</p>`;
     h += '<h2>Lições: começaram e terminaram</h2>';
     h += d.licoes.length ? `<table><thead><tr><th>Lição</th><th class="num">Começaram</th><th class="num">Terminaram</th><th class="num">%</th><th></th></tr></thead><tbody>${d.licoes.map(l => `<tr><td><code>${esc(l.licao)}</code></td><td class="num">${fmt(l.comecaram)}</td><td class="num">${fmt(l.terminaram)}</td><td class="num">${l.comecaram ? Math.round(100 * l.terminaram / l.comecaram) : 0}%</td><td><span class="barra" style="width:${Math.round(120 * l.comecaram / max)}px"></span></td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>';
+    // Onde as pessoas param: as 5 lições com mais abandono (pelo menos 5 começos), com o nome de cada uma.
+    const nomes = await nomesDasLicoes();
+    const paradas = d.licoes.filter(l => l.comecaram >= 5).map(l => Object.assign({}, l, { pct: Math.round(100 * (l.comecaram - l.terminaram) / l.comecaram) })).filter(l => l.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, 5);
+    h += '<h2>Onde as pessoas param</h2><p>As 5 lições em que mais gente começa e não termina (só entram lições com pelo menos 5 começos). São as primeiras candidatas a reescrever.</p>';
+    h += paradas.length ? `<table><thead><tr><th>Lição</th><th class="num">Começaram</th><th class="num">Pararam</th></tr></thead><tbody>${paradas.map(l => `<tr><td>${esc(nomes[l.licao] || '')} <code>${esc(l.licao)}</code></td><td class="num">${fmt(l.comecaram)}</td><td class="num">${l.pct}%</td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados suficientes.</p>';
     h += '<h2>Perguntas que mais confundem</h2><p>Só entram perguntas com pelo menos 5 respostas.</p>';
     h += d.mais_erradas.length ? `<table><thead><tr><th>Pergunta</th><th class="num">Respostas</th><th class="num">% de erro</th></tr></thead><tbody>${d.mais_erradas.map(e => `<tr><td><code>${esc(e.exercicio)}</code></td><td class="num">${fmt(e.respostas)}</td><td class="num">${esc(e.pct_erro)}%</td></tr>`).join('')}</tbody></table>` : '<p>Ainda sem dados.</p>';
     const ds = Object.entries(d.desafios || {});
