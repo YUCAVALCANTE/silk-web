@@ -5,6 +5,7 @@
 - todo texto tem português e inglês;
 - cada exercício tem o que o seu tipo precisa (a resposta certa existe, há blocos para montar...);
 - desafios de página têm metas com descrição e seletor; desafios de JS têm a saída esperada;
+- missões exemplares (GDD, seção 10) têm explicação de por que a solução funciona e duas pistas;
 - os mundos 1 a 9 têm uma transferência (o desafio do selo) com duas pistas próprias; no mundo 10 ela é o projeto final;
 - ids de lições e exercícios são únicos em todo o jogo;
 - nenhum id já publicado sumiu: o progresso e a revisão das pessoas ficam guardados por id.
@@ -94,6 +95,12 @@ def conferir_interacoes(metas, nome, erros):
             erros.append(f"{nome} interação {i}: confere com 'attr' ou 'texto', um só: {sorted(extras)}")
 
 
+def conferir_missao(d, nome, erros):
+    conferir_transferencia(d, nome, erros)
+    if not texto_ok(d.get("explicacao")):
+        erros.append(f"{nome}: falta a explicação de por que a solução funciona, em pt e en")
+
+
 def conferir_transferencia(d, nome, erros):
     conferir_desafio(d, nome, erros, ("pagina", "js", "interativo"))
     pistas = d.get("pistas", [])
@@ -154,7 +161,7 @@ def main():
     arquivos = sorted(f"{p.parent.name}/{p.name}" for pasta in ("html", "js") for p in (CONTEUDO / pasta).glob("[0-9]*.json"))
     if sorted(bairros) != arquivos:
         erros.append(f"cidade.json não lista exatamente os arquivos de conteudo/html e conteudo/js: {sorted(set(bairros) ^ set(arquivos))}")
-    n_lic = n_ex = n_des = n_tr = 0
+    n_lic = n_ex = n_des = n_tr = n_ms = 0
     for k, mundo in enumerate(cidade, 1):
         onde_w = f"mundo {k} ({mundo.get('id')})"
         for campo in ("nome", "competencia", "resultado", "abertura"):
@@ -196,6 +203,10 @@ def main():
                 ids.append(d.get("id", "?"))
                 n_des += 1
                 conferir_desafio(d, nome, erros)
+        for ms in mundo.get("missoes", []):
+            ids.append(ms.get("id", "?"))
+            n_ms += 1
+            conferir_missao(ms, f"{onde_w} missão {ms.get('id')}", erros)
         tf = mundo.get("transferencia")
         if tf:
             ids.append(tf.get("id", "?"))
@@ -208,7 +219,7 @@ def main():
             conferir_projeto(mundo["projeto"], erros)
     if not cidade or not cidade[-1].get("projeto"):
         erros.append("o último mundo precisa do projeto final")
-    resumo = [f"{len(cidade)} mundos, {len(bairros)} bairros, {n_lic} lições, {n_des} desafios, {n_tr} transferências, {n_ex} exercícios"]
+    resumo = [f"{len(cidade)} mundos, {len(bairros)} bairros, {n_lic} lições, {n_des} desafios, {n_ms} missões, {n_tr} transferências, {n_ex} exercícios"]
     sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
     for nome in ["cidade.json"] + bairros:
         if f'"conteudo/{nome}"' not in sw:

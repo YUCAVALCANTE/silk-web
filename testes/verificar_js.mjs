@@ -63,15 +63,14 @@ for (const arq of bairros) {
     if (i.ok && norm(i.out) === norm(d.saida)) falha(d.id, 'o código inicial já resolve o desafio');
   }
 }
-// Transferências de JavaScript (o desafio do selo de cada mundo).
-for (const mundo of cidade.mundos) {
-  const d = mundo.transferencia;
+// Missões exemplares e transferências de JavaScript (o desafio do selo de cada mundo).
+for (const d of cidade.mundos.flatMap(m => [...(m.missoes || []), m.transferencia])) {
   if (!d || d.tipo !== 'js') continue;
   total++;
   const s = await rodar(d.solucao);
   if (!s.ok || norm(s.out) !== norm(d.saida)) falha(d.id, `solução: esperado ${JSON.stringify(d.saida)}, saiu ${JSON.stringify(s.out)}`);
   const i = await rodar(d.inicial);
-  if (i.ok && norm(i.out) === norm(d.saida)) falha(d.id, 'o código inicial já resolve a transferência');
+  if (i.ok && norm(i.out) === norm(d.saida)) falha(d.id, 'o código inicial já resolve o desafio');
 }
 console.log(`${total} trechos de JavaScript rodados, ${problemas} problemas`);
 process.exit(problemas ? 1 : 0);

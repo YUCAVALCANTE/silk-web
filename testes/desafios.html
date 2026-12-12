@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<h1>Desafios de página e transferências: a solução cumpre todas as metas e o código inicial, não</h1>
+<h1>Desafios de página, missões e transferências: a solução cumpre todas as metas e o código inicial, não</h1>
 <p>Abra esta página por um servidor local (por exemplo <code>python -m http.server</code> na raiz) e acesse <code>/testes/desafios.html</code>.</p>
 <p id="resumo">Rodando…</p>
 <table><thead><tr><th>Desafio</th><th>Solução</th><th>Inicial</th><th>Resultado</th></tr></thead><tbody id="linhas"></tbody></table>
@@ -42,6 +42,7 @@
   const lista = [];
   for (const m of mundos) {
     for (const b of m.bairros) lista.push((await pega(`conteudo/${b}`)).desafio);
+    lista.push(...(m.missoes || []));
     if (m.transferencia) lista.push(m.transferencia);
     if (m.projeto) for (const tema of m.projeto.temas) lista.push(Object.assign({}, m.projeto, { id: m.projeto.id + ' (' + tema.id + ')', inicial: tema.inicial.pt }));
   }

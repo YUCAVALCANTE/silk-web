@@ -101,7 +101,86 @@
       "codigo": "<nav>\n  <a href=\"#acervo\">Acervo da biblioteca</a>\n</nav>\n<main>\n  <h2 id=\"acervo\">Acervo</h2>\n</main>"
      }
     ]
-   }
+   },
+   "missoes": [
+    {
+     "id": "msA",
+     "tipo": "pagina",
+     "titulo": {
+      "pt": "Uma biblioteca que todos entendem",
+      "en": "A library everyone understands"
+     },
+     "enunciado": {
+      "pt": "A biblioteca de Loom tem uma placa enorme, mas os habitantes não entendem como a página está organizada: o leitor de tela não acha nenhum título e os links dizem \"Clique aqui\" e \"Saiba mais\". Estruture a página com significado: o nome como título principal, Acervo e Horários como títulos de seção, e os links num menu, dizendo aonde levam.",
+      "en": "Loom's library has a huge sign, but the residents can't tell how the page is organised: the screen reader finds no headings and the links say \"Click here\" and \"Learn more\". Structure the page with meaning: the name as the main heading, Collection and Hours as section headings, and the links in a menu, saying where they go."
+     },
+     "inicial": "<!-- A placa é grande, mas não diz o que é: troque por um título de verdade -->\n<p style=\"font-size: 40px; font-weight: bold\">Biblioteca de Loom</p>\n<p>Leia, estude e descanse. A biblioteca é de todos.</p>\n<!-- Estes links não dizem aonde levam -->\n<a href=\"#acervo\">Clique aqui</a> · <a href=\"#horarios\">Saiba mais</a>\n<div id=\"acervo\">\n  <p style=\"font-size: 24px\">Acervo</p>\n  <p>Mais de 3 mil livros, mapas e partituras.</p>\n</div>\n<div id=\"horarios\">\n  <p style=\"font-size: 24px\">Horários</p>\n  <p>Todos os dias, das 8h às 18h.</p>\n</div>\n",
+     "solucao": "<h1>Biblioteca de Loom</h1>\n<p>Leia, estude e descanse. A biblioteca é de todos.</p>\n<nav>\n  <a href=\"#acervo\">Conheça o acervo</a> · <a href=\"#horarios\">Veja os horários</a>\n</nav>\n<section id=\"acervo\">\n  <h2>Acervo</h2>\n  <p>Mais de 3 mil livros, mapas e partituras.</p>\n</section>\n<section id=\"horarios\">\n  <h2>Horários</h2>\n  <p>Todos os dias, das 8h às 18h.</p>\n</section>\n",
+     "checagens": [
+      {
+       "descricao": {
+        "pt": "O nome da biblioteca é o <h1>",
+        "en": "The library's name is the <h1>"
+       },
+       "sel": "h1",
+       "texto": "Biblioteca de Loom"
+      },
+      {
+       "descricao": {
+        "pt": "Acervo e Horários são títulos <h2>",
+        "en": "Collection and Hours are <h2> headings"
+       },
+       "sel": "h2",
+       "conta": 2
+      },
+      {
+       "descricao": {
+        "pt": "Os links ficam num <nav>",
+        "en": "The links sit in a <nav>"
+       },
+       "sel": "nav a",
+       "conta": 2
+      },
+      {
+       "descricao": {
+        "pt": "Nenhum link diz \"Clique aqui\"",
+        "en": "No link says \"Click here\""
+       },
+       "sel": "a",
+       "texto": "clique aqui",
+       "nao": true
+      },
+      {
+       "descricao": {
+        "pt": "Nenhum link diz \"Saiba mais\"",
+        "en": "No link says \"Learn more\""
+       },
+       "sel": "a",
+       "texto": "saiba mais",
+       "nao": true
+      }
+     ],
+     "explicacao": {
+      "pt": "Leitores de tela e buscadores montam um sumário a partir dos títulos: o <h1> é o nome da página e cada <h2> abre uma seção. Quem navega pelos links ouve só o texto deles, fora do contexto, por isso o texto precisa dizer o destino. Deixar a letra grande é trabalho do CSS, não do HTML.",
+      "en": "Screen readers and search engines build an outline from the headings: the <h1> is the page's name and each <h2> opens a section. People who browse by links hear only their text, out of context, so the text has to say where it goes. Making the text big is CSS's job, not HTML's."
+     },
+     "pistas": [
+      {
+       "texto": {
+        "pt": "Tamanho visual e significado não são a mesma coisa. Uma letra grande num <p> continua sendo um parágrafo.",
+        "en": "Visual size and meaning are not the same thing. Big text in a <p> is still a paragraph."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Num cardápio, a mesma ideia:",
+        "en": "On a menu, the same idea:"
+       },
+       "codigo": "<h1>Café da Praça</h1>\n<nav><a href=\"#doces\">Ver os doces</a></nav>\n<h2 id=\"doces\">Doces</h2>"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "cores",
@@ -425,7 +504,84 @@
       "codigo": ".bancos { display: flex; justify-content: space-around; }\n.bancos .favorito { order: -1; }"
      }
     ]
-   }
+   },
+   "missoes": [
+    {
+     "id": "msB",
+     "tipo": "pagina",
+     "titulo": {
+      "pt": "A praça dos encontros",
+      "en": "The meeting square"
+     },
+     "enunciado": {
+      "pt": "Três espaços de convivência da praça precisam ficar alinhados numa linha, com a mesma distância entre eles (24px), centralizados na praça. Quando a praça for estreita, eles devem descer para a linha de baixo em vez de espremer. Antes de testar, preveja: o que acontece com os espaços quando você liga o flex?",
+      "en": "Three gathering spaces in the square need to line up in a row, with the same distance between them (24px), centered in the square. When the square is narrow, they should drop to the next line instead of squeezing. Before testing, predict: what happens to the spaces when you turn on flex?"
+     },
+     "inicial": "<style>\n  .praca { /* organize os três espaços numa linha */ }\n  .espaco { width: 160px; padding: 12px; background: #A3B899; }\n</style>\n<div class=\"praca\">\n  <div class=\"espaco\">Bancos</div>\n  <div class=\"espaco\">Chafariz</div>\n  <div class=\"espaco\">Coreto</div>\n</div>\n",
+     "solucao": "<style>\n  .praca {\n    display: flex;\n    gap: 24px;\n    justify-content: center;\n    flex-wrap: wrap;\n  }\n  .espaco { width: 160px; padding: 12px; background: #A3B899; }\n</style>\n<div class=\"praca\">\n  <div class=\"espaco\">Bancos</div>\n  <div class=\"espaco\">Chafariz</div>\n  <div class=\"espaco\">Coreto</div>\n</div>\n",
+     "checagens": [
+      {
+       "descricao": {
+        "pt": "A praça é flex",
+        "en": "The square is flex"
+       },
+       "sel": ".praca",
+       "css": {
+        "display": "flex"
+       }
+      },
+      {
+       "descricao": {
+        "pt": "24px entre os espaços",
+        "en": "24px between the spaces"
+       },
+       "sel": ".praca",
+       "css": {
+        "column-gap": "24px"
+       }
+      },
+      {
+       "descricao": {
+        "pt": "Os espaços ficam no centro do eixo principal",
+        "en": "The spaces sit in the center of the main axis"
+       },
+       "sel": ".praca",
+       "css": {
+        "justify-content": "center"
+       }
+      },
+      {
+       "descricao": {
+        "pt": "Numa praça estreita, eles quebram linha",
+        "en": "In a narrow square, they wrap"
+       },
+       "sel": ".praca",
+       "css": {
+        "flex-wrap": "wrap"
+       }
+      }
+     ],
+     "explicacao": {
+      "pt": "display: flex põe os filhos lado a lado no eixo principal, que aqui é a linha. gap cria a mesma distância entre eles sem margem sobrando nas pontas, justify-content distribui o espaço livre nesse eixo e flex-wrap deixa os itens descerem quando não cabem, em vez de encolher.",
+      "en": "display: flex places the children side by side on the main axis, which here is the row. gap creates the same distance between them with no leftover margin at the ends, justify-content distributes the free space along that axis, and flex-wrap lets items drop down when they don't fit, instead of shrinking."
+     },
+     "pistas": [
+      {
+       "texto": {
+        "pt": "Qual eixo você precisa controlar? O principal (a linha) é com justify-content; o cruzado é com align-items.",
+        "en": "Which axis do you need to control? The main one (the row) is justify-content; the cross one is align-items."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Numa fileira de barracas, a mesma ideia:",
+        "en": "In a row of stalls, the same idea:"
+       },
+       "codigo": ".feira { display: flex; gap: 10px; justify-content: space-around; }"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "metropole",
@@ -721,7 +877,111 @@
       "codigo": "luz.addEventListener(\"click\", () => {\n  const ligada = luz.getAttribute(\"aria-pressed\") === \"true\";\n  luz.setAttribute(\"aria-pressed\", String(!ligada));\n});"
      }
     ]
-   }
+   },
+   "missoes": [
+    {
+     "id": "msC",
+     "tipo": "interativo",
+     "titulo": {
+      "pt": "O farol que responde",
+      "en": "The lighthouse that answers"
+     },
+     "enunciado": {
+      "pt": "O farol precisa alternar entre ligado e desligado por um controle. Troque o <div> por um <button> (assim ele funciona pelo teclado), faça cada clique alternar a classe \"ligado\" na luz e mantenha aria-pressed em dia, para o rótulo comunicar o estado: \"false\" desligado, \"true\" ligado.",
+      "en": "The lighthouse needs to switch between on and off with a control. Swap the <div> for a <button> (so it works from the keyboard), make each click toggle the \"ligado\" class on the light, and keep aria-pressed up to date so the label tells the state: \"false\" off, \"true\" on."
+     },
+     "inicial": "<style>\n  .farol { width: 60px; height: 60px; border-radius: 50%; background: #555; }\n  .farol.ligado { background: #f4d35e; box-shadow: 0 0 24px #f4d35e; }\n</style>\n<div class=\"farol\" id=\"luz\"></div>\n<!-- Um <div> não recebe foco pelo teclado: use um <button> -->\n<div id=\"controle\">Farol</div>\n<script>\n  const luz = document.getElementById(\"luz\");\n  const controle = document.getElementById(\"controle\");\n  // 1. ouça o clique no controle\n  // 2. alterne a classe \"ligado\" na luz\n  // 3. atualize aria-pressed no controle\n</script>\n",
+     "solucao": "<style>\n  .farol { width: 60px; height: 60px; border-radius: 50%; background: #555; }\n  .farol.ligado { background: #f4d35e; box-shadow: 0 0 24px #f4d35e; }\n</style>\n<div class=\"farol\" id=\"luz\"></div>\n<button id=\"controle\" aria-pressed=\"false\">Farol</button>\n<script>\n  const luz = document.getElementById(\"luz\");\n  const controle = document.getElementById(\"controle\");\n  controle.addEventListener(\"click\", () => {\n    const ligado = luz.classList.toggle(\"ligado\");\n    controle.setAttribute(\"aria-pressed\", String(ligado));\n  });\n</script>\n",
+     "checagens": [
+      {
+       "descricao": {
+        "pt": "O controle é um <button>",
+        "en": "The control is a <button>"
+       },
+       "sel": "button#controle",
+       "conta": 1
+      },
+      {
+       "descricao": {
+        "pt": "Ele começa com aria-pressed=\"false\"",
+        "en": "It starts with aria-pressed=\"false\""
+       },
+       "sel": "#controle",
+       "attr": {
+        "aria-pressed": "false"
+       }
+      }
+     ],
+     "interacoes": [
+      {
+       "descricao": {
+        "pt": "Um clique liga a luz",
+        "en": "One click turns the light on"
+       },
+       "clicar": [
+        "#controle"
+       ],
+       "sel": "#luz",
+       "attr": {
+        "class": "ligado"
+       }
+      },
+      {
+       "descricao": {
+        "pt": "Ligado, o controle diz aria-pressed=\"true\"",
+        "en": "When on, the control says aria-pressed=\"true\""
+       },
+       "sel": "#controle",
+       "attr": {
+        "aria-pressed": "true"
+       }
+      },
+      {
+       "descricao": {
+        "pt": "Outro clique desliga",
+        "en": "Another click turns it off"
+       },
+       "clicar": [
+        "#controle"
+       ],
+       "sel": "#luz",
+       "attr": {
+        "class": "ligado"
+       },
+       "nao": true
+      },
+      {
+       "descricao": {
+        "pt": "Desligado, volta a aria-pressed=\"false\"",
+        "en": "When off, it goes back to aria-pressed=\"false\""
+       },
+       "sel": "#controle",
+       "attr": {
+        "aria-pressed": "false"
+       }
+      }
+     ],
+     "explicacao": {
+      "pt": "O evento (click) dispara uma função; a função muda o estado (a classe ligado) e atualiza o que as pessoas percebem: a cor para quem vê e o aria-pressed para quem usa leitor de tela. Um <button> já recebe foco e responde a Enter e Espaço, coisa que um <div> não faz sozinho. classList.toggle devolve o novo estado, que serve direto para o aria-pressed.",
+      "en": "The event (click) triggers a function; the function changes the state (the ligado class) and updates what people perceive: the colour for those who see it and aria-pressed for screen reader users. A <button> already takes focus and responds to Enter and Space, which a <div> doesn't do on its own. classList.toggle returns the new state, which goes straight into aria-pressed."
+     },
+     "pistas": [
+      {
+       "texto": {
+        "pt": "O que deve mudar quando o evento ocorre? A luz e o aviso do controle mudam juntos.",
+        "en": "What should change when the event happens? The light and the control's state change together."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Com uma campainha, a mesma ideia:",
+        "en": "With a doorbell, the same idea:"
+       },
+       "codigo": "sino.addEventListener(\"click\", () => {\n  const tocando = sino.classList.toggle(\"tocando\");\n  sino.setAttribute(\"aria-pressed\", String(tocando));\n});"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "transformacao",
@@ -882,7 +1142,43 @@
       "codigo": "try {\n  const livros = await buscarLivros();\n  if (livros.length === 0) console.log(\"Nenhum livro.\");\n} catch (e) {\n  console.log(\"Falhou: \" + e.message);\n}"
      }
     ]
-   }
+   },
+   "missoes": [
+    {
+     "id": "msD",
+     "tipo": "js",
+     "titulo": {
+      "pt": "A estação sem notícias",
+      "en": "The station without news"
+     },
+     "enunciado": {
+      "pt": "O painel da estação recebe notícias de uma fonte que pode falhar. Mude painel(turno) para lidar com os estados: se a busca falhar, avise e tente de novo uma vez; se vier uma lista vazia, diga que não há notícias; se vierem notícias, liste cada uma. Saída esperada:\nCarregando manhã...\nFalhou: sem sinal. Tentando de novo...\nCarregando manhã...\n• Balsa das 9h atrasada\n• Feira amanhã na praça\nCarregando madrugada...\nNenhuma notícia por enquanto.",
+      "en": "The station panel gets news from a source that can fail. Change painel(shift) to handle the states: if the fetch fails, say so and try again once; if an empty list arrives, say there is no news; if news arrives, list each item. Expected output:\nCarregando manhã...\nFalhou: sem sinal. Tentando de novo...\nCarregando manhã...\n• Balsa das 9h atrasada\n• Feira amanhã na praça\nCarregando madrugada...\nNenhuma notícia por enquanto."
+     },
+     "inicial": "let tentativas = 0;\nfunction buscarNoticias(turno) {\n  return new Promise((ok, falha) => setTimeout(() => {\n    tentativas++;\n    if (tentativas === 1) falha(new Error(\"sem sinal\"));\n    else if (turno === \"madrugada\") ok([]);\n    else ok([\"Balsa das 9h atrasada\", \"Feira amanhã na praça\"]);\n  }, 5));\n}\nasync function painel(turno) {\n  console.log(\"Carregando \" + turno + \"...\");\n  const noticias = await buscarNoticias(turno);\n  noticias.forEach(n => console.log(\"• \" + n));\n}\nawait painel(\"manhã\");\nawait painel(\"madrugada\");\n",
+     "solucao": "let tentativas = 0;\nfunction buscarNoticias(turno) {\n  return new Promise((ok, falha) => setTimeout(() => {\n    tentativas++;\n    if (tentativas === 1) falha(new Error(\"sem sinal\"));\n    else if (turno === \"madrugada\") ok([]);\n    else ok([\"Balsa das 9h atrasada\", \"Feira amanhã na praça\"]);\n  }, 5));\n}\nasync function painel(turno, jaTentou = false) {\n  console.log(\"Carregando \" + turno + \"...\");\n  try {\n    const noticias = await buscarNoticias(turno);\n    if (noticias.length === 0) {\n      console.log(\"Nenhuma notícia por enquanto.\");\n      return;\n    }\n    noticias.forEach(n => console.log(\"• \" + n));\n  } catch (erro) {\n    if (jaTentou) {\n      console.log(\"Falhou de novo: \" + erro.message + \".\");\n      return;\n    }\n    console.log(\"Falhou: \" + erro.message + \". Tentando de novo...\");\n    await painel(turno, true);\n  }\n}\nawait painel(\"manhã\");\nawait painel(\"madrugada\");\n",
+     "saida": "Carregando manhã...\nFalhou: sem sinal. Tentando de novo...\nCarregando manhã...\n• Balsa das 9h atrasada\n• Feira amanhã na praça\nCarregando madrugada...\nNenhuma notícia por enquanto.",
+     "explicacao": {
+      "pt": "Uma busca tem quatro momentos: carregando, sucesso, vazio e erro. O await espera a resposta; se a promessa falhar, o erro cai no catch, e ali dá para avisar e tentar de novo, com um limite para não insistir para sempre. Uma lista vazia não é erro: a busca deu certo, só não trouxe nada, por isso é tratada com um if.",
+      "en": "A fetch has four moments: loading, success, empty and error. await waits for the answer; if the promise fails, the error lands in catch, where you can say so and try again, with a limit so it doesn't insist forever. An empty list is not an error: the fetch worked, it just brought nothing, so it's handled with an if."
+     },
+     "pistas": [
+      {
+       "texto": {
+        "pt": "Uma resposta vazia é diferente de uma falha. A falha se apanha com try/catch; a vazia, com um if no tamanho da lista.",
+        "en": "An empty answer is different from a failure. The failure is caught with try/catch; the empty one, with an if on the list's length."
+       }
+      },
+      {
+       "texto": {
+        "pt": "Com a previsão do tempo, a mesma ideia:",
+        "en": "With the weather forecast, the same idea:"
+       },
+       "codigo": "try {\n  const dias = await buscarPrevisao();\n  if (dias.length === 0) console.log(\"Sem previsão.\");\n} catch (e) {\n  console.log(\"Falhou: \" + e.message);\n}"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "criacao",

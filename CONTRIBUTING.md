@@ -34,6 +34,8 @@ Desafios:
 - `"tipo": "js"`: a pessoa escreve JavaScript; `saida` é o console esperado.
 - `"tipo": "interativo"` (por enquanto só em transferências): a página roda num `iframe` com scripts. Além das `checagens`, tem `interacoes`: metas conferidas em ordem, na mesma página, cada uma com `descricao`, `sel`, `clicar` opcional (lista de seletores clicados antes de conferir) e `attr` ou `texto`; `"nao": true` inverte.
 
+Missões: um mundo pode ter `missoes` em `cidade.json`, as missões exemplares do GDD. Têm os campos de um desafio, duas `pistas` e uma `explicacao` (`{pt, en}`) de por que a solução funciona, mostrada quando a pessoa conclui. A solução comentada aparece depois de tentar. A missão abre quando as lições do mundo terminam, e a transferência só abre depois dela.
+
 Transferências: cada mundo de 1 a 9 tem em `cidade.json` uma `transferencia`, o desafio que dá o selo. Ela tem os mesmos campos de um desafio e duas `pistas` próprias (`texto` e `codigo` opcional): a primeira lembra o conceito, a segunda mostra um exemplo parecido em outro contexto. O jogo não mostra a solução da transferência; ela existe só para os testes. No mundo 10, a transferência é o projeto final.
 
 Regras importantes:
