@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<h1>Desafios de página: a solução cumpre todas as metas e o código inicial, não</h1>
+<h1>Desafios de página, missões e transferências: a solução cumpre todas as metas e o código inicial, não</h1>
 <p>Abra esta página por um servidor local (por exemplo <code>python -m http.server</code> na raiz) e acesse <code>/testes/desafios.html</code>.</p>
 <p id="resumo">Rodando…</p>
 <table><thead><tr><th>Desafio</th><th>Solução</th><th>Inicial</th><th>Resultado</th></tr></thead><tbody id="linhas"></tbody></table>
@@ -37,16 +37,18 @@
     await new Promise(r => setTimeout(r, 60));
     const r = d.checagens.map(m => conferirMeta(host.shadowRoot, m, codigo));
     host.remove();
-    return r;
+    return d.interacoes ? r.concat(await testarInterativo(d, codigo)) : r;
   };
   const lista = [];
   for (const m of mundos) {
     for (const b of m.bairros) lista.push((await pega(`conteudo/${b}`)).desafio);
+    lista.push(...(m.missoes || []));
+    if (m.transferencia) lista.push(m.transferencia);
     if (m.projeto) for (const tema of m.projeto.temas) lista.push(Object.assign({}, m.projeto, { id: m.projeto.id + ' (' + tema.id + ')', inicial: tema.inicial.pt }));
   }
   {
     for (const d of lista) {
-      if (!d || (d.tipo !== 'pagina' && d.tipo !== 'projeto')) continue;
+      if (!d || !['pagina', 'projeto', 'interativo'].includes(d.tipo)) continue;
       if (typeof d.solucao === 'object') d.solucao = d.solucao.pt;
       total++;
       const s = await conferir(d, d.solucao), i = await conferir(d, d.inicial);

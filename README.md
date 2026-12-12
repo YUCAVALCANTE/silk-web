@@ -23,7 +23,7 @@ Quatro guias acompanham você: **Silk**, a aranha tecelã; **Milo**, o besouro c
 | 09 | Redes | JSON e dados, código assíncrono e fetch, gráficos em SVG |
 | 10 | Criação | ler um relatório HTML e o JS dele, ferramentas do navegador, imprimir e proteger, e o **projeto final** |
 
-São 10 mundos, 35 bairros, 70 lições, 350 exercícios e 35 desafios. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
+São 10 mundos, 35 bairros, 70 lições, 350 exercícios, 35 desafios, 4 missões e 9 transferências. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
 
 ## Como se joga
 
@@ -31,7 +31,8 @@ São 10 mundos, 35 bairros, 70 lições, 350 exercícios e 35 desafios. No proje
 - **Pistas em 3 níveis**: lembrar o objetivo, rever o conceito, um empurrãozinho (tirar opções, mostrar o começo da resposta). Nos desafios, depois de tentar, dá para ver a solução comentada e testar de novo.
 - **Observar, prever, construir, testar, refletir**: antes de ver a prévia de um exemplo, você pensa no que vai aparecer.
 - **Desafios** com cena isométrica: cada meta cumprida ergue um bloco. Desafios de página são conferidos na hora (seletor, texto, CSS calculado); desafios de JavaScript rodam de verdade num Web Worker.
-- **Selos de competência**: ganhos ao concluir os desafios de um mundo sem abrir a solução. Cada selo libera uma decoração para a cidade, que você liga ou desliga na coleção.
+- **Missões**: quatro missões guiadas da cidade (a biblioteca que todos entendem, a praça dos encontros, o farol que responde e a estação sem notícias), nos mundos 1, 4, 7 e 9. Você escreve uma previsão antes de testar e, no fim, lê por que a solução funciona.
+- **Selos de competência**: ganhos na **transferência** de cada mundo, um desafio que pede o mesmo conceito numa situação nova, sem solução pronta (pistas valem: o conceito e um exemplo parecido). No mundo Criação, a transferência é o projeto final. Selos já ganhos nunca expiram. Cada selo libera uma decoração para a cidade, que você liga ou desliga na coleção.
 - **XP**: 10 por missão, 5 por revisão, 30 por selo. Sem bônus de velocidade. O que libera o próximo mundo são os objetivos essenciais, não o XP.
 - **Revisar** (revisão espaçada, com as perguntas que mais confundiram primeiro), **reforçar um mundo**, **diagnóstico** opcional para pular o que já sabe, **caderno de conceitos** e **oficina livre** (HTML, CSS e JS, sem conferência) sempre à mão.
 - Ritmo de estudo opcional: dias estudados na semana, sem "perder a sequência".
@@ -54,7 +55,8 @@ conteudo/
 testes/
   verificar_conteudo.py   estrutura, traduções, ids, mundos, projeto, lista offline
   verificar_js.mjs        roda o JavaScript de cada exercício e desafio
-  desafios.html           confere no navegador as metas dos desafios de página e do projeto final
+  desafios.html           confere no navegador as metas dos desafios de página, das transferências e do projeto final
+  acessibilidade.mjs      auditoria automática (axe-core, WCAG 2.2 AA) no computador e no celular
 supabase/esquema.sql    banco: progresso_web, apagar conta, métricas anônimas
 ```
 
@@ -76,6 +78,8 @@ node testes/verificar_js.mjs          # roda cada "o que aparece no console?", c
 ```
 
 Para os desafios de página, abra http://localhost:8000/testes/desafios.html: ele desenha a solução e o código inicial de cada desafio (e do projeto final, nos 4 lugares) e confere que a solução cumpre todas as metas e o código inicial não.
+
+Para a acessibilidade, com o servidor local no ar: `npm i --no-save playwright axe-core` e `node testes/acessibilidade.mjs http://localhost:8000/`. O resultado da última auditoria, o que foi corrigido e o que ainda falta estão em [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
 
 ## Banco de dados (Supabase)
 
@@ -107,8 +111,8 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Learn to weave the web.** A free, open source game to learn HTML, CSS and JavaScript from scratch, in Portuguese and English. The city of Loom lost its threads: every line of code you write weaves one back and raises a building. The goal is practical: being able to open, read and understand an HTML report (like the ones pandas, Jupyter, Plotly or Excel produce) and to build your own pages.
 
-- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 70 lessons, 35 challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
-- No lives, no timers, no ranking. Three-level hints, predict-then-check previews, competence seals earned without opening the solution, cosmetic decorations, optional diagnostic, review mode, concept notebook and a free workshop.
+- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 70 lessons, 35 challenges, 4 guided missions, 9 transfer challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
+- No lives, no timers, no ranking. Three-level hints, predict-then-check previews, competence seals earned in each world’s transfer challenge (same concept, new situation, no ready-made solution), cosmetic decorations, optional diagnostic, review mode, concept notebook and a free workshop.
 - Page challenges checked against goals, JavaScript challenges running in a Web Worker, final project and workshop in a sandboxed iframe.
 - Content lives in `conteudo/cidade.json` (the worlds) and `conteudo/{html,js}/` (one district per JSON file, `{ "pt": ..., "en": ... }` texts). `testes/verificar_js.mjs` runs every JavaScript answer.
 - Code is MIT; lesson content is CC BY 4.0. See [CONTRIBUTING.md](CONTRIBUTING.md).

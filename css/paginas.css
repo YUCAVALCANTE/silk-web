@@ -20,3 +20,4 @@ code{background:var(--panel);padding:1px 5px;border-radius:4px}
 
 h1,h2{font-family:Nunito,system-ui,sans-serif;font-weight:800}
 header a:first-child{font-weight:700;text-decoration:none}
+header a{display:inline-flex;align-items:center;min-height:24px}

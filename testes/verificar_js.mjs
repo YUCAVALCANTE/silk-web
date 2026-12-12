@@ -1,7 +1,7 @@
 // Roda de verdade o JavaScript do Silk.web e confere as respostas:
 //  - perguntas "O que aparece no console?" (escolha e digitar) com código;
 //  - lacunas que têm "saida" (preenche as lacunas e roda);
-//  - desafios js: a solução tem de dar a saída esperada e o código inicial, não.
+//  - desafios e transferências js: a solução tem de dar a saída esperada e o código inicial, não.
 // Usa o mesmo js/js-worker.js do jogo, para a formatação do console ser idêntica.
 // Uso: node testes/verificar_js.mjs
 import { readFileSync, readdirSync } from 'node:fs';
@@ -62,6 +62,15 @@ for (const arq of bairros) {
     const i = await rodar(d.inicial);
     if (i.ok && norm(i.out) === norm(d.saida)) falha(d.id, 'o código inicial já resolve o desafio');
   }
+}
+// Missões exemplares e transferências de JavaScript (o desafio do selo de cada mundo).
+for (const d of cidade.mundos.flatMap(m => [...(m.missoes || []), m.transferencia])) {
+  if (!d || d.tipo !== 'js') continue;
+  total++;
+  const s = await rodar(d.solucao);
+  if (!s.ok || norm(s.out) !== norm(d.saida)) falha(d.id, `solução: esperado ${JSON.stringify(d.saida)}, saiu ${JSON.stringify(s.out)}`);
+  const i = await rodar(d.inicial);
+  if (i.ok && norm(i.out) === norm(d.saida)) falha(d.id, 'o código inicial já resolve o desafio');
 }
 console.log(`${total} trechos de JavaScript rodados, ${problemas} problemas`);
 process.exit(problemas ? 1 : 0);
