@@ -282,6 +282,148 @@
      }
     }
    ]
+  },
+  {
+   "id": "j14c",
+   "titulo": {
+    "pt": "Delegação e valores dos campos",
+    "en": "Delegation and field values"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Um evento SOBE: o clique num botão dentro de uma lista também chega na lista, depois no body. Isso se chama propagação (bubbling).",
+      "en": "An event BUBBLES UP: a click on a button inside a list also reaches the list, then the body. That’s called propagation (bubbling)."
+     },
+     "codigo": "lista.addEventListener(\"click\", () => console.log(\"lista\"));\nbotao.addEventListener(\"click\", () => console.log(\"botão\"));\n// clicar no botão: botão, depois lista"
+    },
+    {
+     "titulo": {
+      "pt": "Um ouvinte para todos",
+      "en": "One listener for all"
+     },
+     "texto": {
+      "pt": "Em vez de pôr um ouvinte em cada botão, ponha UM no pai e descubra quem foi clicado com e.target.closest(seletor). Funciona até para itens criados depois. Isso se chama DELEGAÇÃO.",
+      "en": "Instead of putting a listener on every button, put ONE on the parent and find out who was clicked with e.target.closest(selector). It even works for items created later. That’s called DELEGATION."
+     },
+     "codigo": "lista.addEventListener(\"click\", e => {\n  const btn = e.target.closest(\"button.apagar\");\n  if (!btn) return;\n  btn.closest(\"li\").remove();\n});"
+    },
+    {
+     "titulo": {
+      "pt": "A pegadinha do value",
+      "en": "The value gotcha"
+     },
+     "texto": {
+      "pt": "O value de um campo é sempre TEXTO, mesmo num input type=\"number\". Converta com Number() antes de fazer conta, senão o + junta textos.",
+      "en": "A field’s value is always TEXT, even in an input type=\"number\". Convert it with Number() before doing math, or + will join strings."
+     },
+     "codigo": "// campo.value é \"5\"\nconsole.log(\"5\" + 1);          // 51\nconsole.log(Number(\"5\") + 1);  // 6"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j14c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O botão está dentro de um li, dentro da ul. Os dois têm ouvinte de click. Clicando no botão, qual roda primeiro?",
+      "en": "The button is inside an li, inside the ul. Both have a click listener. Clicking the button, which runs first?"
+     },
+     "opcoes": [
+      {
+       "pt": "O do botão, depois o da ul",
+       "en": "The button’s, then the ul’s"
+      },
+      {
+       "pt": "O da ul, depois o do botão",
+       "en": "The ul’s, then the button’s"
+      },
+      {
+       "pt": "Só o do botão",
+       "en": "Only the button’s"
+      },
+      {
+       "pt": "Só o da ul",
+       "en": "Only the ul’s"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O evento nasce no botão e sobe até os pais.",
+      "en": "The event starts at the button and bubbles up to the parents."
+     }
+    },
+    {
+     "id": "j14c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Numa lista que ganha itens novos o tempo todo, o jeito mais simples de tratar os cliques é:",
+      "en": "In a list that keeps getting new items, the simplest way to handle clicks is:"
+     },
+     "opcoes": [
+      {
+       "pt": "Um ouvinte na lista, usando e.target.closest",
+       "en": "One listener on the list, using e.target.closest"
+      },
+      {
+       "pt": "Um ouvinte em cada item, criado uma vez no começo",
+       "en": "One listener on each item, created once at the start"
+      },
+      {
+       "pt": "Um setInterval conferindo cliques",
+       "en": "A setInterval checking for clicks"
+      },
+      {
+       "pt": "onclick no body com innerHTML",
+       "en": "onclick on the body with innerHTML"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A delegação pega também os itens criados depois.",
+      "en": "Delegation also catches items created later."
+     }
+    },
+    {
+     "id": "j14c.3",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const valor = \"5\";\nconsole.log(valor + 1);",
+     "resposta": "51",
+     "explicacao": {
+      "pt": "Texto + número junta os dois como texto.",
+      "en": "String + number joins them as text."
+     }
+    },
+    {
+     "id": "j14c.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const qtd = \"5\", preco = \"2\";\nconsole.log(Number(qtd) * Number(preco) + 1);",
+     "resposta": "11",
+     "explicacao": {
+      "pt": "Convertidos, viram 5 × 2 + 1.",
+      "en": "Once converted, it’s 5 × 2 + 1."
+     }
+    },
+    {
+     "id": "j14c.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "tabela.addEventListener(\"click\", e => {\n  const linha = e.target.___(\"tr\");\n  if (!linha) ___;\n  linha.classList.toggle(\"marcada\");\n});",
+     "lacunas": [
+      "closest",
+      "return"
+     ],
+     "extras": [
+      "querySelector",
+      "break"
+     ],
+     "explicacao": {
+      "pt": "closest sobe até achar a linha; return sai se o clique foi fora.",
+      "en": "closest climbs up to find the row; return exits if the click was outside."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

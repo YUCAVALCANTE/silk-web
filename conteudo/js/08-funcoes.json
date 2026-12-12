@@ -212,6 +212,117 @@
      "saida": "25"
     }
    ]
+  },
+  {
+   "id": "j8c",
+   "titulo": {
+    "pt": "Funções que recebem funções",
+    "en": "Functions that take functions"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Em JavaScript, uma função é um VALOR, como um número ou um texto. Dá para guardar numa variável, pôr numa lista e passar para outra função.",
+      "en": "In JavaScript, a function is a VALUE, like a number or a string. You can store it in a variable, put it in a list and pass it to another function."
+     },
+     "codigo": "const dobro = n => n * 2;\nconst f = dobro;        // sem (): é a função, não o resultado\nconsole.log(f(5));      // 10"
+    },
+    {
+     "titulo": {
+      "pt": "Callback",
+      "en": "Callback"
+     },
+     "texto": {
+      "pt": "Uma função passada para outra se chama CALLBACK: quem recebe decide QUANDO chamar. É assim que map, filter e addEventListener funcionam.",
+      "en": "A function passed to another one is called a CALLBACK: the receiver decides WHEN to call it. That’s how map, filter and addEventListener work."
+     },
+     "codigo": "function duasVezes(acao) {\n  acao();\n  acao();\n}\nduasVezes(() => console.log(\"fio!\"));"
+    },
+    {
+     "titulo": {
+      "pt": "Função que fabrica função",
+      "en": "A function that makes functions"
+     },
+     "texto": {
+      "pt": "Uma função também pode DEVOLVER outra função. A função de dentro lembra das variáveis de onde nasceu, mesmo depois que a de fora terminou. Isso se chama CLOSURE.",
+      "en": "A function can also RETURN another function. The inner function remembers the variables where it was born, even after the outer one has finished. That’s called a CLOSURE."
+     },
+     "codigo": "function multiplicador(x) {\n  return n => n * x;\n}\nconst triplo = multiplicador(3);\nconsole.log(triplo(4));   // 12"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j8c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const soma = (a, b) => a + b;\nconst conta = soma;\nconsole.log(conta(2, 3));",
+     "resposta": "5",
+     "explicacao": {
+      "pt": "conta guarda a mesma função que soma.",
+      "en": "conta holds the same function as soma."
+     }
+    },
+    {
+     "id": "j8c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function aplicar(f, valor) {\n  return f(valor);\n}\nconsole.log(aplicar(n => n + 10, 5));",
+     "resposta": "15",
+     "explicacao": {
+      "pt": "aplicar chama o callback com 5.",
+      "en": "aplicar calls the callback with 5."
+     }
+    },
+    {
+     "id": "j8c.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Qual linha passa a função ao botão, sem chamá-la na hora?",
+      "en": "Which line passes the function to the button without calling it right away?"
+     },
+     "opcoes": [
+      "botao.addEventListener(\"click\", salvar)",
+      "botao.addEventListener(\"click\", salvar())",
+      "botao.addEventListener(\"click\", \"salvar\")",
+      "botao.addEventListener(salvar, \"click\")"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Sem parênteses é a função; com parênteses, é o resultado dela.",
+      "en": "Without parentheses it’s the function; with them, it’s its result."
+     }
+    },
+    {
+     "id": "j8c.4",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "function contador() {\n  let n = 0;\n  return () => {\n    n++;\n    return n;\n  };\n}\nconst proximo = contador();\nproximo();\nproximo();\nconsole.log(proximo());",
+     "resposta": "3",
+     "explicacao": {
+      "pt": "A função de dentro lembra do n e soma a cada chamada.",
+      "en": "The inner function remembers n and adds to it on each call."
+     }
+    },
+    {
+     "id": "j8c.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "function somador(x) {\n  ___ n => n + x;\n}\nconst mais5 = somador(5);\nconsole.log(mais5(___));",
+     "lacunas": [
+      "return",
+      "1"
+     ],
+     "extras": [
+      "function",
+      "5"
+     ],
+     "saida": "6",
+     "explicacao": {
+      "pt": "somador devolve uma função; mais5(1) dá 6.",
+      "en": "somador returns a function; mais5(1) gives 6."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

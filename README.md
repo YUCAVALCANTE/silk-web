@@ -23,7 +23,7 @@ Quatro guias acompanham você: **Silk**, a aranha tecelã; **Milo**, o besouro c
 | 09 | Redes | JSON e dados, código assíncrono e fetch, gráficos em SVG |
 | 10 | Criação | ler um relatório HTML e o JS dele, ferramentas do navegador, imprimir e proteger, e o **projeto final** |
 
-São 10 mundos, 35 bairros, 70 lições, 350 exercícios, 35 desafios, 4 missões e 9 transferências. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
+São 10 mundos, 35 bairros, 76 lições, 380 exercícios, 35 desafios, 4 missões e 9 transferências. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
 
 ## Como se joga
 
@@ -57,6 +57,7 @@ testes/
   verificar_js.mjs        roda o JavaScript de cada exercício e desafio
   desafios.html           confere no navegador as metas dos desafios de página, das transferências e do projeto final
   acessibilidade.mjs      auditoria automática (axe-core, WCAG 2.2 AA) no computador e no celular
+  desafios-ci.mjs         roda desafios.html no Chromium e falha se algum desafio não passar
 supabase/esquema.sql    banco: progresso_web, apagar conta, métricas anônimas
 ```
 
@@ -79,7 +80,7 @@ node testes/verificar_js.mjs          # roda cada "o que aparece no console?", c
 
 Para os desafios de página, abra http://localhost:8000/testes/desafios.html: ele desenha a solução e o código inicial de cada desafio (e do projeto final, nos 4 lugares) e confere que a solução cumpre todas as metas e o código inicial não.
 
-Para a acessibilidade, com o servidor local no ar: `npm i --no-save playwright axe-core` e `node testes/acessibilidade.mjs http://localhost:8000/`. O resultado da última auditoria, o que foi corrigido e o que ainda falta estão em [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
+Para a acessibilidade, com o servidor local no ar: `npm i --no-save playwright axe-core` e `node testes/acessibilidade.mjs http://localhost:8000/`. Os dois testes de navegador (desafios de página e acessibilidade) também rodam sozinhos no GitHub a cada envio, no job "navegador" de `.github/workflows/testes.yml`. O resultado da última auditoria, o que foi corrigido e o que ainda falta estão em [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
 
 ## Banco de dados (Supabase)
 
@@ -113,7 +114,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Learn to weave the web.** A free, open source game to learn HTML, CSS and JavaScript from scratch, in Portuguese and English. The city of Loom lost its threads: every line of code you write weaves one back and raises a building. The goal is practical: being able to open, read and understand an HTML report (like the ones pandas, Jupyter, Plotly or Excel produce) and to build your own pages.
 
-- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 70 lessons, 35 challenges, 4 guided missions, 9 transfer challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
+- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 76 lessons, 380 exercises, 35 challenges, 4 guided missions, 9 transfer challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
 - No lives, no timers, no ranking. Three-level hints, predict-then-check previews, competence seals earned in each world’s transfer challenge (same concept, new situation, no ready-made solution), cosmetic decorations, optional diagnostic, review mode, concept notebook and a free workshop.
 - Page challenges checked against goals, JavaScript challenges running in a Web Worker, final project and workshop in a sandboxed iframe.
 - Content lives in `conteudo/cidade.json` (the worlds) and `conteudo/{html,js}/` (one district per JSON file, `{ "pt": ..., "en": ... }` texts). `testes/verificar_js.mjs` runs every JavaScript answer.

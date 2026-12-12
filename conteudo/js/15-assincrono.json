@@ -245,6 +245,135 @@
      }
     }
    ]
+  },
+  {
+   "id": "j15c",
+   "titulo": {
+    "pt": "Várias esperas ao mesmo tempo",
+    "en": "Several waits at once"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Dois await seguidos esperam UM DEPOIS DO OUTRO. Se as buscas não dependem uma da outra, Promise.all espera TODAS ao mesmo tempo e devolve os resultados na mesma ordem.",
+      "en": "Two awaits in a row wait ONE AFTER THE OTHER. If the fetches don’t depend on each other, Promise.all waits for ALL of them at once and returns the results in the same order."
+     },
+     "codigo": "const [vendas, metas] = await Promise.all([\n  buscar(\"vendas.json\"),\n  buscar(\"metas.json\"),\n]);"
+    },
+    {
+     "titulo": {
+      "pt": "async devolve promessa",
+      "en": "async returns a promise"
+     },
+     "texto": {
+      "pt": "Uma função async SEMPRE devolve uma promessa, mesmo que você dê return num número. Quem chama precisa de await (ou then) para ter o valor.",
+      "en": "An async function ALWAYS returns a promise, even if you return a number. The caller needs await (or then) to get the value."
+     },
+     "codigo": "async function total() {\n  return 42;\n}\nconsole.log(await total());   // 42"
+    },
+    {
+     "titulo": {
+      "pt": "Quem roda primeiro",
+      "en": "Who runs first"
+     },
+     "texto": {
+      "pt": "A ordem do console conta a história: primeiro roda todo o código síncrono, depois as promessas resolvidas (then, await) e só então os setTimeout.",
+      "en": "The console order tells the story: first all the synchronous code runs, then resolved promises (then, await), and only then the setTimeouts."
+     },
+     "codigo": "setTimeout(() => console.log(\"3\"), 0);\nPromise.resolve().then(() => console.log(\"2\"));\nconsole.log(\"1\");"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "j15c.1",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "const espera = (ms, v) => new Promise(ok => setTimeout(() => ok(v), ms));\nconst r = await Promise.all([espera(20, \"a\"), espera(5, \"b\")]);\nconsole.log(r.join(\",\"));",
+     "resposta": "a,b",
+     "explicacao": {
+      "pt": "Promise.all devolve na ordem da lista, não na ordem em que terminaram.",
+      "en": "Promise.all returns in list order, not in the order they finished."
+     }
+    },
+    {
+     "id": "j15c.2",
+     "tipo": "digitar",
+     "pergunta": "typ",
+     "codigo": "async function dobro(n) {\n  return n * 2;\n}\nconsole.log(await dobro(21));",
+     "resposta": "42",
+     "explicacao": {
+      "pt": "await tira o valor da promessa.",
+      "en": "await takes the value out of the promise."
+     }
+    },
+    {
+     "id": "j15c.3",
+     "tipo": "escolha",
+     "pergunta": "out",
+     "codigo": "setTimeout(() => console.log(\"3\"), 0);\nPromise.resolve().then(() => console.log(\"2\"));\nconsole.log(\"1\");",
+     "opcoes": [
+      "1\n2\n3",
+      "3\n2\n1",
+      "2\n1\n3",
+      "1\n3\n2"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Síncrono, depois promessa, depois setTimeout.",
+      "en": "Synchronous, then promise, then setTimeout."
+     }
+    },
+    {
+     "id": "j15c.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O que console.log(dobro(21)) mostra, sem await, se dobro é async?",
+      "en": "What does console.log(dobro(21)) show, without await, if dobro is async?"
+     },
+     "opcoes": [
+      {
+       "pt": "Uma Promise, não o número",
+       "en": "A Promise, not the number"
+      },
+      {
+       "pt": "42",
+       "en": "42"
+      },
+      {
+       "pt": "21",
+       "en": "21"
+      },
+      {
+       "pt": "Um erro",
+       "en": "An error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Sem await, você recebe a promessa ainda sem abrir.",
+      "en": "Without await, you get the promise, still unopened."
+     }
+    },
+    {
+     "id": "j15c.5",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "const espera = (ms, v) => new Promise(ok => setTimeout(() => ok(v), ms));\nconst [a, b] = ___ Promise.___([espera(5, 2), espera(5, 3)]);\nconsole.log(a * b);",
+     "lacunas": [
+      "await",
+      "all"
+     ],
+     "extras": [
+      "async",
+      "then"
+     ],
+     "saida": "6",
+     "explicacao": {
+      "pt": "Espera as duas ao mesmo tempo e multiplica.",
+      "en": "Waits for both at once and multiplies."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

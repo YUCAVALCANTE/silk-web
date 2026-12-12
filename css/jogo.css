@@ -49,7 +49,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;color:var(--lav);display:inline-flex;align-items:center;gap:6px}
 .link:disabled{color:var(--mute);text-decoration:none;opacity:.7}
 .link svg{width:18px;height:18px}
-.entrar{font-size:15px}
+.entrar{font-size:15px;min-height:24px;padding:0 2px}
 .ava{width:36px;height:36px;border-radius:50%;border:2px solid #fff}
 
 /* Botões */
@@ -124,7 +124,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .mundo>summary::after{content:"";width:12px;height:12px;flex:none;border-right:3px solid var(--mute);border-bottom:3px solid var(--mute);transform:rotate(45deg);margin:0 4px 6px 0;transition:transform .2s}
 .mundo[open]>summary::after{transform:rotate(-135deg);margin:6px 4px 0 0}
 .num{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--m);color:var(--ink);font:800 18px var(--marca)}
-.mundo:nth-of-type(10) .num{color:#fff}
+.mundo:nth-of-type(10) .num,.pills li:nth-child(10) .num{color:#fff}
 .tit{flex:1;min-width:0;display:grid;gap:3px}
 .tit b{font:800 21px var(--marca)}
 .tit small{font-size:15px;color:var(--mute)}

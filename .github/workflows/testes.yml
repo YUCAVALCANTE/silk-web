@@ -2,7 +2,8 @@ name: Testes
 
 # Roda a cada envio e a cada pull request: confere a estrutura do conteúdo dos 10 mundos de Loom e
 # roda de verdade o JavaScript de cada exercício e desafio, para nenhuma resposta errada ir ao ar.
-# (Os desafios de página são conferidos no navegador, em testes/desafios.html.)
+# Um segundo job abre o jogo no navegador: confere os desafios de página (testes/desafios.html) e roda a
+# auditoria de acessibilidade (axe-core, reflow e alvos de toque) no computador e no celular.
 on:
   push:
   pull_request:
@@ -27,3 +28,23 @@ jobs:
         run: python testes/verificar_conteudo.py
       - name: Respostas de JavaScript conferidas rodando o código
         run: node testes/verificar_js.mjs
+
+  navegador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Playwright e axe-core
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Servir o jogo
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
+      - name: Desafios de página
+        run: node testes/desafios-ci.mjs http://localhost:8000/
+      - name: Acessibilidade
+        run: node testes/acessibilidade.mjs http://localhost:8000/

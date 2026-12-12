@@ -14,5 +14,5 @@ jobs:
       - name: Abrir o jogo e o conteúdo
         run: |
           set -e
-          curl -sf -o /dev/null https://yucavalcante.com/silk-web/
-          curl -sf https://yucavalcante.com/silk-web/conteudo/cidade.json | jq -e '.mundos | length == 10'
+          curl -sf --retry 3 --retry-all-errors --retry-delay 15 -o /dev/null https://yucavalcante.com/silk-web/
+          curl -sf --retry 3 --retry-all-errors --retry-delay 15 https://yucavalcante.com/silk-web/conteudo/cidade.json | jq -e '.mundos | length == 10'
