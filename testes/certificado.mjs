@@ -101,6 +101,7 @@ async function abrir({ sessao, minimo = 76 }) {
   ok(await page.locator('.cert-qr svg path').count() > 0, 'o QR code aparece na janela');
   ok((await page.locator('.cert-ok a').getAttribute('href')).endsWith('/code-fauna/validar/?c=CF-SWB-7K3M-Q9TX'), 'link para o validador');
   if (process.env.SALVAR) { await arquivo.saveAs(process.env.SALVAR + '/certificado.png'); await page.locator('.mbox').screenshot({ path: process.env.SALVAR + '/janela.png' }); }
+  ok((await page.evaluate(() => window.CodeFaunaCertificado.cargaHoraria('web'))) === 19, 'carga horária do curso vem do ajudante (19 horas)');
   const png = readFileSync(await arquivo.path());
   ok(png.length > 50000, `PNG do certificado gerado (${Math.round(png.length / 1024)} KB)`);
   await page.addScriptTag({ content: axe });
