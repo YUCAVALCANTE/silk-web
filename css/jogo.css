@@ -107,7 +107,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .mundo>summary::after{content:"";width:12px;height:12px;flex:none;border-right:3px solid var(--mute);border-bottom:3px solid var(--mute);transform:rotate(45deg);margin:0 4px 6px 0;transition:transform .2s}
 .mundo[open]>summary::after{transform:rotate(-135deg);margin:6px 4px 0 0}
 .num{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--m);color:var(--ink);font:800 18px var(--marca)}
-.mundo:nth-child(10) .num{color:#fff}
+.mundo:nth-of-type(10) .num{color:#fff}
 .tit{flex:1;min-width:0;display:grid;gap:3px}
 .tit b{font:800 21px var(--marca)}
 .tit small{font-size:15px;color:var(--mute)}
@@ -139,6 +139,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .foot{padding:26px 0 10px;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 .foot2{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 40px;font-size:15px;color:var(--mute)}
 .foot2 a,.foot2 .link{color:var(--mute)}
+.foot .link,.foot2 a,.foot2 .link{display:inline-flex;align-items:center;min-height:24px}
 .cabeca{padding:18px 0 10px}
 
 /* Boas-vindas */
@@ -159,7 +160,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .cad-licao h3{font-size:18px;margin:14px 0 6px}
 .colecao{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .colecao li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:8px 12px;border-radius:14px;background:var(--lav4)}
-.colecao li.trava{opacity:.65}
+.colecao li.trava svg{opacity:.5}
 .colecao svg{width:48px;height:56px}
 .colecao small{display:block;color:var(--mute);font-size:14px}
 
@@ -169,7 +170,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .mbar .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
 .xbtn{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
 .mbar :focus-visible{outline-color:#fff}
-.trilha{font:800 18px var(--marca);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilha{margin:0;font:800 18px var(--marca);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trilha span{opacity:.6;margin:0 4px}
 .pos{font-weight:700;font-size:15px;opacity:.92;white-space:nowrap}
 .track{height:6px;background:var(--lav3)}

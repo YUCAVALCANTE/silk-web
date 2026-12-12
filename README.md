@@ -56,6 +56,7 @@ testes/
   verificar_conteudo.py   estrutura, traduções, ids, mundos, projeto, lista offline
   verificar_js.mjs        roda o JavaScript de cada exercício e desafio
   desafios.html           confere no navegador as metas dos desafios de página, das transferências e do projeto final
+  acessibilidade.mjs      auditoria automática (axe-core, WCAG 2.2 AA) no computador e no celular
 supabase/esquema.sql    banco: progresso_web, apagar conta, métricas anônimas
 ```
 
@@ -77,6 +78,8 @@ node testes/verificar_js.mjs          # roda cada "o que aparece no console?", c
 ```
 
 Para os desafios de página, abra http://localhost:8000/testes/desafios.html: ele desenha a solução e o código inicial de cada desafio (e do projeto final, nos 4 lugares) e confere que a solução cumpre todas as metas e o código inicial não.
+
+Para a acessibilidade, com o servidor local no ar: `npm i --no-save playwright axe-core` e `node testes/acessibilidade.mjs http://localhost:8000/`. O resultado da última auditoria, o que foi corrigido e o que ainda falta estão em [ACESSIBILIDADE.md](ACESSIBILIDADE.md).
 
 ## Banco de dados (Supabase)
 
