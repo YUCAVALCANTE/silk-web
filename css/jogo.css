@@ -336,3 +336,11 @@ html.calmo *{animation:none!important;transition:none!important}
   .itens{grid-template-columns:1fr}
   .pos{display:none}
 }
+/* Texto do index.html para quem ainda não carregou o jogo (e para buscadores); o jogo troca este bloco ao carregar. */
+.estatico{padding:32px 0 48px;max-width:760px}
+.estatico h1{font:800 clamp(28px,5vw,40px)/1.15 var(--marca);margin:0 0 6px}
+.estatico .lema{color:var(--lav);font-weight:700;margin:0 0 18px}
+.estatico h2{font:800 22px/1.2 var(--marca);margin:28px 0 10px}
+.estatico-mundos{padding-left:0;list-style:none;display:grid;gap:10px}
+.estatico-mundos h3{font:800 17px/1.3 var(--marca);margin:0}
+.estatico-mundos p{margin:2px 0 0;color:var(--mute);font-size:16px}
