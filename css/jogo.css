@@ -351,3 +351,5 @@ html.calmo *{animation:none!important;transition:none!important}
 .cert-ok small{display:block;color:var(--ink2,#5A5168)}
 .cert-cod{display:block;font:700 18px var(--mono);letter-spacing:.04em;margin:2px 0 6px;word-break:break-all}
 .cert-msg:empty{display:none}
+/* Telas de 320 px (auditoria de 13/12/2026): o aviso de volta empilha a Silk em cima do balão, sem rolagem lateral. */
+@media(max-width:380px){.painel .fala.volta{flex-direction:column}.painel .fala.volta .balao{width:100%}}
