@@ -56,7 +56,7 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
   await ir(null, fechar, () => p.click('[data-act=caderno]')); await auditar(p, 'caderno de conceitos');
   await ir(null, () => p.click('[data-act=fecha-caderno]'), () => p.click('[data-act=colecao]')); await auditar(p, 'coleção');
   await ir('#cod', () => p.keyboard.press('Escape'), () => p.click('[data-act=oficina]')); await auditar(p, 'oficina livre');
-  for (const pg of ['privacidade.html', 'termos.html', 'creditos.html', 'numeros.html']) { await p.goto(BASE + pg); await auditar(p, pg); }
+  for (const pg of ['privacidade.html', 'termos.html', 'creditos.html', 'numeros.html', 'ementa/']) { await p.goto(BASE + pg); await auditar(p, pg); }
 }
 await b.close();
 console.log(`\n${problemas} problema(s).`);

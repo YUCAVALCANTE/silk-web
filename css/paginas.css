@@ -21,3 +21,11 @@ code{background:var(--panel);padding:1px 5px;border-radius:4px}
 h1,h2{font-family:Nunito,system-ui,sans-serif;font-weight:800}
 header a:first-child{font-weight:700;text-decoration:none}
 header a{display:inline-flex;align-items:center;min-height:24px}
+
+/* ementa (ementa/index.html): botão "< Code Fauna" no topo, antes da marca */
+.topo-esq{display:flex;align-items:center;gap:12px}
+header .voltar-cf{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;font-weight:700;text-decoration:none}
+header .voltar-cf span:first-child{font-size:20px;line-height:1}
+.botao{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--yel);color:#fff;font-weight:700;text-decoration:none}
+h3{font-size:17px;margin:14px 0 2px}
+@media (max-width:480px){.voltar-tx{display:none}}

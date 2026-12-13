@@ -27,7 +27,7 @@ jobs:
       - name: Estrutura do conteúdo
         run: python testes/verificar_conteudo.py
       - name: Texto do index.html em dia com o conteúdo (para buscadores)
-        run: python ferramentas/pagina_estatica.py --conferir
+        run: python ferramentas/pagina_estatica.py --conferir && python ferramentas/gerar_ementa.py --conferir
       - name: Respostas de JavaScript conferidas rodando o código
         run: node testes/verificar_js.mjs
 
