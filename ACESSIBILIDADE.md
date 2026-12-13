@@ -28,6 +28,16 @@ O GDD (seção 11) define como meta **avaliar a aderência à WCAG 2.2 nível AA
 - **Texto maior:** a opção "Texto: maior" do jogo continua funcionando com as telas novas.
 - **Desafio interativo:** o farol e o painel de horários usam `<button>` com `aria-pressed` ou `aria-expanded`, e o próprio desafio exige isso de quem joga.
 
+## Revisão de 13/12/2026
+
+A auditoria passou a rodar também numa tela de 320 px de largura (o menor tamanho que a WCAG 1.4.10 pede sem rolagem lateral), além do computador e do iPhone 13.
+
+| Problema | Critério | Correção |
+|---|---|---|
+| Em 320 px, o aviso "Que bom te ver de volta!" (depois de dias parado) ficava 12 px mais largo que a tela | 1.4.10 | Em telas estreitas, a Silk fica em cima do balão e o balão ocupa a largura toda. |
+
+**Resultado:** 0 problemas nas 17 telas, nos três tamanhos.
+
 ## Teste no celular (emulado)
 
 - O jogo cabe na tela de 390 px sem rolagem lateral, e todas as telas auditadas funcionam por toque.

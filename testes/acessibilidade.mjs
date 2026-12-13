@@ -32,7 +32,7 @@ async function auditar(p, nome) {
 }
 
 const b = await chromium.launch();
-for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']]]) {
+for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 900 } }], ['celular', devices['iPhone 13']], ['320 px', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]]) {
   console.log(`\n== ${modo}`);
   const p = await (await b.newContext(opts)).newPage();
   const ir = async (sel, ...acoes) => { for (const a of acoes) await a(); if (sel) await p.waitForSelector(sel); await p.waitForTimeout(400); };
