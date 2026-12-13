@@ -39,7 +39,6 @@ estatico = f"""<!-- estatico:inicio -->
   <ol class="estatico-mundos">
 {itens}
   </ol>
-  <p><a href="ementa/">Ver a ementa completa, com todas as lições</a></p>
   <p><a class="btn grande" href="./">Começar o curso grátis</a></p>
   <noscript><p>O jogo precisa de JavaScript ligado no navegador.</p></noscript>
 </main>
