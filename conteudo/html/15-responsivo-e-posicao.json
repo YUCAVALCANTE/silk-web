@@ -283,6 +283,306 @@
      }
     }
    ]
+  },
+  {
+   "id": "h15c",
+   "titulo": {
+    "pt": "Imagens e medidas que se adaptam",
+    "en": "Images and sizes that adapt"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "Uma imagem maior que a tela estoura o layout e cria rolagem para o lado. A regra que resolve quase tudo: img { max-width: 100%; height: auto; }. Ela nunca passa da largura de quem a contém e mantém a proporção.",
+      "en": "An image wider than the screen breaks the layout and adds sideways scrolling. The rule that fixes almost everything: img { max-width: 100%; height: auto; }. It never gets wider than its container and keeps its proportions."
+     },
+     "codigo": "<style>\n  .caixa { width: 160px; border: 3px solid #111; }\n  img { max-width: 100%; height: auto; display: block; }\n</style>\n<div class=\"caixa\">\n  <img alt=\"Faixa colorida\" width=\"400\" height=\"120\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Crect width='400' height='120' fill='%23d62828'/%3E%3Crect x='130' width='140' height='120' fill='%23f4c20d'/%3E%3C/svg%3E\">\n</div>",
+     "previa": "<style>\n  .caixa { width: 160px; border: 3px solid #111; }\n  img { max-width: 100%; height: auto; display: block; }\n</style>\n<div class=\"caixa\">\n  <img alt=\"Faixa colorida\" width=\"400\" height=\"120\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Crect width='400' height='120' fill='%23d62828'/%3E%3Crect x='130' width='140' height='120' fill='%23f4c20d'/%3E%3C/svg%3E\">\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Medidas flexíveis",
+      "en": "Flexible sizes"
+     },
+     "texto": {
+      "pt": "Em vez de larguras fixas em px, use medidas que acompanham o espaço: % e vw para larguras, max-width para limitar, e clamp(mínimo, ideal, máximo) para o tamanho da letra crescer com a tela sem ficar minúsculo nem gigante.",
+      "en": "Instead of fixed px widths, use sizes that follow the space: % and vw for widths, max-width to cap them, and clamp(minimum, ideal, maximum) so the font size grows with the screen without getting tiny or huge."
+     },
+     "codigo": "<style>\n  .conteudo { width: 90%; max-width: 40rem; margin: 0 auto; border: 3px solid #111; padding: 8px; }\n  h1 { font-size: clamp(1.25rem, 5vw, 2.5rem); margin: 0; }\n</style>\n<div class=\"conteudo\">\n  <h1>Portal de Loom</h1>\n  <p>90% da largura, até 40rem.</p>\n</div>",
+     "previa": "<style>\n  .conteudo { width: 90%; max-width: 40rem; margin: 0 auto; border: 3px solid #111; padding: 8px; }\n  h1 { font-size: clamp(1.25rem, 5vw, 2.5rem); margin: 0; }\n</style>\n<div class=\"conteudo\">\n  <h1>Portal de Loom</h1>\n  <p>90% da largura, até 40rem.</p>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Imagens do tamanho certo",
+      "en": "Right-sized images"
+     },
+     "texto": {
+      "pt": "Para não mandar uma foto enorme para o celular, srcset lista o mesmo desenho em vários tamanhos, e sizes diz quanto espaço a imagem ocupa na tela. O navegador escolhe o arquivo mais leve que fica nítido. O alt continua obrigatório.",
+      "en": "To avoid sending a huge photo to a phone, srcset lists the same picture in several sizes, and sizes says how much of the screen the image takes. The browser picks the lightest file that still looks sharp. alt is still required."
+     },
+     "codigo": "<img src=\"praca-800.jpg\"\n     srcset=\"praca-400.jpg 400w, praca-800.jpg 800w, praca-1600.jpg 1600w\"\n     sizes=\"(min-width: 900px) 50vw, 100vw\"\n     alt=\"Praça de Loom com a fonte no centro\">"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h15c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "A foto estoura a tela do celular e aparece rolagem para o lado. A regra que falta:",
+      "en": "The photo overflows the phone screen and sideways scrolling appears. The missing rule:"
+     },
+     "opcoes": [
+      "img { max-width: 100%; height: auto; }",
+      "img { width: 1000px; }",
+      "img { overflow: hidden; }",
+      "img { position: fixed; }"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "max-width: 100% limita a imagem à largura de quem a contém; height: auto mantém a proporção.",
+      "en": "max-width: 100% caps the image at its container's width; height: auto keeps its proportions."
+     }
+    },
+    {
+     "id": "h15c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "font-size: clamp(1rem, 4vw, 2rem) numa tela muito larga fica com…",
+      "en": "font-size: clamp(1rem, 4vw, 2rem) on a very wide screen ends up at…"
+     },
+     "opcoes": [
+      "2rem",
+      "4vw sem limite",
+      "1rem",
+      "0"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "clamp nunca passa do terceiro valor, o máximo.",
+      "en": "clamp never goes above the third value, the maximum."
+     }
+    },
+    {
+     "id": "h15c.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para o texto não ficar com linhas compridas demais numa tela grande:",
+      "en": "To keep text lines from getting too long on a big screen:"
+     },
+     "opcoes": [
+      "max-width: 40rem",
+      "width: 100vw",
+      "min-width: 40rem",
+      "font-size: 5vw"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "max-width deixa a caixa encolher no celular, mas para de crescer na tela grande.",
+      "en": "max-width lets the box shrink on a phone but stops it growing on a big screen."
+     }
+    },
+    {
+     "id": "h15c.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "img {\n  ___: 100%;\n  height: ___;\n}",
+     "lacunas": [
+      "max-width",
+      "auto"
+     ],
+     "extras": [
+      "min-width",
+      "100vh"
+     ],
+     "explicacao": {
+      "pt": "max-width: 100%; height: auto;",
+      "en": "max-width: 100%; height: auto;"
+     }
+    },
+    {
+     "id": "h15c.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que atributo do <img> lista o mesmo desenho em vários tamanhos para o navegador escolher?",
+      "en": "Which <img> attribute lists the same picture in several sizes for the browser to choose from?"
+     },
+     "resposta": "srcset",
+     "explicacao": {
+      "pt": "srcset, junto com sizes.",
+      "en": "srcset, together with sizes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h15d",
+   "titulo": {
+    "pt": "Conferir em telas diferentes",
+    "en": "Checking on different screens"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "Pontos de quebra pelo conteúdo",
+      "en": "Breakpoints by content"
+     },
+     "texto": {
+      "pt": "Escolha os pontos de quebra pelo CONTEÚDO, não por modelos de celular: estreite a janela devagar e, onde o layout começar a apertar, ponha uma media query. No navegador, o modo de dispositivo das ferramentas de desenvolvedor (Ctrl+Shift+M no Chrome) mostra a página em várias larguras.",
+      "en": "Pick breakpoints by the CONTENT, not by phone models: narrow the window slowly and, wherever the layout starts to squeeze, add a media query. In the browser, the device mode in the developer tools (Ctrl+Shift+M in Chrome) shows the page at many widths."
+     },
+     "codigo": "<style>\n  .servicos { display: grid; gap: 8px; }\n  @media (min-width: 30em) {\n    .servicos { grid-template-columns: 1fr 1fr; }\n  }\n  .servicos div { border: 2px solid #111; padding: 8px; background: #b7dfe3; }\n</style>\n<div class=\"servicos\">\n  <div>Biblioteca</div>\n  <div>Mercado</div>\n</div>",
+     "previa": "<style>\n  .servicos { display: grid; gap: 8px; }\n  @media (min-width: 30em) {\n    .servicos { grid-template-columns: 1fr 1fr; }\n  }\n  .servicos div { border: 2px solid #111; padding: 8px; background: #b7dfe3; }\n</style>\n<div class=\"servicos\">\n  <div>Biblioteca</div>\n  <div>Mercado</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Zoom e toque",
+      "en": "Zoom and touch"
+     },
+     "texto": {
+      "pt": "Dois testes rápidos de acessibilidade: com zoom de 400% (ou numa janela de 320px de largura), tudo precisa caber sem rolagem para o lado e sem texto cortado. E no celular os alvos de toque precisam ter pelo menos 24 por 24 pixels, de preferência 44.",
+      "en": "Two quick accessibility checks: at 400% zoom (or in a 320px-wide window), everything must fit without sideways scrolling or cut-off text. And on a phone, touch targets need to be at least 24 by 24 pixels, ideally 44."
+     },
+     "codigo": "<style>\n  .acoes { display: flex; flex-wrap: wrap; gap: 8px; }\n  .acoes a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 2px solid #111; }\n</style>\n<nav class=\"acoes\">\n  <a href=\"#\">Mapa</a>\n  <a href=\"#\">Ajuda</a>\n</nav>",
+     "previa": "<style>\n  .acoes { display: flex; flex-wrap: wrap; gap: 8px; }\n  .acoes a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: 0 12px; border: 2px solid #111; }\n</style>\n<nav class=\"acoes\">\n  <a href=\"#\">Mapa</a>\n  <a href=\"#\">Ajuda</a>\n</nav>"
+    },
+    {
+     "titulo": {
+      "pt": "O menu no celular",
+      "en": "The menu on a phone"
+     },
+     "texto": {
+      "pt": "A navegação também precisa se adaptar: na tela pequena, o menu pode virar uma coluna ou ficar atrás de um botão. Se esconder, garanta que o botão é um <button> de verdade, que funciona com Tab e Enter e anuncia se o menu está aberto (aria-expanded).",
+      "en": "Navigation has to adapt too: on a small screen, the menu can turn into a column or sit behind a button. If you hide it, make sure the button is a real <button> that works with Tab and Enter and announces whether the menu is open (aria-expanded)."
+     },
+     "codigo": "<button aria-expanded=\"false\" aria-controls=\"menu\">Menu</button>\n<ul id=\"menu\" hidden>\n  <li><a href=\"/mapa\">Mapa</a></li>\n  <li><a href=\"/ajuda\">Ajuda</a></li>\n</ul>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h15d.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Onde pôr um ponto de quebra?",
+      "en": "Where should a breakpoint go?"
+     },
+     "opcoes": [
+      {
+       "pt": "onde o conteúdo começa a apertar",
+       "en": "where the content starts to squeeze"
+      },
+      {
+       "pt": "na largura exata de um celular famoso",
+       "en": "at the exact width of a popular phone"
+      },
+      {
+       "pt": "sempre em 1000px",
+       "en": "always at 1000px"
+      },
+      {
+       "pt": "em nenhum lugar: só use px",
+       "en": "nowhere: just use px"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Celulares mudam todo ano; o conteúdo é que diz onde o layout precisa mudar.",
+      "en": "Phones change every year; the content is what tells you where the layout needs to change."
+     }
+    },
+    {
+     "id": "h15d.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Com zoom de 400%, a página ganha rolagem para o lado e corta o texto. Isso indica…",
+      "en": "At 400% zoom, the page scrolls sideways and cuts off text. That means…"
+     },
+     "opcoes": [
+      {
+       "pt": "um problema de reflow: o layout não se adapta",
+       "en": "a reflow problem: the layout doesn't adapt"
+      },
+      {
+       "pt": "que está tudo certo",
+       "en": "that everything is fine"
+      },
+      {
+       "pt": "defeito do navegador",
+       "en": "a browser bug"
+      },
+      {
+       "pt": "falta de z-index",
+       "en": "a missing z-index"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A página deve caber em 320px de largura sem rolar para o lado (critério 1.4.10 da WCAG).",
+      "en": "The page should fit in 320px of width without sideways scrolling (WCAG criterion 1.4.10)."
+     }
+    },
+    {
+     "id": "h15d.3",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "No mínimo, quantos pixels de lado um alvo de toque precisa ter? (só o número)",
+      "en": "At minimum, how many pixels per side does a touch target need? (just the number)"
+     },
+     "resposta": "24",
+     "explicacao": {
+      "pt": "24 por 24 é o mínimo da WCAG 2.2; 44 por 44 é ainda mais confortável.",
+      "en": "24 by 24 is the WCAG 2.2 minimum; 44 by 44 is even more comfortable."
+     }
+    },
+    {
+     "id": "h15d.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": "<button ___=\"false\" aria-controls=\"menu\">Menu</button>\n<ul id=\"menu\" ___>",
+     "lacunas": [
+      "aria-expanded",
+      "hidden"
+     ],
+     "extras": [
+      "aria-hidden",
+      "onclick"
+     ],
+     "explicacao": {
+      "pt": "aria-expanded diz se o menu está aberto; hidden esconde a lista até o botão abrir.",
+      "en": "aria-expanded says whether the menu is open; hidden hides the list until the button opens it."
+     }
+    },
+    {
+     "id": "h15d.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Para ver a página em várias larguras sem trocar de aparelho:",
+      "en": "To see the page at many widths without switching devices:"
+     },
+     "opcoes": [
+      {
+       "pt": "o modo de dispositivo das ferramentas de desenvolvedor",
+       "en": "the device mode in the developer tools"
+      },
+      {
+       "pt": "imprimir a página",
+       "en": "print the page"
+      },
+      {
+       "pt": "mudar a fonte do sistema",
+       "en": "change the system font"
+      },
+      {
+       "pt": "abrir o código-fonte",
+       "en": "open the page source"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "As ferramentas de desenvolvedor simulam larguras, zoom e toque.",
+      "en": "The developer tools simulate widths, zoom and touch."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

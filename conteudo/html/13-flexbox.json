@@ -287,6 +287,310 @@
      }
     }
    ]
+  },
+  {
+   "id": "h13c",
+   "titulo": {
+    "pt": "Eixos e ordem",
+    "en": "Axes and order"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "Eixo principal e cruzado",
+      "en": "Main and cross axis"
+     },
+     "texto": {
+      "pt": "Todo contêiner flex tem dois eixos. O PRINCIPAL segue a flex-direction; o CRUZADO é o outro. Em row, o principal é horizontal. Em column, ele vira vertical: aí justify-content passa a mexer de cima para baixo, e align-items, da esquerda para a direita.",
+      "en": "Every flex container has two axes. The MAIN axis follows flex-direction; the CROSS axis is the other one. In row, the main axis is horizontal. In column, it turns vertical: then justify-content works top to bottom, and align-items works left to right."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-direction: column; align-items: center; height: 150px; justify-content: space-between;\">\n  <div>topo</div>\n  <div>meio</div>\n  <div>base</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"flex-direction: column; align-items: center; height: 150px; justify-content: space-between;\">\n  <div>topo</div>\n  <div>meio</div>\n  <div>base</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "align-self vai num FILHO e muda o alinhamento só dele no eixo cruzado, sem mexer nos irmãos. Útil para um botão que fica embaixo enquanto os textos ficam em cima.",
+      "en": "align-self goes on a CHILD and changes only its own alignment on the cross axis, leaving its siblings alone. Handy for a button that sits at the bottom while the text stays at the top."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"height: 110px; align-items: flex-start;\">\n  <div>Receita</div>\n  <div>Custo</div>\n  <div style=\"align-self: flex-end;\">Lucro</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\" style=\"height: 110px; align-items: flex-start;\">\n  <div>Receita</div>\n  <div>Custo</div>\n  <div style=\"align-self: flex-end;\">Lucro</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "order e acessibilidade",
+      "en": "order and accessibility"
+     },
+     "texto": {
+      "pt": "order muda a ordem em que os filhos APARECEM, mas não a ordem em que o teclado e o leitor de tela percorrem a página: eles seguem o HTML. Use order só para detalhes visuais. Se a ordem importa para entender, mude o HTML.",
+      "en": "order changes the order in which the children APPEAR, but not the order in which the keyboard and screen readers go through the page: they follow the HTML. Use order only for visual details. If the order matters for understanding, change the HTML."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>1º no HTML</div>\n  <div style=\"order: -1;\">2º no HTML</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div>1º no HTML</div>\n  <div style=\"order: -1;\">2º no HTML</div>\n</div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h13c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Com flex-direction: column, justify-content: center centraliza…",
+      "en": "With flex-direction: column, justify-content: center centers…"
+     },
+     "opcoes": [
+      {
+       "pt": "na vertical",
+       "en": "vertically"
+      },
+      {
+       "pt": "na horizontal",
+       "en": "horizontally"
+      },
+      {
+       "pt": "só o texto",
+       "en": "only the text"
+      },
+      {
+       "pt": "nada, ele para de funcionar",
+       "en": "nothing, it stops working"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Em column, o eixo principal é vertical, e justify-content age no eixo principal.",
+      "en": "In column, the main axis is vertical, and justify-content acts on the main axis."
+     }
+    },
+    {
+     "id": "h13c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Numa linha flex, só o último item deve descer para baixo. O que vai nele?",
+      "en": "In a flex row, only the last item should drop to the bottom. What goes on it?"
+     },
+     "opcoes": [
+      "align-self: flex-end",
+      "justify-content: flex-end",
+      "order: 99",
+      "flex-direction: column"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "align-self muda só aquele filho, no eixo cruzado (vertical, em row).",
+      "en": "align-self changes only that child, on the cross axis (vertical, in row)."
+     }
+    },
+    {
+     "id": "h13c.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Com order: -1, um link aparece antes dos outros. Quem usa Tab chega nele…",
+      "en": "With order: -1, a link appears before the others. Someone using Tab reaches it…"
+     },
+     "opcoes": [
+      {
+       "pt": "na ordem do HTML, que pode não bater com a tela",
+       "en": "in HTML order, which may not match the screen"
+      },
+      {
+       "pt": "primeiro, como na tela",
+       "en": "first, as on screen"
+      },
+      {
+       "pt": "nunca",
+       "en": "never"
+      },
+      {
+       "pt": "só se tiver z-index",
+       "en": "only if it has z-index"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O teclado segue o HTML. Se a ordem visual e a do teclado brigam, a pessoa se perde.",
+      "en": "The keyboard follows the HTML. When visual order and keyboard order disagree, people get lost."
+     }
+    },
+    {
+     "id": "h13c.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".coluna {\n  display: flex;\n  flex-direction: ___;\n  align-items: ___;\n}",
+     "lacunas": [
+      "column",
+      "center"
+     ],
+     "extras": [
+      "row",
+      "middle"
+     ],
+     "explicacao": {
+      "pt": "Em coluna, align-items: center centraliza na horizontal.",
+      "en": "In a column, align-items: center centers horizontally."
+     }
+    },
+    {
+     "id": "h13c.5",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que propriedade vai num filho para mudar só o alinhamento dele no eixo cruzado?",
+      "en": "Which property goes on a child to change only its own alignment on the cross axis?"
+     },
+     "resposta": "align-self",
+     "explicacao": {
+      "pt": "align-self: o align-items de um item só.",
+      "en": "align-self: align-items for a single item."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h13d",
+   "titulo": {
+    "pt": "Crescer e encolher",
+    "en": "Growing and shrinking"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "flex é um atalho para três valores: flex-grow (quanto cresce no espaço que sobra), flex-shrink (quanto encolhe quando falta) e flex-basis (o tamanho de partida). flex: 1 1 200px quer dizer: comece com 200px, cresça e encolha por igual. Já flex: 2 num item e flex: 1 no outro faz o primeiro ficar com o dobro.",
+      "en": "flex is a shorthand for three values: flex-grow (how much it grows into leftover space), flex-shrink (how much it shrinks when space runs out) and flex-basis (the starting size). flex: 1 1 200px means: start at 200px, grow and shrink equally. And flex: 2 on one item with flex: 1 on another gives the first one twice as much."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div style=\"flex: 1;\">flex: 1</div>\n  <div style=\"flex: 2;\">flex: 2 (o dobro)</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div style=\"flex: 1;\">flex: 1</div>\n  <div style=\"flex: 2;\">flex: 2 (o dobro)</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Não encolher e empurrar",
+      "en": "Don't shrink, and push"
+     },
+     "texto": {
+      "pt": "Com flex-shrink: 0, o item não encolhe: bom para um ícone ou um logotipo que não pode amassar. E margin-left: auto num filho empurra ele (e os que vêm depois) para o fim da linha: o jeito clássico de separar o logo do menu.",
+      "en": "With flex-shrink: 0, the item never shrinks: good for an icon or a logo that must not get squashed. And margin-left: auto on a child pushes it (and the ones after it) to the end of the row: the classic way to separate a logo from the menu."
+     },
+     "codigo": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div style=\"flex-shrink: 0;\">Loom</div>\n  <div style=\"margin-left: auto;\">Mapa</div>\n  <div>Ajuda</div>\n</div>",
+     "previa": "<style>\n  .linha { display: flex; gap: 8px; background: #eee; padding: 8px; }\n  .linha div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"linha\">\n  <div style=\"flex-shrink: 0;\">Loom</div>\n  <div style=\"margin-left: auto;\">Mapa</div>\n  <div>Ajuda</div>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Revisão: gap, padding e margin",
+      "en": "Review: gap, padding and margin"
+     },
+     "texto": {
+      "pt": "Revisão do modelo de caixa: gap é o espaço ENTRE os filhos; padding é o espaço DENTRO do contêiner, entre a borda e os filhos; margin é o espaço FORA de uma caixa. Num flex, prefira gap para separar os itens: ele nunca sobra nas pontas.",
+      "en": "Box model review: gap is the space BETWEEN children; padding is the space INSIDE the container, between its border and the children; margin is the space OUTSIDE a box. In flex, prefer gap to separate items: it never leaves extra space at the ends."
+     },
+     "codigo": "<style>\n  .barra { display: flex; gap: 16px; padding: 12px; border: 3px solid #111; }\n  .barra div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"barra\">\n  <div>gap</div>\n  <div>entre</div>\n  <div>os itens</div>\n</div>",
+     "previa": "<style>\n  .barra { display: flex; gap: 16px; padding: 12px; border: 3px solid #111; }\n  .barra div { background: #f4c20d; border: 2px solid #111; padding: 8px; }\n</style>\n<div class=\"barra\">\n  <div>gap</div>\n  <div>entre</div>\n  <div>os itens</div>\n</div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h13d.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Dois filhos com flex: 1 e flex: 2, e nada mais na linha. O segundo fica…",
+      "en": "Two children with flex: 1 and flex: 2, nothing else in the row. The second one ends up…"
+     },
+     "opcoes": [
+      {
+       "pt": "com o dobro do espaço que sobra",
+       "en": "with twice the leftover space"
+      },
+      {
+       "pt": "do mesmo tamanho",
+       "en": "the same size"
+      },
+      {
+       "pt": "com metade",
+       "en": "with half"
+      },
+      {
+       "pt": "embaixo do primeiro",
+       "en": "below the first"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "flex-grow reparte o espaço livre em partes: 1 para um, 2 para o outro.",
+      "en": "flex-grow splits the free space into shares: 1 for one, 2 for the other."
+     }
+    },
+    {
+     "id": "h13d.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O logotipo amassa quando a tela estreita. O que pôr nele?",
+      "en": "The logo gets squashed when the screen narrows. What goes on it?"
+     },
+     "opcoes": [
+      "flex-shrink: 0",
+      "flex-grow: 0",
+      "order: 0",
+      "align-self: stretch"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "flex-shrink: 0 impede que o item encolha.",
+      "en": "flex-shrink: 0 stops the item from shrinking."
+     }
+    },
+    {
+     "id": "h13d.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Logo à esquerda; Mapa e Ajuda grudados à direita. O que vai no Mapa?",
+      "en": "Logo on the left; Map and Help together on the right. What goes on Map?"
+     },
+     "opcoes": [
+      "margin-left: auto",
+      "justify-content: flex-end",
+      "float: right",
+      "position: absolute"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A margem automática ocupa todo o espaço livre antes do Mapa e empurra ele e a Ajuda para a direita.",
+      "en": "The auto margin takes all the free space before Map and pushes it and Help to the right."
+     }
+    },
+    {
+     "id": "h13d.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".cartao {\n  flex: 1 1 ___;\n}\n.icone {\n  flex-shrink: ___;\n}",
+     "lacunas": [
+      "200px",
+      "0"
+     ],
+     "extras": [
+      "auto-fit",
+      "stretch"
+     ],
+     "explicacao": {
+      "pt": "Os cartões partem de 200px e se ajustam; o ícone nunca encolhe.",
+      "en": "Cards start at 200px and adjust; the icon never shrinks."
+     }
+    },
+    {
+     "id": "h13d.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Revisão: qual põe espaço só ENTRE os itens de um flex, sem sobrar nas pontas?",
+      "en": "Review: which adds space only BETWEEN the items of a flex, with nothing extra at the ends?"
+     },
+     "opcoes": [
+      "gap",
+      "padding",
+      "margin",
+      "border"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "padding fica dentro do contêiner e margin fica em volta de cada caixa; gap fica só entre os itens.",
+      "en": "padding sits inside the container and margin around each box; gap sits only between items."
+     }
+    }
+   ]
   }
  ],
  "desafio": {

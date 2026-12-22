@@ -278,6 +278,311 @@
      }
     }
    ]
+  },
+  {
+   "id": "h14c",
+   "titulo": {
+    "pt": "Linhas e áreas com nome",
+    "en": "Rows and named areas"
+   },
+   "cartoes": [
+    {
+     "texto": {
+      "pt": "grid-template-rows faz para as linhas o que grid-template-columns faz para as colunas. auto deixa a linha do tamanho do conteúdo; 1fr fica com o resto. Cabeçalho, conteúdo e rodapé: auto 1fr auto.",
+      "en": "grid-template-rows does for rows what grid-template-columns does for columns. auto makes a row as tall as its content; 1fr takes the rest. Header, content and footer: auto 1fr auto."
+     },
+     "codigo": "<style>\n  .pagina { display: grid; grid-template-rows: auto 1fr auto; height: 170px; gap: 6px; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <header>Cabeçalho</header>\n  <main>Conteúdo</main>\n  <footer>Rodapé</footer>\n</div>",
+     "previa": "<style>\n  .pagina { display: grid; grid-template-rows: auto 1fr auto; height: 170px; gap: 6px; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <header>Cabeçalho</header>\n  <main>Conteúdo</main>\n  <footer>Rodapé</footer>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Desenhar com nomes",
+      "en": "Drawing with names"
+     },
+     "texto": {
+      "pt": "grid-template-areas desenha a página com NOMES: cada texto entre aspas é uma linha, e cada palavra é uma célula. Repetir o nome faz a área ocupar várias células. Depois, cada filho diz onde mora com grid-area.",
+      "en": "grid-template-areas draws the page with NAMES: each quoted string is a row, and each word is a cell. Repeating a name makes the area cover several cells. Then each child says where it lives with grid-area."
+     },
+     "codigo": "<style>\n  .pagina {\n    display: grid; gap: 6px;\n    grid-template-columns: 120px 1fr;\n    grid-template-areas:\n      \"topo topo\"\n      \"menu texto\";\n  }\n  header { grid-area: topo; }\n  nav { grid-area: menu; }\n  main { grid-area: texto; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <header>topo</header>\n  <nav>menu</nav>\n  <main>texto</main>\n</div>",
+     "previa": "<style>\n  .pagina {\n    display: grid; gap: 6px;\n    grid-template-columns: 120px 1fr;\n    grid-template-areas:\n      \"topo topo\"\n      \"menu texto\";\n  }\n  header { grid-area: topo; }\n  nav { grid-area: menu; }\n  main { grid-area: texto; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <header>topo</header>\n  <nav>menu</nav>\n  <main>texto</main>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "Um ponto (.) marca uma célula vazia. E as áreas precisam ser retângulos: um nome em forma de L não vale, e a grade inteira é ignorada. Os nomes só organizam a TELA: a ordem de leitura continua sendo a do HTML.",
+      "en": "A dot (.) marks an empty cell. And areas must be rectangles: an L-shaped name is not allowed, and the whole template is ignored. The names only arrange the SCREEN: the reading order is still the HTML order."
+     },
+     "codigo": "<style>\n  .pagina {\n    display: grid; gap: 6px;\n    grid-template-columns: 1fr 1fr 1fr;\n    grid-template-areas: \"logo . busca\";\n  }\n  .logo { grid-area: logo; }\n  .busca { grid-area: busca; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <div class=\"logo\">Loom</div>\n  <div class=\"busca\">Buscar</div>\n</div>",
+     "previa": "<style>\n  .pagina {\n    display: grid; gap: 6px;\n    grid-template-columns: 1fr 1fr 1fr;\n    grid-template-areas: \"logo . busca\";\n  }\n  .logo { grid-area: logo; }\n  .busca { grid-area: busca; }\n  .pagina > * { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"pagina\">\n  <div class=\"logo\">Loom</div>\n  <div class=\"busca\">Buscar</div>\n</div>"
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h14c.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Cabeçalho e rodapé do tamanho do conteúdo, e o meio com o resto da altura:",
+      "en": "Header and footer as tall as their content, and the middle with the rest of the height:"
+     },
+     "opcoes": [
+      "grid-template-rows: auto 1fr auto",
+      "grid-template-rows: 1fr 1fr 1fr",
+      "grid-template-columns: auto 1fr auto",
+      "grid-template-rows: 1fr auto 1fr"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "auto segue o conteúdo; 1fr fica com o espaço que sobra.",
+      "en": "auto follows the content; 1fr takes the leftover space."
+     }
+    },
+    {
+     "id": "h14c.2",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Com grid-template-areas: \"topo topo\" \"menu texto\", a área topo ocupa…",
+      "en": "With grid-template-areas: \"topo topo\" \"menu texto\", the topo area covers…"
+     },
+     "opcoes": [
+      {
+       "pt": "as duas colunas da primeira linha",
+       "en": "both columns of the first row"
+      },
+      {
+       "pt": "só a primeira célula",
+       "en": "only the first cell"
+      },
+      {
+       "pt": "a primeira coluna inteira",
+       "en": "the whole first column"
+      },
+      {
+       "pt": "nada: nome repetido dá erro",
+       "en": "nothing: a repeated name is an error"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Repetir o nome na mesma linha estica a área pelas duas células.",
+      "en": "Repeating the name in the same row stretches the area across both cells."
+     }
+    },
+    {
+     "id": "h14c.3",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Que propriedade vai no FILHO para dizer em qual área nomeada ele fica?",
+      "en": "Which property goes on the CHILD to say which named area it sits in?"
+     },
+     "resposta": "grid-area",
+     "explicacao": {
+      "pt": "grid-area: menu; põe o filho na área menu.",
+      "en": "grid-area: menu; puts the child in the menu area."
+     }
+    },
+    {
+     "id": "h14c.4",
+     "tipo": "lacuna",
+     "pergunta": "gap",
+     "codigo": ".pagina {\n  display: grid;\n  ___: \"topo topo\" \"menu texto\";\n}\nnav {\n  ___: menu;\n}",
+     "lacunas": [
+      "grid-template-areas",
+      "grid-area"
+     ],
+     "extras": [
+      "grid-template-columns",
+      "grid-column"
+     ],
+     "explicacao": {
+      "pt": "O contêiner desenha as áreas; cada filho escolhe a sua.",
+      "en": "The container draws the areas; each child picks its own."
+     }
+    },
+    {
+     "id": "h14c.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Numa linha de grid-template-areas, o que faz o ponto (.)?",
+      "en": "In a grid-template-areas row, what does the dot (.) do?"
+     },
+     "opcoes": [
+      {
+       "pt": "marca uma célula vazia",
+       "en": "marks an empty cell"
+      },
+      {
+       "pt": "termina a linha",
+       "en": "ends the row"
+      },
+      {
+       "pt": "é uma classe CSS",
+       "en": "is a CSS class"
+      },
+      {
+       "pt": "junta duas áreas",
+       "en": "joins two areas"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "O ponto deixa aquela célula sem nada.",
+      "en": "The dot leaves that cell empty."
+     }
+    }
+   ]
+  },
+  {
+   "id": "h14d",
+   "titulo": {
+    "pt": "Grid ou Flexbox?",
+    "en": "Grid or Flexbox?"
+   },
+   "cartoes": [
+    {
+     "titulo": {
+      "pt": "Linhas numeradas",
+      "en": "Numbered lines"
+     },
+     "texto": {
+      "pt": "Para pôr um item numa coluna exata, use os números das LINHAS da grade (as divisórias, não as células). Numa grade de 3 colunas há 4 linhas: 1, 2, 3 e 4. grid-column: 1 / 3 vai da linha 1 até a 3, ou seja, as duas primeiras colunas. grid-column: 1 / -1 vai de ponta a ponta.",
+      "en": "To place an item in an exact column, use the grid LINE numbers (the dividers, not the cells). A 3-column grid has 4 lines: 1, 2, 3 and 4. grid-column: 1 / 3 runs from line 1 to line 3, that is, the first two columns. grid-column: 1 / -1 runs edge to edge."
+     },
+     "codigo": "<style>\n  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }\n  .g div { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"g\">\n  <div style=\"grid-column: 1 / 3;\">1 / 3</div>\n  <div>c</div>\n  <div style=\"grid-column: 1 / -1;\">1 / -1</div>\n</div>",
+     "previa": "<style>\n  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }\n  .g div { border: 2px solid #111; background: #b7dfe3; padding: 8px; }\n</style>\n<div class=\"g\">\n  <div style=\"grid-column: 1 / 3;\">1 / 3</div>\n  <div>c</div>\n  <div style=\"grid-column: 1 / -1;\">1 / -1</div>\n</div>"
+    },
+    {
+     "texto": {
+      "pt": "Dentro de cada célula, justify-items alinha na horizontal e align-items, na vertical. place-items: center faz os dois de uma vez: é o jeito mais curto de centralizar algo numa caixa.",
+      "en": "Inside each cell, justify-items aligns horizontally and align-items vertically. place-items: center does both at once: the shortest way to center something in a box."
+     },
+     "codigo": "<style>\n  .centro { display: grid; place-items: center; height: 120px; border: 3px solid #111; }\n</style>\n<div class=\"centro\">\n  <b>bem no meio</b>\n</div>",
+     "previa": "<style>\n  .centro { display: grid; place-items: center; height: 120px; border: 3px solid #111; }\n</style>\n<div class=\"centro\">\n  <b>bem no meio</b>\n</div>"
+    },
+    {
+     "titulo": {
+      "pt": "Qual usar",
+      "en": "Which one to use"
+     },
+     "texto": {
+      "pt": "Como escolher: FLEXBOX quando o conteúdo manda e o alinhamento é numa direção só (um menu, uma fileira de botões, um cartão por dentro). GRID quando você desenha o espaço primeiro, em linhas E colunas (a página inteira, um painel, uma galeria). Os dois se misturam: uma página em grid com cartões em flex.",
+      "en": "How to choose: FLEXBOX when the content leads and alignment runs in one direction (a menu, a row of buttons, the inside of a card). GRID when you design the space first, in rows AND columns (the whole page, a dashboard, a gallery). They mix: a grid page with flex cards."
+     }
+    }
+   ],
+   "exercicios": [
+    {
+     "id": "h14d.1",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Numa grade de 4 colunas, qual faz o item ocupar da 2ª até a 4ª coluna?",
+      "en": "In a 4-column grid, which makes the item span from the 2nd to the 4th column?"
+     },
+     "opcoes": [
+      "grid-column: 2 / 5",
+      "grid-column: 2 / 4",
+      "grid-column: 2 / 3",
+      "grid-column: span 4"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "A 4ª coluna termina na linha 5. Linhas são as divisórias, sempre uma a mais que as colunas.",
+      "en": "The 4th column ends at line 5. Lines are the dividers, always one more than the columns."
+     }
+    },
+    {
+     "id": "h14d.2",
+     "tipo": "digitar",
+     "pergunta": {
+      "pt": "Complete para ir de ponta a ponta da grade: grid-column: 1 / ___",
+      "en": "Complete to go edge to edge across the grid: grid-column: 1 / ___"
+     },
+     "resposta": "-1",
+     "explicacao": {
+      "pt": "-1 é a última linha, qualquer que seja o número de colunas.",
+      "en": "-1 is the last line, whatever the number of columns."
+     }
+    },
+    {
+     "id": "h14d.3",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Centralizar um texto na vertical e na horizontal dentro de uma caixa grid, numa linha só:",
+      "en": "Center a text vertically and horizontally in a grid box, in one line:"
+     },
+     "opcoes": [
+      "place-items: center",
+      "text-align: center",
+      "align: middle",
+      "grid-area: center"
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "place-items junta align-items e justify-items.",
+      "en": "place-items combines align-items and justify-items."
+     }
+    },
+    {
+     "id": "h14d.4",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "Uma barra com logo, busca e três botões numa fileira. O melhor é…",
+      "en": "A bar with a logo, a search box and three buttons in one row. Best is…"
+     },
+     "opcoes": [
+      {
+       "pt": "Flexbox: uma direção, o conteúdo manda",
+       "en": "Flexbox: one direction, content leads"
+      },
+      {
+       "pt": "Grid: sempre que houver mais de dois itens",
+       "en": "Grid: whenever there are more than two items"
+      },
+      {
+       "pt": "position: absolute em cada item",
+       "en": "position: absolute on each item"
+      },
+      {
+       "pt": "uma tabela",
+       "en": "a table"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Fileira única, tamanhos vindos do conteúdo: trabalho para o flex.",
+      "en": "A single row, sizes coming from the content: a job for flex."
+     }
+    },
+    {
+     "id": "h14d.5",
+     "tipo": "escolha",
+     "pergunta": {
+      "pt": "O mapa de serviços de Loom: cabeçalho, menu lateral, conteúdo e rodapé, alinhados em linhas e colunas. O melhor é…",
+      "en": "Loom's services map: header, side menu, content and footer, lined up in rows and columns. Best is…"
+     },
+     "opcoes": [
+      {
+       "pt": "Grid, com áreas nomeadas",
+       "en": "Grid, with named areas"
+      },
+      {
+       "pt": "Flexbox com order",
+       "en": "Flexbox with order"
+      },
+      {
+       "pt": "float",
+       "en": "float"
+      },
+      {
+       "pt": "margens negativas",
+       "en": "negative margins"
+      }
+     ],
+     "certa": 0,
+     "explicacao": {
+      "pt": "Duas dimensões e um desenho pensado antes do conteúdo: grid.",
+      "en": "Two dimensions and a layout planned before the content: grid."
+     }
+    }
+   ]
   }
  ],
  "desafio": {
