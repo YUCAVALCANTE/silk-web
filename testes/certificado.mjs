@@ -48,7 +48,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FALHOU'} ${msg}`); i
 const browser = await chromium.launch();
 
 async function abrir({ sessao, minimo = 76 }) {
-  const ctx = await browser.newContext({ acceptDownloads: true, locale: 'pt-BR' });
+  const ctx = await browser.newContext({ acceptDownloads: true, locale: 'pt-BR', bypassCSP: true });
   const page = await ctx.newPage();
   page.on('pageerror', e => { console.log('Erro na página:', e.message); falhas++; });
   await ctx.route(/supabase\.co/, r => r.abort());
