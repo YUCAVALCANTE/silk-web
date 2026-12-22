@@ -99,15 +99,22 @@ svg.ic{width:20px;height:20px;flex:none}
 @keyframes s-acena{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
 
 /* Mapa */
-.mapa{padding-top:22px;padding-bottom:30px}
-.hero{display:grid;gap:18px;align-items:stretch}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.cidade-card{margin:0;padding:14px 14px 12px;background:linear-gradient(#F7F4FB,#FFFFFF)}
-.cidade{display:block;width:100%;height:auto;max-height:420px}
-.cidade a:focus-visible{outline:none}
-.cidade a:focus-visible polygon{stroke:var(--lav);stroke-width:2.5}
-.cidade a:hover polygon{filter:brightness(1.05)}
-.cidade-card figcaption{font-size:15px;color:var(--mute);text-align:center;margin-top:4px}
+/* A cidade abre a página, de ponta a ponta, com o painel ao lado (ou logo abaixo, no celular). */
+.palco{background:linear-gradient(#DCD4EC,#F3E9EA 55%,var(--mar))}
+.palco-dentro{max-width:1320px;margin:0 auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr)}
+.loom-fig{margin:0 -18px;min-width:0}
+.loom-fig figcaption{font-size:15px;color:var(--mute);text-align:center}
+.loom{display:block;width:100%;height:auto;max-height:640px}
+.loom text{font-family:var(--marca)}
+.loom a:focus-visible{outline:none}
+.loom a:hover{filter:brightness(1.05)}
+.loom .placa{cursor:pointer}
+.boas .placa{pointer-events:none}
+.placas-num{display:none}
+.palco .painel{position:relative;width:100%;max-width:640px;margin:14px auto 0;box-shadow:0 14px 40px rgba(43,34,56,.16);border-radius:22px}
+@media(min-width:1100px){.palco-dentro{grid-template-columns:minmax(0,1fr) 384px;gap:16px;align-items:center;padding:14px 24px 34px}.loom-fig{margin:0 0 0 -10px}.palco .painel{margin:0}}
+@media(max-width:640px){.palco-dentro{padding:0 14px 22px}.loom-fig{margin:0 -14px}.loom-fig figcaption{display:none}.placas-nome{display:none}.placas-num{display:block}.palco .painel{margin-top:-16px}}
+.mapa-corpo{padding-top:10px;padding-bottom:30px}
 .painel{display:flex;flex-direction:column;gap:14px}
 .painel .fala .guia{width:72px}
 .painel .balao p{font:800 20px/1.25 var(--marca)}
@@ -122,14 +129,12 @@ svg.ic{width:20px;height:20px;flex:none}
 .meta-card .btns .btn,.mbox .btns .btn{width:auto}
 [data-act=meta][aria-pressed=true]{background:var(--lav);color:#fff;border-color:var(--lav)}
 .meta-ok{color:var(--lav);margin:0}
-/* No celular, o painel com "Continuar" vem antes da cidade: a ação principal fica na primeira tela. */
-@media(max-width:899px){.mapa .hero .cidade-card{order:2}.mapa .hero .cidade-card svg{max-height:320px}}
 .lvl{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:4px}
 .lvl b{font:800 14px var(--marca);background:var(--lav3);color:var(--lav);border-radius:999px;padding:3px 10px}
 .meter{height:12px;border-radius:999px;background:var(--lav3);overflow:hidden}
 .meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tur),var(--lav))}
 .acoes{display:flex;flex-wrap:wrap;gap:10px}
-.mundos{display:grid;gap:14px;margin-top:22px}
+.mundos{display:grid;gap:14px;margin-top:38px}
 .mundo{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}
 .mundo>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;min-height:76px;border-left:10px solid var(--m)}
 .mundo>summary::-webkit-details-marker{display:none}
@@ -150,21 +155,32 @@ svg.ic{width:20px;height:20px;flex:none}
 .dica{cursor:help;color:var(--lav)}
 .bairro h3{font-size:18px;display:flex;flex-direction:column;margin-bottom:10px}
 .bairro h3 small{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
-.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:var(--lav4)}
-.item .node{flex:none;width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--papel);color:var(--lav);box-shadow:inset 0 0 0 2px var(--lav2),0 3px 0 var(--lav2);transition:transform .08s}
-.item .node:active{transform:translateY(2px)}
-.item .node svg{width:24px;height:24px}
-.item.feito .node{background:var(--sal);color:var(--ink);box-shadow:0 3px 0 var(--sal-esc)}
-.item.atual{background:var(--lav3);outline:2px solid var(--lav2)}
-.item.atual .node{background:var(--lav);color:#fff;box-shadow:0 3px 0 var(--lav-esc)}
-.item.trava .node{background:#EDE9F2;color:#857C92;box-shadow:none}
-.item.dz .node{border-radius:50%}
-.item.dz.feito .node{background:var(--tur);box-shadow:0 3px 0 var(--tur-esc)}
-.item.dz.apoio .node{background:var(--pes3);color:var(--pes-esc);box-shadow:inset 0 0 0 2px var(--pes)}
-.lbl{font-weight:700;font-size:16px;line-height:1.25}
-.lbl small{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+/* Cada lição é uma casa de Loom: dorme em cor de névoa e acorda quando a lição termina. */
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 12px}
+.item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.item .node{position:relative;display:block;width:100%;max-width:170px;padding:0;border:0;border-radius:18px;background:none;color:var(--lav);transition:transform .12s}
+.item .node:hover{transform:translateY(-4px)}
+.item .node:active{transform:translateY(1px)}
+.casa{display:block;width:100%;height:auto}
+.item.atual .node{background:radial-gradient(closest-side,#FFF2C9,rgba(255,242,201,0))}
+.marca{position:absolute;right:6%;bottom:10%;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--papel);color:var(--lav);box-shadow:0 0 0 2px var(--lav2),0 3px 8px rgba(43,34,56,.14)}
+.marca svg{width:19px;height:19px}
+.item.feito .marca{background:var(--sal-esc);color:#fff;box-shadow:0 0 0 2px #fff}
+.item.atual .marca{background:var(--lav);color:#fff;box-shadow:0 0 0 2px #fff,0 3px 8px rgba(43,34,56,.2)}
+.item.trava .marca{background:#EDE9F2;color:#6E667B;box-shadow:0 0 0 2px #fff}
+.item.dz.apoio .marca{background:var(--pes3);color:var(--pes-esc);box-shadow:0 0 0 2px var(--pes)}
+.simbolos{position:absolute}
+@media(min-width:1000px){.mcorpo{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;align-items:start}.mcorpo>:not(.bairro){grid-column:1/-1}.mcorpo>.btn{justify-self:start}}
+.lbl{display:flex;flex-direction:column;font:800 16px/1.25 var(--marca)}
+.lbl small{font:400 14px/1.35 var(--sans);color:var(--mute)}
+.dz .lbl small{order:2}
 .item.trava .lbl{color:var(--mute)}
+.agora h2,.mundos>h2{font-size:clamp(24px,4vw,30px)}
+.agora .small{margin:4px 0 14px}
+.agora .itens{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));justify-items:center}
+.agora .item{width:100%;max-width:250px}
+.agora .item .node{max-width:220px}
+.agora .lbl{font-size:18px}
 .foot{padding:26px 0 10px;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
 .foot2{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 40px;font-size:15px;color:var(--mute)}
 .foot2 a,.foot2 .link{color:var(--mute)}
@@ -172,7 +188,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .cabeca{padding:18px 0 10px}
 
 /* Boas-vindas */
-.boas{padding-top:24px;padding-bottom:40px;display:grid;gap:18px}
+.boas{padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .boas h1{font-size:clamp(40px,7vw,58px);color:var(--lav)}
 .lema{font:800 20px var(--marca);color:var(--tur-esc)}
 .pills{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
@@ -204,11 +220,22 @@ svg.ic{width:20px;height:20px;flex:none}
 .pos{font-weight:700;font-size:15px;opacity:.92;white-space:nowrap}
 .track{height:6px;background:var(--lav3)}
 .track i{display:block;height:100%;background:var(--tur);transition:width .3s}
-.lbody{flex:1;padding-top:22px;padding-bottom:280px;display:flex;flex-direction:column;gap:14px}
+.licao .lbody{flex:1 0 auto;padding-top:22px;padding-bottom:26px;display:flex;flex-direction:column;gap:14px}
 .lbody h2{font-size:clamp(23px,4.4vw,30px)}
 .kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:700 13px var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--lav3);color:var(--lav);padding:5px 12px;border-radius:999px}
 .kicker svg{width:16px;height:16px}
 .ch{font-size:19px;margin:6px 0 0}
+
+/* A rua de Loom no pé da lição. Fica depois do texto, nunca por baixo dele. */
+.tela.licao{min-height:100vh;min-height:100dvh;background:linear-gradient(#DCD4EC,#F3E9EA 45%,var(--mar))}
+.rua{position:relative;flex:none;height:300px;overflow:hidden;background:linear-gradient(transparent 196px,#DDE6D7 196px 268px,#E6DFEE 268px)}
+.rua::after{content:"";position:absolute;left:0;right:0;top:283px;height:3px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 38px)}
+.rua-casas{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:1}
+.rua-guia{position:absolute;z-index:2;left:calc(50% + 260px);top:0}
+.rua-guia .guia{width:104px}
+@media(max-width:900px){.rua{height:226px;background:linear-gradient(transparent 152px,#DDE6D7 152px 204px,#E6DFEE 204px)}.rua::after{top:214px}.rua-casas{width:1843px;height:216px;top:10px}.rua-guia{left:auto;right:8px}.rua-guia .guia{width:66px}}
+/* No computador há espaço ao lado das respostas: a Silk desce pelo fio, do alto da tela. */
+@media(min-width:1100px){.rua{overflow:visible;overflow-x:clip}.rua-guia{position:fixed;left:calc(50% + 396px);top:68px}.rua-guia .guia{width:128px}.no-fio::before{content:"";display:block;width:2px;height:92px;margin:0 auto -2px;background:var(--lav2)}}
 
 /* Código */
 .code{margin:0;padding:14px 16px;background:var(--ink);color:#F2EDE6;border-radius:var(--r2);font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
@@ -279,7 +306,7 @@ svg.ic{width:20px;height:20px;flex:none}
 .conv{margin-top:20px;padding:18px;border-radius:var(--r);background:var(--papel);box-shadow:var(--sombra);display:grid;gap:12px;text-align:left;width:100%}
 
 /* Fim de missão */
-.center{text-align:center;padding:40px 0 60px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.center{text-align:center;padding:40px 18px 30px;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
 .center .guia.grande{width:130px}
 .center h2{font-size:clamp(27px,5vw,36px)}
 .center>p{color:var(--mute);max-width:32em}
@@ -333,7 +360,7 @@ html.calmo *{animation:none!important;transition:none!important}
   .mcorpo{padding:4px 12px 18px;border-left-width:7px}
   .num{width:40px;height:40px;font-size:16px}
   .tit b{font-size:19px}
-  .itens{grid-template-columns:1fr}
+  .itens{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 8px}.agora .itens{grid-template-columns:repeat(3,minmax(0,1fr))}.lbl{font-size:14px;overflow-wrap:anywhere}.lbl small{font-size:13px}.agora .lbl{font-size:14px}.marca{width:30px;height:30px}.agora .item .node{max-width:160px}
   .pos{display:none}
 }
 /* Texto do index.html para quem ainda não carregou o jogo (e para buscadores); o jogo troca este bloco ao carregar. */

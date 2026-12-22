@@ -47,6 +47,7 @@ São 10 mundos, 35 bairros, 82 lições, 410 exercícios, 35 desafios, 4 missõe
 index.html              a página do jogo
 css/jogo.css            visual isométrico (lavanda, turquesa, pêssego, sálvia e marfim)
 js/jogo.js              o motor: mapa e cidade, guias, missões, pistas, desafios, projeto, progresso, login
+js/cidade.js            a arte isométrica: a cidade do mapa, as casas das lições e a rua que aparece nas lições
 js/js-worker.js         roda o JavaScript dos desafios fora da página (com limite de 3 s)
 conteudo/
   cidade.json             os 10 mundos de Loom: nome, guia, cor, narrativa, bairros e o projeto final
