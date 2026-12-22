@@ -23,7 +23,7 @@ Quatro guias acompanham você: **Silk**, a aranha tecelã; **Milo**, o besouro c
 | 09 | Redes | JSON e dados, código assíncrono e fetch, gráficos em SVG |
 | 10 | Criação | ler um relatório HTML e o JS dele, ferramentas do navegador, imprimir e proteger, e o **projeto final** |
 
-São 10 mundos, 35 bairros, 76 lições, 380 exercícios, 35 desafios, 4 missões e 9 transferências. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
+São 10 mundos, 35 bairros, 82 lições, 410 exercícios, 35 desafios, 4 missões e 9 transferências. No projeto final você escolhe um lugar de Loom (biblioteca, mercado, jardim ou centro cultural) e cria a página dele do seu jeito: as metas conferem estrutura semântica, layout que se adapta, pelo menos uma interação em JavaScript e acessibilidade básica.
 
 ## Como se joga
 
@@ -115,7 +115,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Learn to weave the web.** A free, open source game to learn HTML, CSS and JavaScript from scratch, in Portuguese and English. The city of Loom lost its threads: every line of code you write weaves one back and raises a building. The goal is practical: being able to open, read and understand an HTML report (like the ones pandas, Jupyter, Plotly or Excel produce) and to build your own pages.
 
-- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 76 lessons, 380 exercises, 35 challenges, 4 guided missions, 9 transfer challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
+- 10 worlds (Foundations, Colors, Districts, Connections, Metropolis, Awakening, Interaction, Transformation, Networks, Creator), 82 lessons, 410 exercises, 35 challenges, 4 guided missions, 9 transfer challenges and a final project, with four guides: Silk, Milo, Luma and Nia.
 - No lives, no timers, no ranking. Three-level hints, predict-then-check previews, competence seals earned in each world’s transfer challenge (same concept, new situation, no ready-made solution), cosmetic decorations, optional diagnostic, review mode, concept notebook and a free workshop.
 - Page challenges checked against goals, JavaScript challenges running in a Web Worker, final project and workshop in a sandboxed iframe.
 - Content lives in `conteudo/cidade.json` (the worlds) and `conteudo/{html,js}/` (one district per JSON file, `{ "pt": ..., "en": ... }` texts). `testes/verificar_js.mjs` runs every JavaScript answer.
