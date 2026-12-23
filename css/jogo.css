@@ -233,9 +233,9 @@ svg.ic{width:20px;height:20px;flex:none}
 .rua-casas{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:1}
 .rua-guia{position:absolute;z-index:2;left:calc(50% + 260px);top:0}
 .rua-guia .guia{width:104px}
-@media(max-width:900px){.rua{height:226px;background:linear-gradient(transparent 152px,#DDE6D7 152px 204px,#E6DFEE 204px)}.rua::after{top:214px}.rua-casas{width:1843px;height:216px;top:10px}.rua-guia{left:auto;right:8px}.rua-guia .guia{width:66px}}
+@media(max-width:900px){.rua{height:226px;background:linear-gradient(transparent 152px,#DDE6D7 152px 204px,#E6DFEE 204px)}.rua::after{top:214px}.rua-casas{width:1843px;height:216px;top:10px}.rua-guia{left:calc(50% + 72px);top:101px}.rua-guia .guia{width:70px}}
 /* No computador há espaço ao lado das respostas: a Silk desce pelo fio, do alto da tela. */
-@media(min-width:1100px){.rua{overflow:visible;overflow-x:clip}.rua-guia{position:fixed;left:calc(50% + 396px);top:68px}.rua-guia .guia{width:128px}.no-fio::before{content:"";display:block;width:2px;height:92px;margin:0 auto -2px;background:var(--lav2)}}
+@media(min-width:1100px){.rua{overflow:visible;overflow-x:clip}.rua-guia{position:fixed;left:calc(50% + 396px);top:68px}.rua-guia .guia{width:128px}.no-fio::before{content:"";display:block;width:2px;height:92px;margin:0 auto -2px;background:#E2A63F}}
 
 /* Código */
 .code{margin:0;padding:14px 16px;background:var(--ink);color:#F2EDE6;border-radius:var(--r2);font:15px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
