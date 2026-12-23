@@ -219,8 +219,8 @@
        "en": "100 shapes"
       },
       {
-       "pt": "50% de zoom",
-       "en": "50% zoom"
+       "pt": "50% de zoom sobre uma tela de 100 pixels de lado",
+       "en": "50% zoom over a screen that is 100 pixels wide"
       }
      ],
      "certa": 0,
@@ -277,8 +277,8 @@
        "en": "you can’t check the values or read it without seeing it"
       },
       {
-       "pt": "o arquivo fica grande",
-       "en": "the file gets big"
+       "pt": "o arquivo fica grande demais para mandar por e-mail",
+       "en": "the file gets big, and then it’s hard to send it by email to anyone"
       },
       {
        "pt": "o SVG não imprime",

@@ -229,8 +229,8 @@
        "en": "at least 160px, at most one fraction"
       },
       {
-       "pt": "exatamente 160px",
-       "en": "exactly 160px"
+       "pt": "exatamente 160px, repetido em cada fração",
+       "en": "exactly 160px, repeated in every fraction"
       },
       {
        "pt": "no máximo 160px",
@@ -352,8 +352,8 @@
        "en": "only the first cell"
       },
       {
-       "pt": "a primeira coluna inteira",
-       "en": "the whole first column"
+       "pt": "a primeira coluna inteira, de cima a baixo",
+       "en": "the whole first column, from top to bottom"
       },
       {
        "pt": "nada: nome repetido dá erro",
@@ -410,8 +410,8 @@
        "en": "marks an empty cell"
       },
       {
-       "pt": "termina a linha",
-       "en": "ends the row"
+       "pt": "termina a linha da grade",
+       "en": "ends that row of the grid"
       },
       {
        "pt": "é uma classe CSS",

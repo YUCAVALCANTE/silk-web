@@ -161,8 +161,8 @@
      },
      "opcoes": [
       {
-       "pt": "O texto do relatório",
-       "en": "The report text"
+       "pt": "O texto do relatório, com todos os títulos e parágrafos",
+       "en": "The report text, with all its headings and paragraphs"
       },
       {
        "pt": "CSS, bibliotecas de JavaScript e imagens embutidas",
@@ -247,8 +247,8 @@
        "en": "the 4th row, 2nd column (counting from zero)"
       },
       {
-       "pt": "a 3ª linha, 1ª coluna",
-       "en": "the 3rd row, 1st column"
+       "pt": "a 3ª linha, 1ª coluna (contando a partir do um)",
+       "en": "the 3rd row, 1st column (counting up from number one)"
       },
       {
        "pt": "a tabela toda",
@@ -286,8 +286,8 @@
        "en": "in the CSS"
       },
       {
-       "pt": "em outro arquivo, sempre",
-       "en": "always in another file"
+       "pt": "em outro arquivo, que vem junto com ele",
+       "en": "in another file that comes with it"
       }
      ],
      "certa": 1,
@@ -318,8 +318,8 @@
      },
      "opcoes": [
       {
-       "pt": "o dado em si",
-       "en": "the data itself"
+       "pt": "o dado em si: o Python lê a cor para saber o valor",
+       "en": "the data itself: Python reads the colour to get the value"
       },
       {
        "pt": "só aparência: o dado está no texto da célula",

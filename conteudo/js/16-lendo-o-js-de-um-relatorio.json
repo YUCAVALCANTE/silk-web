@@ -136,8 +136,8 @@
        "en": "change the font"
       },
       {
-       "pt": "recarregar várias vezes",
-       "en": "reload several times"
+       "pt": "recarregar várias vezes até o navegador mostrar o número certo",
+       "en": "reload several times until the browser shows the right number"
       }
      ],
      "certa": 0,
@@ -238,8 +238,8 @@
        "en": "stays hidden"
       },
       {
-       "pt": "é criptografada pelo navegador",
-       "en": "is encrypted by the browser"
+       "pt": "é criptografada pelo navegador ao abrir",
+       "en": "is encrypted by the browser on opening"
       },
       {
        "pt": "some ao minificar",
@@ -273,8 +273,8 @@
        "en": "A spreadsheet format"
       },
       {
-       "pt": "Um erro de digitação",
-       "en": "A typo"
+       "pt": "Um erro de digitação que faz a página parar de funcionar",
+       "en": "A typo in a script that makes the whole page stop working"
       }
      ],
      "certa": 0,

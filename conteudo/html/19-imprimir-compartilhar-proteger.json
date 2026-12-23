@@ -101,8 +101,8 @@
        "en": "turns into text"
       },
       {
-       "pt": "vai anexado sozinho",
-       "en": "gets attached automatically"
+       "pt": "vai anexado sozinho, porque o e-mail acha a imagem",
+       "en": "gets attached automatically, because email finds the image"
       }
      ],
      "certa": 1,
@@ -201,8 +201,8 @@
        "en": "is encrypted"
       },
       {
-       "pt": "some ao enviar por e-mail",
-       "en": "disappears when emailed"
+       "pt": "some ao enviar por e-mail, porque estava escondida",
+       "en": "disappears when emailed, because it was hidden there"
       }
      ],
      "certa": 1,
@@ -228,8 +228,8 @@
        "en": "each manager can see everyone’s data in the code"
       },
       {
-       "pt": "o filtro fica lento",
-       "en": "the filter gets slow"
+       "pt": "o filtro fica lento quando há muitos gerentes na lista",
+       "en": "the filter gets slow when there are too many managers in the list"
       },
       {
        "pt": "o gráfico some",
@@ -290,8 +290,8 @@
        "en": "don’t open it; report it to security"
       },
       {
-       "pt": "encaminhar aos colegas",
-       "en": "forward it to colleagues"
+       "pt": "encaminhar aos colegas e perguntar",
+       "en": "forward it to colleagues and ask them"
       },
       {
        "pt": "abrir no celular",
@@ -313,8 +313,8 @@
      },
      "opcoes": [
       {
-       "pt": "Só o que aparece na tela",
-       "en": "Only what shows on screen"
+       "pt": "Só o que aparece na tela quando o relatório é aberto no navegador",
+       "en": "Only what shows on screen when the report is opened in the browser"
       },
       {
        "pt": "Comentários, atributos data-, elementos escondidos e JSON em scripts",

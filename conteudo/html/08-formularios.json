@@ -103,8 +103,8 @@
        "en": "Only on phones"
       },
       {
-       "pt": "Só se for required",
-       "en": "Only if required"
+       "pt": "Sim, desde que o campo seja required e o texto diga o que escrever",
+       "en": "Yes, as long as the field is required and the text says what to type"
       }
      ],
      "certa": 1,
@@ -249,8 +249,8 @@
        "en": "submits the form"
       },
       {
-       "pt": "apaga os campos",
-       "en": "clears the fields"
+       "pt": "apaga os campos do formulário",
+       "en": "clears the fields in the form"
       },
       {
        "pt": "abre uma nova aba",
