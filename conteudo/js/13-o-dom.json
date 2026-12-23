@@ -182,8 +182,8 @@
     },
     {
      "texto": {
-      "pt": "innerHTML troca o HTML de dentro, interpretando tags. É o que os relatórios usam para montar tabelas com template literals. Poderoso, mas perigoso com dados de fora (você vai ver por quê no mundo 16).",
-      "en": "innerHTML replaces the HTML inside, interpreting tags. It’s what reports use to build tables with template literals. Powerful, but dangerous with outside data (you’ll see why in world 16)."
+      "pt": "innerHTML troca o HTML de dentro, interpretando tags. É o que os relatórios usam para montar tabelas com template literals. Poderoso, mas perigoso com dados de fora (você vai ver por quê no mundo 10).",
+      "en": "innerHTML replaces the HTML inside, interpreting tags. It’s what reports use to build tables with template literals. Powerful, but dangerous with outside data (you’ll see why in world 10)."
      },
      "codigo": "const dados = [{ r: \"Sul\", v: 120 }, { r: \"Norte\", v: 80 }];\nconst corpo = document.querySelector(\"tbody\");\ncorpo.innerHTML = dados\n  .map(d => `<tr><td>${d.r}</td><td>${d.v}</td></tr>`)\n  .join(\"\");"
     },

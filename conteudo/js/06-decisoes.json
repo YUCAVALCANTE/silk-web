@@ -142,8 +142,8 @@
     },
     {
      "texto": {
-      "pt": "Para traduzir códigos em nomes, um objeto costuma ser mais limpo que switch: const nomes = { 1: \"jan\", 2: \"fev\" }; nomes[mes]. Você verá objetos no mundo 11.",
-      "en": "To translate codes into names, an object is often cleaner than switch: const nomes = { 1: \"jan\", 2: \"fev\" }; nomes[mes]. You’ll see objects in world 11."
+      "pt": "Para traduzir códigos em nomes, um objeto costuma ser mais limpo que switch: const nomes = { 1: \"jan\", 2: \"fev\" }; nomes[mes]. Você verá objetos no último bairro deste mundo.",
+      "en": "To translate codes into names, an object is often cleaner than switch: const nomes = { 1: \"jan\", 2: \"fev\" }; nomes[mes]. You’ll see objects in the last district of this world."
      }
     }
    ],

@@ -19,8 +19,8 @@
    "cartoes": [
     {
      "texto": {
-      "pt": "SVG é HTML para desenho: formas descritas em texto, que não perdem qualidade no zoom. Muitos gráficos de relatório (matplotlib, Plotly, D3) são SVG por dentro.",
-      "en": "SVG is HTML for drawing: shapes described as text that stay sharp at any zoom. Many report charts (matplotlib, Plotly, D3) are SVG inside."
+      "pt": "SVG é HTML para desenho: formas descritas em texto, que não perdem qualidade no zoom. Muitos gráficos de relatório (Plotly, D3) são SVG por dentro. O matplotlib costuma gerar PNG, mas também salva em SVG se você pedir.",
+      "en": "SVG is HTML for drawing: shapes described as text that stay sharp at any zoom. Many report charts (Plotly, D3) are SVG inside. Matplotlib usually produces PNG, but it can also save SVG if you ask for it."
      },
      "codigo": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <rect x=\"10\" y=\"40\" width=\"40\" height=\"70\" fill=\"#1f4fbf\"/>\n  <rect x=\"70\" y=\"20\" width=\"40\" height=\"90\" fill=\"#1f4fbf\"/>\n  <rect x=\"130\" y=\"60\" width=\"40\" height=\"50\" fill=\"#d62828\"/>\n  <line x1=\"0\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#111\"/>\n  <text x=\"190\" y=\"30\" font-size=\"14\">Vendas</text>\n</svg>",
      "previa": "<svg width=\"240\" height=\"120\" viewBox=\"0 0 240 120\">\n  <rect x=\"10\" y=\"40\" width=\"40\" height=\"70\" fill=\"#1f4fbf\"/>\n  <rect x=\"70\" y=\"20\" width=\"40\" height=\"90\" fill=\"#1f4fbf\"/>\n  <rect x=\"130\" y=\"60\" width=\"40\" height=\"50\" fill=\"#d62828\"/>\n  <line x1=\"0\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#111\"/>\n  <text x=\"190\" y=\"30\" font-size=\"14\">Vendas</text>\n</svg>"

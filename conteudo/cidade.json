@@ -426,11 +426,11 @@
      "en": "The services bar"
     },
     "enunciado": {
-     "pt": "A praça já está organizada; agora a barra de serviços precisa do mesmo cuidado. Faça a .servicos virar flex, com os serviços espalhados de ponta a ponta (o espaço sobra entre eles), centralizados na vertical e quebrando linha quando faltar espaço. O Farol é o mais procurado: leve-o para o começo da barra sem mexer no HTML.",
-     "en": "The square is organised; now the services bar needs the same care. Make .servicos a flex container, with the services spread from end to end (the leftover space goes between them), vertically centered and wrapping when space runs out. The Lighthouse is the most visited: move it to the start of the bar without touching the HTML."
+     "pt": "A praça já está organizada; agora a barra de serviços precisa do mesmo cuidado. Faça a .servicos virar flex, com os serviços espalhados de ponta a ponta (o espaço sobra entre eles), centralizados na vertical e quebrando linha quando faltar espaço. O Farol é o mais procurado: mova o link dele para o começo da barra, no HTML, para o teclado e o leitor de tela também passarem por ele primeiro.",
+     "en": "The square is organised; now the services bar needs the same care. Make .servicos a flex container, with the services spread from end to end (the leftover space goes between them), vertically centered and wrapping when space runs out. The Lighthouse is the most visited: move its link to the start of the bar, in the HTML, so the keyboard and screen readers also get to it first."
     },
     "inicial": "<style>\n  .servicos { }\n  .servico { border: 2px solid #63508D; padding: 8px 12px; }\n</style>\n<nav class=\"servicos\">\n  <a class=\"servico\" href=\"#\">Correio</a>\n  <a class=\"servico\" href=\"#\">Biblioteca</a>\n  <a class=\"servico\" href=\"#\">Mercado</a>\n  <a class=\"servico farol\" href=\"#\">Farol</a>\n</nav>\n",
-    "solucao": "<style>\n  .servicos {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    flex-wrap: wrap;\n  }\n  .servico { border: 2px solid #63508D; padding: 8px 12px; }\n  .farol { order: -1; }\n</style>\n<nav class=\"servicos\">\n  <a class=\"servico\" href=\"#\">Correio</a>\n  <a class=\"servico\" href=\"#\">Biblioteca</a>\n  <a class=\"servico\" href=\"#\">Mercado</a>\n  <a class=\"servico farol\" href=\"#\">Farol</a>\n</nav>\n",
+    "solucao": "<style>\n  .servicos {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    flex-wrap: wrap;\n  }\n  .servico { border: 2px solid #63508D; padding: 8px 12px; }\n</style>\n<nav class=\"servicos\">\n  <a class=\"servico farol\" href=\"#\">Farol</a>\n  <a class=\"servico\" href=\"#\">Correio</a>\n  <a class=\"servico\" href=\"#\">Biblioteca</a>\n  <a class=\"servico\" href=\"#\">Mercado</a>\n</nav>\n",
     "checagens": [
      {
       "descricao": {
@@ -474,26 +474,18 @@
      },
      {
       "descricao": {
-       "pt": "O Farol vem primeiro (order negativo)",
-       "en": "The Lighthouse comes first (negative order)"
+       "pt": "O Farol é o primeiro link no HTML",
+       "en": "The Lighthouse is the first link in the HTML"
       },
-      "sel": ".farol",
-      "css": {
-       "order": [
-        "-1",
-        "-2",
-        "-3",
-        "-10",
-        "-99"
-       ]
-      }
+      "sel": ".servico:first-child",
+      "texto": "Farol"
      }
     ],
     "pistas": [
      {
       "texto": {
-       "pt": "O eixo principal é a linha da barra. justify-content cuida desse eixo; align-items cuida do outro. A ordem visual dos itens pode mudar com order, sem tocar no HTML.",
-       "en": "The main axis is the bar's line. justify-content handles that axis; align-items handles the other one. The visual order can change with order, without touching the HTML."
+       "pt": "O eixo principal é a linha da barra. justify-content cuida desse eixo; align-items cuida do outro. order só muda a ordem na tela, e o teclado segue o HTML. Por isso, quando a ordem importa, mude o próprio HTML.",
+       "en": "The main axis is the bar's line. justify-content handles that axis; align-items handles the other one. order only changes the order on screen, and the keyboard follows the HTML. So when the order matters, change the HTML itself."
       }
      },
      {
@@ -501,7 +493,7 @@
        "pt": "Num menu de bancos:",
        "en": "In a bench menu:"
       },
-      "codigo": ".bancos { display: flex; justify-content: space-around; }\n.bancos .favorito { order: -1; }"
+      "codigo": "<style>\n  .bancos { display: flex; justify-content: space-around; }\n</style>\n<div class=\"bancos\">\n  <a class=\"banco favorito\" href=\"#\">Sombra</a>\n  <a class=\"banco\" href=\"#\">Fonte</a>\n</div>"
      }
     ]
    },

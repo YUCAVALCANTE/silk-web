@@ -141,8 +141,8 @@
       "en": "January is zero"
      },
      "texto": {
-      "pt": "Datas: new Date(\"2026-03-15\") cria uma data. getFullYear(), getMonth() (de 0 a 11! janeiro é 0) e getDate(). Para mostrar no padrão brasileiro: toLocaleDateString(\"pt-BR\"). Datas em texto no formato \"AAAA-MM-DD\" se ordenam corretamente como texto.",
-      "en": "Dates: new Date(\"2026-03-15\") creates a date. getFullYear(), getMonth() (0 to 11! January is 0) and getDate(). To show in Brazilian format: toLocaleDateString(\"pt-BR\"). Dates as \"YYYY-MM-DD\" text sort correctly as text."
+      "pt": "Datas: new Date(2026, 2, 15) cria o dia 15 de março no seu fuso. Depois, use getFullYear(), getMonth() (de 0 a 11! janeiro é 0) e getDate(). Cuidado com new Date(\"2026-03-15\"): o texto só com a data vale como meia-noite UTC, e no Brasil isso ainda é dia 14. Para mostrar no padrão brasileiro: toLocaleDateString(\"pt-BR\"). Datas em texto no formato \"AAAA-MM-DD\" se ordenam corretamente como texto.",
+      "en": "Dates: new Date(2026, 2, 15) creates March 15 in your time zone. Then use getFullYear(), getMonth() (0 to 11! January is 0) and getDate(). Watch out for new Date(\"2026-03-15\"): date-only text means midnight UTC, which is still the 14th in Brazil or New York. To show in Brazilian format: toLocaleDateString(\"pt-BR\"). Dates as \"YYYY-MM-DD\" text sort correctly as text."
      },
      "codigo": "const d = new Date(2026, 2, 15);   // mês 2 = março\nconsole.log(d.getMonth());           // 2\nconsole.log(d.toLocaleDateString(\"pt-BR\"));  // 15/03/2026"
     }

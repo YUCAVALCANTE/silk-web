@@ -112,8 +112,8 @@
    "cartoes": [
     {
      "texto": {
-      "pt": "Os dados de um relatório quase sempre são uma LISTA DE OBJETOS: cada objeto é uma linha da tabela. Tudo do mundo anterior funciona aqui.",
-      "en": "Report data is almost always a LIST OF OBJECTS: each object is a table row. Everything from the previous world works here."
+      "pt": "Os dados de um relatório quase sempre são uma LISTA DE OBJETOS: cada objeto é uma linha da tabela. Tudo do bairro anterior funciona aqui.",
+      "en": "Report data is almost always a LIST OF OBJECTS: each object is a table row. Everything from the previous district works here."
      },
      "codigo": "const linhas = [\n  { regiao: \"Sul\", vendas: 120 },\n  { regiao: \"Norte\", vendas: 80 },\n  { regiao: \"Leste\", vendas: 300 }\n];\nconst total = linhas.reduce((s, l) => s + l.vendas, 0);\nconsole.log(total);   // 500\nconsole.log(linhas.filter(l => l.vendas > 100).map(l => l.regiao).join(\", \"));  // Sul, Leste"
     },
@@ -139,8 +139,8 @@
      "codigo": "const linhas = [{ v: 120 }, { v: 80 }, { v: 300 }];\nconsole.log(linhas.reduce((s, l) => s + l.v, 0));",
      "resposta": "500",
      "explicacao": {
-      "pt": "Soma o campo vendas de cada linha.",
-      "en": "Sums the vendas field of each row."
+      "pt": "Soma o campo v de cada linha.",
+      "en": "Sums the v field of each row."
      }
     },
     {
