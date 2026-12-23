@@ -147,8 +147,8 @@
        "en": "Inside an <li>"
       },
       {
-       "pt": "Fora da <ul>",
-       "en": "Outside the <ul>"
+       "pt": "Fora da <ul>, logo depois dela",
+       "en": "Outside the <ul>, right after it"
       },
       {
        "pt": "No <head>",
@@ -242,8 +242,8 @@
      },
      "opcoes": [
       {
-       "pt": "uma tabela",
-       "en": "a table"
+       "pt": "uma tabela de uma linha só",
+       "en": "a table with a single row"
       },
       {
        "pt": "uma lista de links",

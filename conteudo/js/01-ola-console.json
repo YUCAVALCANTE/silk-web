@@ -215,8 +215,8 @@
        "en": "the internet is down"
       },
       {
-       "pt": "o número é grande demais",
-       "en": "the number is too big"
+       "pt": "o número guardado em totl é grande demais para o console",
+       "en": "the number stored in totl is too big for the console"
       },
       {
        "pt": "falta CSS",

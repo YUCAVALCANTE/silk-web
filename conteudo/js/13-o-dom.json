@@ -97,8 +97,8 @@
        "en": "querySelector didn’t find the element"
       },
       {
-       "pt": "o texto é grande demais",
-       "en": "the text is too long"
+       "pt": "o texto do elemento é grande demais",
+       "en": "the element’s text is too long to be read"
       },
       {
        "pt": "falta internet",

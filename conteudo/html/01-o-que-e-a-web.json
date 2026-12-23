@@ -161,8 +161,8 @@
        "en": "Text (code) that it reads and draws"
       },
       {
-       "pt": "Um programa instalado",
-       "en": "An installed program"
+       "pt": "Um programa que é instalado e depois desenha a tela",
+       "en": "A program that gets installed and then draws the screen"
       },
       {
        "pt": "Uma planilha",
@@ -196,8 +196,8 @@
        "en": "only opens in Excel"
       },
       {
-       "pt": "precisa de um servidor",
-       "en": "needs a server"
+       "pt": "não abre: toda página precisa de um servidor ligado",
+       "en": "doesn’t open: every page needs a running web server"
       }
      ],
      "certa": 1,
@@ -332,8 +332,8 @@
        "en": "An element"
       },
       {
-       "pt": "Um comentário",
-       "en": "A comment"
+       "pt": "Um comentário para quem lê",
+       "en": "A comment for the reader"
       }
      ],
      "certa": 1,

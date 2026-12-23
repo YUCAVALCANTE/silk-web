@@ -106,8 +106,8 @@
        "en": "Infinite loop: i never changes"
       },
       {
-       "pt": "Falta ponto e vírgula",
-       "en": "Missing semicolon"
+       "pt": "Falta ponto e vírgula depois do while",
+       "en": "There’s a missing semicolon after the while"
       },
       {
        "pt": "while não existe",

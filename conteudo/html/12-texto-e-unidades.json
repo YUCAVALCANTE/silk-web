@@ -83,8 +83,8 @@
        "en": "It’s mandatory"
       },
       {
-       "pt": "O navegador exige",
-       "en": "The browser requires it"
+       "pt": "O navegador exige: números à esquerda são lidos como se fossem texto",
+       "en": "The browser requires it: numbers on the left are read as text"
       }
      ],
      "certa": 1,
@@ -110,8 +110,8 @@
        "en": "It’s the fallback if the others aren’t on the device"
       },
       {
-       "pt": "Para ficar em negrito",
-       "en": "To make it bold"
+       "pt": "Para tirar os enfeites das letras das fontes que vêm antes",
+       "en": "To strip the decorations from the fonts listed before it"
       },
       {
        "pt": "Não precisa",
@@ -260,8 +260,8 @@
        "en": "the full window width"
       },
       {
-       "pt": "a altura da janela",
-       "en": "the window height"
+       "pt": "a altura da janela inteira",
+       "en": "the full height of the window"
       },
       {
        "pt": "100% do pai",

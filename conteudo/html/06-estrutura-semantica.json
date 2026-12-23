@@ -108,8 +108,8 @@
      },
      "opcoes": [
       {
-       "pt": "Sim, cada uma tem um estilo forte",
-       "en": "Yes, each has a strong style"
+       "pt": "Sim: cada uma tem um estilo forte, com cor, borda e tamanho",
+       "en": "Yes: each has a strong style, with its own colour, border and size"
       },
       {
        "pt": "Quase nada: elas dizem o papel, o visual é do CSS",
@@ -213,8 +213,8 @@
      "codigo": "<div>A</div><div>B</div>",
      "opcoes": [
       {
-       "pt": "A e B na mesma linha",
-       "en": "A and B on the same line"
+       "pt": "A e B na mesma linha, lado a lado",
+       "en": "A and B on the same line, side by side"
       },
       {
        "pt": "A e B em linhas separadas",

@@ -96,8 +96,8 @@
        "en": "top/bottom 10, sides 20"
       },
       {
-       "pt": "esquerda 10, direita 20",
-       "en": "left 10, right 20"
+       "pt": "esquerda 10 e direita 20, só nas laterais",
+       "en": "left 10 and right 20, only on the sides"
       },
       {
        "pt": "tudo 30",
@@ -238,8 +238,8 @@
      },
      "opcoes": [
       {
-       "pt": "Sim",
-       "en": "Yes"
+       "pt": "Sim: width vale para qualquer elemento",
+       "en": "Yes: width works on any element at all"
       },
       {
        "pt": "Não: elementos inline ignoram width",

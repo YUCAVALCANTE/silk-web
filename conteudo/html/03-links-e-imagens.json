@@ -252,8 +252,8 @@
        "en": "No: it’s a void element"
       },
       {
-       "pt": "Só se tiver alt",
-       "en": "Only if it has alt"
+       "pt": "Só quando a imagem tem alt",
+       "en": "Only when the image has alt text"
       },
       {
        "pt": "Só no Chrome",

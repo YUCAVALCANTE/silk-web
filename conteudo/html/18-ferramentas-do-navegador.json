@@ -68,8 +68,8 @@
        "en": "it lost to a stronger rule"
       },
       {
-       "pt": "ela foi apagada do arquivo",
-       "en": "it was deleted from the file"
+       "pt": "ela foi apagada do arquivo pelo navegador",
+       "en": "it was deleted from the file by the browser"
       },
       {
        "pt": "ela só vale no celular",
@@ -122,8 +122,8 @@
      },
      "opcoes": [
       {
-       "pt": "No código-fonte (Ctrl+U)",
-       "en": "In the source (Ctrl+U)"
+       "pt": "No código-fonte da página (Ctrl+U)",
+       "en": "In the page’s source code (Ctrl+U)"
       },
       {
        "pt": "Na aba Elementos (F12)",
@@ -303,8 +303,8 @@
        "en": "missing CSS"
       },
       {
-       "pt": "a tabela está errada",
-       "en": "the table is wrong"
+       "pt": "a tabela está errada e o Plotly não soube ler os números",
+       "en": "the table is wrong and Plotly couldn’t read its numbers"
       },
       {
        "pt": "o charset",

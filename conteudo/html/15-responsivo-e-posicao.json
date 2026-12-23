@@ -138,8 +138,8 @@
        "en": "base CSS is for phones and media queries add for big screens"
       },
       {
-       "pt": "só funciona no celular",
-       "en": "it only works on phones"
+       "pt": "o site só funciona no celular, e quem abre no computador vê um aviso para trocar",
+       "en": "the site only works on phones, and desktop visitors get a notice"
       },
       {
        "pt": "usar app",
@@ -506,8 +506,8 @@
        "en": "that everything is fine"
       },
       {
-       "pt": "defeito do navegador",
-       "en": "a browser bug"
+       "pt": "defeito do navegador: zoom alto sempre corta",
+       "en": "a browser bug: high zoom always cuts things off"
       },
       {
        "pt": "falta de z-index",
@@ -560,8 +560,8 @@
      },
      "opcoes": [
       {
-       "pt": "o modo de dispositivo das ferramentas de desenvolvedor",
-       "en": "the device mode in the developer tools"
+       "pt": "o modo de dispositivo do navegador (F12)",
+       "en": "the browser's device mode (F12)"
       },
       {
        "pt": "imprimir a página",

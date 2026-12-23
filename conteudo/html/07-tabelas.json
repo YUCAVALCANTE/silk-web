@@ -123,8 +123,8 @@
      },
      "opcoes": [
       {
-       "pt": "O navegador recusa a tabela",
-       "en": "The browser rejects the table"
+       "pt": "O navegador recusa a tabela e mostra uma mensagem de erro no lugar",
+       "en": "The browser rejects the table and shows an error instead"
       },
       {
        "pt": "As células daquela linha ficam deslocadas para a esquerda",
@@ -245,8 +245,8 @@
      "codigo": "<tr><th>Sul</th><td>120</td></tr>",
      "opcoes": [
       {
-       "pt": "Num <td>",
-       "en": "In a <td>"
+       "pt": "Num <td> comum, igual aos outros valores",
+       "en": "In a plain <td>, just like all the other values"
       },
       {
        "pt": "Num <th> no começo da linha",

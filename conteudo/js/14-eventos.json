@@ -245,8 +245,8 @@
        "en": "Hides the row (hidden attribute)"
       },
       {
-       "pt": "Apaga a linha do arquivo",
-       "en": "Deletes the row from the file"
+       "pt": "Apaga a linha do arquivo para sempre",
+       "en": "Deletes the row from the file for good"
       },
       {
        "pt": "Pinta de cinza",

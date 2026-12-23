@@ -102,8 +102,8 @@
      },
      "opcoes": [
       {
-       "pt": "trocar <p> por <h1>",
-       "en": "swap <p> for <h1>"
+       "pt": "trocar o <p> por um <h1> bem grande",
+       "en": "swap the <p> for a nice big <h1>"
       },
       {
        "pt": "mudar o tamanho com CSS",

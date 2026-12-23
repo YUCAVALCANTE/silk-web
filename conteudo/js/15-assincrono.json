@@ -90,8 +90,8 @@
        "en": "inside an async function (or at a module’s top level)"
       },
       {
-       "pt": "em qualquer lugar",
-       "en": "anywhere"
+       "pt": "em qualquer lugar, desde que haja um fetch na mesma linha",
+       "en": "anywhere, as long as there’s a fetch on that same line"
       },
       {
        "pt": "dentro de if",
@@ -219,8 +219,8 @@
        "en": "CSS is missing"
       },
       {
-       "pt": "O JSON é grande",
-       "en": "The JSON is big"
+       "pt": "O JSON é grande demais para abrir sem internet",
+       "en": "The JSON is too big to open while offline"
       },
       {
        "pt": "Falta o charset",

@@ -52,8 +52,8 @@
      },
      "opcoes": [
       {
-       "pt": "Em cada filho",
-       "en": "On each child"
+       "pt": "Em cada um dos filhos",
+       "en": "On each one of the children"
       },
       {
        "pt": "No pai (contêiner)",
@@ -392,8 +392,8 @@
        "en": "in HTML order, which may not match the screen"
       },
       {
-       "pt": "primeiro, como na tela",
-       "en": "first, as on screen"
+       "pt": "primeiro, porque o Tab segue o que aparece na tela",
+       "en": "first, because Tab follows whatever shows on screen"
       },
       {
        "pt": "nunca",
@@ -501,8 +501,8 @@
        "en": "the same size"
       },
       {
-       "pt": "com metade",
-       "en": "with half"
+       "pt": "com metade do espaço, porque 1 é a metade de 2",
+       "en": "with half the space, because 1 is half of 2"
       },
       {
        "pt": "embaixo do primeiro",
