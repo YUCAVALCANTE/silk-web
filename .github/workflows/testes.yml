@@ -6,6 +6,7 @@ name: Testes
 # auditoria de acessibilidade (axe-core, reflow e alvos de toque) no computador e no celular.
 on:
   push:
+    branches: [main]  # nas outras branches, os testes rodam no pull request
   pull_request:
 
 permissions:
