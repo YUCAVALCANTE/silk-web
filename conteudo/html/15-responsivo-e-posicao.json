@@ -187,8 +187,8 @@
     },
     {
      "texto": {
-      "pt": "z-index decide quem fica na frente quando caixas se sobrepõem: o maior fica por cima. Só vale em elementos com position diferente de static.",
-      "en": "z-index decides who’s in front when boxes overlap: the higher one is on top. It only works on elements with a position other than static."
+      "pt": "z-index decide quem fica na frente quando caixas se sobrepõem: o maior fica por cima. Vale em elementos com position diferente de static e também nos itens de um flex ou de um grid.",
+      "en": "z-index decides who’s in front when boxes overlap: the higher one is on top. It works on elements with a position other than static, and also on flex and grid items."
      }
     }
    ],
