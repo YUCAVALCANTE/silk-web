@@ -348,7 +348,12 @@ function startAquece(){lsSet(KVOLTA,String(diaN()));const ls=ALL.filter(l=>S.don
   if(!qs.length)return render();iniciar({id:'__aquece',t:L('Aquecimento','Warm-up'),cards:[],qs},'treino');R.aquece=true}
 function marcarDia(){const h=diaN();S.dias=S.dias||[];if(!S.dias.includes(h))S.dias.push(h);S.dias=S.dias.filter(d=>h-d<60)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&U){clearTimeout(nuvemT);nuvemT=setTimeout(enviar,600)}};
-async function enviar(){if(!sb||!U)return;const {error}=await sb.from('progresso_web').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
+// lido: o progresso da conta já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
+let lido=false;
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+async function ler(){const quem=U.id;const {data,error}=await sb.from('progresso_web').select('dados').eq('user_id',quem).maybeSingle();
+  if(error||!U||U.id!==quem)return false;lido=true;S=juntar(S,data&&data.dados);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true}
+async function enviar(){if(!sb||!U)return;if(!lido&&!await ler()){if(U)toast(t('offline'));return}const {error}=await sb.from('progresso_web').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
 // Junta o progresso do navegador com o da conta: nada que foi feito em um dos dois se perde.
 function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assign({},b.done||{},a.done||{});
   const rev=Object.assign({},b.rev||{});Object.entries(a.rev||{}).forEach(([k,v])=>{if(!rev[k]||v.t>=rev[k].t)rev[k]=v});
@@ -364,9 +369,9 @@ async function conectar(){
 }
 async function entrou(ses){
   if(!ses){U=null;auth='fora';render();return}
-  U=ses.user;auth='dentro';
-  const {data,error}=await sb.from('progresso_web').select('dados').eq('user_id',U.id).maybeSingle();
-  if(error)toast(t('offline'));S=juntar(S,data&&data.dados);save();render();
+  U=ses.user;auth='dentro';lido=false;
+  if(await ler())save();else if(U)toast(t('offline'));
+  render();
 }
 function entrar(p){if(!sb)return;sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='azure'?{scopes:'email'}:{})})}
 async function sair(){clearTimeout(nuvemT);if(sb&&U)await enviar();U=null;S=novoS();save();auth='fora';if(sb)await sb.auth.signOut();render()}
