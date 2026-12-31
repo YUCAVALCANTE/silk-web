@@ -1,13 +1,14 @@
 // Deixa o Silk.web jogável sem internet depois da primeira visita.
 // Arquivos do próprio jogo: tenta a rede primeiro (para as atualizações chegarem) e usa a cópia guardada se estiver offline.
 // Fontes e bibliotecas do jsDelivr: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
-const VERSAO = 'silk-web-v3';
+const VERSAO = 'silk-web-v4';
 const BASICO = [
   "./",
   "index.html",
   "css/jogo.css",
   "js/jogo.js",
   "js/cidade.js",
+  "js/espera.js",
   "js/js-worker.js",
   "manifest.webmanifest",
   "img/icone.svg",

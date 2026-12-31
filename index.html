@@ -132,6 +132,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/jogo.css">
+<!-- com JavaScript, o texto estático (para buscadores e para quem não tem JavaScript) não pisca antes de o jogo abrir -->
+<script>document.documentElement.classList.add('com-js')</script>
 <script src="/code-fauna/js/medicao.js" defer></script>
 </head>
 <body>
@@ -163,6 +165,7 @@
 <!-- Certificado com código de validação: ajudante comum da Code Fauna, na mesma origem (yucavalcante.com/code-fauna/). -->
 <script src="/code-fauna/js/vendor/qrcode.js" defer></script>
 <script src="/code-fauna/js/certificado.js" defer></script>
+<script src="js/espera.js"></script>
 <script src="js/cidade.js"></script>
 <script src="js/jogo.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
