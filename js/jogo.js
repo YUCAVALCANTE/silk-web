@@ -50,7 +50,7 @@ welT:'Learn to weave the web.',welSub:'Aprenda HTML, CSS e JavaScript reconstrui
 welTx:'Comece agora: a primeira lição é livre, sem conta. Para continuar, entre com uma conta grátis. O que você já fez vai junto, e o progresso fica salvo em qualquer aparelho.',
 comecar:'Começar a jornada',semConta:'Primeira lição sem conta',ouConta:'ou entre para salvar na nuvem:',entrarCurto:'Entrar',
 convT:'Quer guardar seu progresso?',convTx:'Entre com um clique e o seu progresso fica salvo na sua conta, em qualquer aparelho. É grátis, e o que você já fez aqui vai junto.',convNao:'Agora não',salvarNuvem:'Entrar para salvar na nuvem',withGh:'Entrar com GitHub',withGo:'Entrar com Google',withMs:'Entrar com Microsoft',priv:'Guardamos o seu nome, e-mail, foto do perfil e progresso, só para salvar o seu jogo. Não mandamos e-mails. Dá para baixar ou apagar tudo quando quiser.',pedeT:'Entre para continuar',pedeTx:'A primeira lição é livre. Para continuar, entre com a sua conta: é grátis, e o que você já fez neste aparelho vai junto.',mesmaConta:'Entre sempre com a mesma conta. Com outro e-mail, o jogo abre uma conta separada, sem o seu progresso.',entrarNaoDeu:'Não deu para entrar',contaDenovo:'Tentar de novo',
-carregando:'Carregando a cidade…',nuvem:'Progresso salvo na sua conta',logout:'Sair',offline:'Sem conexão com a conta agora: o progresso fica neste aparelho e sobe quando voltar.',voltar:'Voltar ao mapa',fechar:'Fechar',
+carregando:'Carregando a cidade…',nuvem:'Progresso salvo na sua conta',logout:'Sair',sairManter:'Sair e manter o progresso aqui',sairFalha:'A conta não respondeu, então o último progresso ainda não subiu. Se sair agora, ele continua neste aparelho e sobe quando você entrar de novo',resetConta:'Apagar progresso neste aparelho e na conta',offline:'Sem conexão com a conta agora: o progresso fica neste aparelho e sobe quando voltar.',voltar:'Voltar ao mapa',fechar:'Fechar',
 narrativa:'Abertura',
 voltaT:'Que bom te ver de volta!',voltaTx:'Faz {n} dias desde a última visita. Que tal 3 perguntas rápidas de onde você parou, para esquentar antes de seguir?',aquecer:'Aquecer (3 perguntas)',pularAquece:'Seguir direto',aqueceT:'Aquecimento',fimAquece:'Aquecido!',fimAqueceTx:'A memória voltou. Agora é seguir de onde você parou.',continuarL:'Continuar: {l}',
 metaT:'Qual é a sua meta?',metaTx:'Quantos dias por semana você quer estudar? Uma meta pequena que você cumpre vale mais que uma grande. Dá para mudar quando quiser.',metaN:'{n} dias',metaAgoraNao:'Agora não',metaCombinada:'Combinado: {n} dias por semana.',lembrete:'Pôr lembrete no calendário',lembreteTx:'Baixa um arquivo de calendário com um lembrete às 19h nos seus dias de estudo. Abra no celular ou no computador para adicionar.',lembreteNome:'Silk.web: uma lição (uns 5 min)',metaLinha:'Meta: {n} dias/semana',definirMeta:'Definir uma meta semanal',mudar:'mudar',diasMeta:'{n} de {m} dias da sua meta nesta semana',diasMetaCurto:'{n}/{m} dias',diasSemana:'{n} dias de estudo nesta semana',diasSemana1:'1 dia de estudo nesta semana',diasSemanaCurto:'{n} na semana',metaCumprida:'Meta da semana cumprida!',
@@ -103,7 +103,7 @@ welT:'Learn to weave the web.',welSub:'Learn HTML, CSS and JavaScript by rebuild
 welTx:'Start now: the first lesson is open, no account needed. To continue, sign in with a free account. What you have done comes along, and your progress is saved on any device.',
 comecar:'Start the journey',semConta:'First lesson without an account',ouConta:'or sign in to save to the cloud:',entrarCurto:'Sign in',
 convT:'Want to keep your progress?',convTx:'Sign in with one click and your progress is saved to your account, on any device. It is free, and what you have done here comes along.',convNao:'Not now',salvarNuvem:'Sign in to save to the cloud',withGh:'Sign in with GitHub',withGo:'Sign in with Google',withMs:'Sign in with Microsoft',priv:'We keep your name, e-mail, profile picture and progress, only to save your game. We send no e-mails. You can download or delete everything whenever you like.',pedeT:'Sign in to continue',pedeTx:'The first lesson is open to everyone. To continue, sign in with your account: it is free, and what you have done on this device comes along.',mesmaConta:'Always sign in with the same account. With another e-mail, the game opens a separate account, without your progress.',entrarNaoDeu:'Could not sign in',contaDenovo:'Try again',
-carregando:'Loading the city…',nuvem:'Progress saved to your account',logout:'Sign out',offline:'Cannot reach your account right now: progress stays on this device and syncs when it is back.',voltar:'Back to the map',fechar:'Close',
+carregando:'Loading the city…',nuvem:'Progress saved to your account',logout:'Sign out',sairManter:'Sign out and keep progress here',sairFalha:'The account did not respond, so your latest progress has not been uploaded yet. If you sign out now, it stays on this device and uploads when you sign in again',resetConta:'Reset progress on this device and in the account',offline:'Cannot reach your account right now: progress stays on this device and syncs when it is back.',voltar:'Back to the map',fechar:'Close',
 narrativa:'Opening',
 voltaT:'Good to see you back!',voltaTx:'It has been {n} days since your last visit. How about 3 quick questions from where you stopped, to warm up before moving on?',aquecer:'Warm up (3 questions)',pularAquece:'Skip ahead',aqueceT:'Warm-up',fimAquece:'Warmed up!',fimAqueceTx:'It is coming back. Now pick up where you left off.',continuarL:'Continue: {l}',
 metaT:'What is your goal?',metaTx:'How many days a week do you want to study? A small goal you keep beats a big one you miss. You can change it any time.',metaN:'{n} days',metaAgoraNao:'Not now',metaCombinada:'Deal: {n} days a week.',lembrete:'Add a calendar reminder',lembreteTx:'Downloads a calendar file with a reminder at 7 pm on your study days. Open it on your phone or computer to add it.',lembreteNome:'Silk.web: one lesson (about 5 min)',metaLinha:'Goal: {n} days/week',definirMeta:'Set a weekly goal',mudar:'change',diasMeta:'{n} of {m} days of your goal this week',diasMetaCurto:'{n}/{m} days',diasSemana:'{n} study days this week',diasSemana1:'1 study day this week',diasSemanaCurto:'{n} this week',metaCumprida:'Weekly goal reached!',
@@ -373,18 +373,58 @@ const caixaMeta=()=>`<div class="modal" role="dialog" aria-modal="true" aria-lab
 function startAquece(){lsSet(KVOLTA,String(diaN()));const ls=ALL.filter(l=>S.done[l.id]).slice(-2),qs=shuffle(ls.flatMap(l=>l.qs)).slice(0,3);
   if(!qs.length)return render();iniciar({id:'__aquece',t:L('Aquecimento','Warm-up'),cards:[],qs},'treino');R.aquece=true}
 function marcarDia(){const h=diaN();S.dias=S.dias||[];if(!S.dias.includes(h))S.dias.push(h);S.dias=S.dias.filter(d=>h-d<60)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&U){clearTimeout(nuvemT);nuvemT=setTimeout(enviar,600)}};
-// lido: o progresso da conta já foi lido e juntado nesta sessão. Sem isso, nada é gravado por cima dele.
-let lido=false;
-// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, a próxima gravação tenta de novo.
+// ---------- o progresso não se perde por causa de outra aba, de outro aparelho ou de outra pessoa ----------
+// S.quando: a hora de cada lição e desafio feito. S.zero: quando a pessoa apagou o progresso da conta. S.limpo: quando este
+// aparelho foi esvaziado. S.dono: de quem é o progresso guardado aqui.
+let gravado=null,falhasEnvio=0,fila=Promise.resolve(false),sairAssim=false;
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const gavetas=x=>({d:x.done,z:x.desafios});
+// O que vem do aparelho ou da conta pode estar estragado por dentro: cada campo volta ao tipo certo em vez de travar o jogo.
+function arrumar(x){const n=novoS(),r=Object.assign({},n,x);Object.entries(n).forEach(([k,p])=>{if(Array.isArray(p))r[k]=Array.isArray(r[k])?r[k]:[];else if(typeof p==='object')r[k]=obj(r[k]);else if(typeof p==='number')r[k]=Number(r[k])||0});
+  r.rev=Object.fromEntries(Object.entries(r.rev).filter(([,v])=>v&&typeof v==='object'));if(!UI[r.lang])r.lang=n.lang;return carimbar(r,1)}
+function carimbar(x,hora){x.quando=obj(x.quando);Object.entries(gavetas(x)).forEach(([g,o])=>Object.keys(o).forEach(k=>{if(o[k]&&!x.quando[g+k])x.quando[g+k]=hora}));return x}
+// O progresso foi apagado em outro aparelho: o que é de antes some junto, o que foi feito depois fica.
+function feitasDepois(x,hora){const r=novoS(),de=gavetas(x),para=gavetas(r);r.quando={};Object.keys(de).forEach(g=>Object.keys(de[g]).forEach(k=>{if((x.quando[g+k]||0)>hora){para[g][k]=de[g][k];r.quando[g+k]=x.quando[g+k]}}));return r}
+function doAparelho(){const b=localStorage.getItem(KEY);if(!b||b===gravado)return null;gravado=b;try{const x=JSON.parse(b);return x&&typeof x==='object'&&!Array.isArray(x)?arrumar(x):null}catch(e){return null}}
+// Duas abas gravam no mesmo lugar: antes de gravar, o que a outra aba escreveu é lido e juntado.
+function juntarAparelho(){const d=doAparelho();if(!d)return false;if((d.limpo||0)>(S.limpo||0)){d.lang=S.lang;S=d;return true}if((d.limpo||0)<(S.limpo||0))return false;
+  const zero=Math.max(S.zero||0,d.zero||0),dono=S.dono||d.dono;S=juntar(S,d);S.zero=zero;S.dono=dono;return true}
+function gravar(){try{juntarAparelho();const x=JSON.stringify(S);localStorage.setItem(KEY,x);gravado=x}catch(e){}}
+const agendar=ms=>{clearTimeout(nuvemT);nuvemT=setTimeout(enviar,ms)};
+const save=()=>{carimbar(S,Date.now());gravar();if(sb&&U)agendar(600)};
+// Esvazia o aparelho. Com dono (quem está na conta), marca também a conta, e o vazio vale por cima do que está lá.
+function esvaziar(dono){const hora=Math.max(Date.now(),(S.limpo||0)+1);S=novoS();S.limpo=hora;if(dono){S.zero=hora;S.dono=dono}save()}
+// Junta o progresso da conta. Só um "apagar" pedido na própria conta, mais novo que o outro lado, vale por cima.
+function juntarNuvem(n,dono){
+  if(S.dono&&S.dono!==dono)trocarDeDono();
+  if(n&&typeof n==='object'){n=arrumar(n);const mesma=S.dono===dono,zn=n.zero||0,zl=S.zero||0,{lang,limpo}=S;
+    if(mesma&&zn>zl){S=juntar(n,feitasDepois(S,zn));S.lang=lang;S.limpo=limpo}else S=juntar(S,mesma&&zl>zn?feitasDepois(n,zl):n);
+    S.zero=mesma?Math.max(zn,zl):zn}
+  S.dono=dono;retomarGuardado(dono);gravar()}
+// Aparelho dividido: o progresso de quem saiu sem conseguir subir fica guardado à parte e volta quando essa pessoa entrar de novo.
+const lugarDe=dono=>`${KEY}:guardado:${dono}`;
+function trocarDeDono(){lsSet(lugarDe(S.dono),JSON.stringify(S));const hora=Math.max(Date.now(),(S.limpo||0)+1);S=novoS();S.limpo=hora}
+function retomarGuardado(dono){try{const g=JSON.parse(localStorage.getItem(lugarDe(dono))||'null');if(!g)return;const n=arrumar(g),z=S.zero||0;S=juntar(S,z>(n.zero||0)?feitasDepois(n,z):n);localStorage.removeItem(lugarDe(dono))}catch(e){}}
+// Lê a linha da pessoa e junta com o que está no aparelho. Se falhar, nada é gravado.
 async function ler(){const quem=U.id;const {data,error}=await sb.from('progresso_web').select('dados').eq('user_id',quem).maybeSingle();
-  if(error||!U||U.id!==quem)return false;lido=true;S=juntar(S,data&&data.dados);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return true}
-async function enviar(){if(!sb||!U)return;if(!lido&&!await ler()){if(U)toast(t('offline'));return}const {error}=await sb.from('progresso_web').upsert({user_id:U.id,dados:S,atualizado:new Date().toISOString()});if(error)toast(t('offline'))}
+  if(error||!U||U.id!==quem)return false;juntarNuvem(data&&data.dados,quem);return true}
+// Antes de cada gravação a conta é lida de novo: outro aparelho pode ter gravado enquanto este estava aberto. Um envio espera o
+// outro terminar. Devolve true só quando a conta confirmou; se falhar, tenta de novo sozinho algumas vezes.
+const ate=(ms,tarefa)=>Promise.race([tarefa,new Promise(ok=>setTimeout(ok,ms,false))]);
+function enviar(){return fila=fila.then(enviarJa,enviarJa)}
+async function lerEGravar(){if(!await ler())return false;const {dono,limpo,...dados}=S;const {error}=await sb.from('progresso_web').upsert({user_id:U.id,dados,atualizado:new Date().toISOString()});return !error}
+async function enviarJa(){nuvemT=null;if(!sb||!U)return false;const ok=await ate(20000,lerEGravar().catch(()=>false));if(!U)return false;
+  if(ok){falhasEnvio=0;sairAssim=false}else{if(!falhasEnvio)toast(t('offline'));if(!nuvemT&&falhasEnvio<4)agendar([5,15,45,120][falhasEnvio++]*1000)}return ok}
+// Ao trocar de aba ou fechar, o que falta subir sobe logo. Quando a internet volta, também.
+const jaVai=()=>{if(nuvemT&&U){clearTimeout(nuvemT);enviar()}};
+addEventListener('pagehide',jaVai);document.addEventListener('visibilitychange',()=>{if(document.hidden)jaVai()});addEventListener('online',()=>{if(sb&&U){clearTimeout(nuvemT);falhasEnvio=0;enviar()}});
+// Outra aba gravou: o mapa se atualiza, mas uma lição, um desafio ou uma janela aberta não são refeitos.
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue||!ALL.length)return;try{if(juntarAparelho()&&!R&&!DZ&&!CAD&&!COL&&!document.querySelector('.modal')){const y=scrollY;render();scrollTo(0,y)}}catch(er){}});
 // Junta o progresso do navegador com o da conta: nada que foi feito em um dos dois se perde.
-function juntar(a,b){if(!b||typeof b!=='object')return a;const done=Object.assign({},b.done||{},a.done||{});
+function juntar(a,b){if(!b||typeof b!=='object')return a;const quando=Object.assign({},b.quando);Object.entries(a.quando||{}).forEach(([k,v])=>{quando[k]=Math.min(v,quando[k]||v)});const done=Object.assign({},b.done||{},a.done||{});
   const rev=Object.assign({},b.rev||{});Object.entries(a.rev||{}).forEach(([k,v])=>{if(!rev[k]||v.t>=rev[k].t)rev[k]=v});
   const dz=Object.assign({},b.desafios||{});Object.entries(a.desafios||{}).forEach(([k,v])=>{if(dz[k]!==true)dz[k]=v});
-  return {lang:a.lang,done,xp:Math.max(a.xp||0,b.xp||0),dias:[...new Set([...(a.dias||[]),...(b.dias||[])])],rev,desafios:dz,selos:Object.assign({},b.selos||{},a.selos||{}),decoOff:Object.assign({},b.decoOff||{},a.decoOff||{}),nivelFeito:!!(a.nivelFeito||b.nivelFeito),meta:a.meta||b.meta||0}}
+  return {lang:a.lang,done,xp:Math.max(a.xp||0,b.xp||0),dias:[...new Set([...(a.dias||[]),...(b.dias||[])])],rev,desafios:dz,selos:Object.assign({},b.selos||{},a.selos||{}),decoOff:Object.assign({},b.decoOff||{},a.decoOff||{}),nivelFeito:!!(a.nivelFeito||b.nivelFeito),meta:a.meta||b.meta||0,quando,zero:a.zero,limpo:a.limpo,dono:a.dono}}
 const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const el=document.createElement('script');el.src='js/vendor/supabase.js';el.onload=ok;el.onerror=no;document.head.appendChild(el)});
 async function conectar(){
   try{await carregarLib();sb=window.supabase.createClient(NUVEM.url,NUVEM.chave);
@@ -395,15 +435,21 @@ async function conectar(){
 }
 async function entrou(ses){
   if(!ses){U=null;auth='fora';render();return}
-  U=ses.user;auth='dentro';lido=false;
-  if(await ler())save();else if(U)toast(t('offline'));
+  U=ses.user;auth='dentro';
+  carimbar(S,Date.now());await enviar();
   convite=pedir=false;foraDoAr=false;erroDaVolta=null;render();abrirPedida();
 }
 // Antes de sair da página, confere se o serviço de contas responde: se não, a pessoa fica no jogo e lê o motivo.
 async function entrar(p){if(!sb)return;const falha=()=>{foraDoAr=true;convite=true;lsSet(KV,'1');render();focoConvite()};
   try{const r=await fetch(NUVEM.url+'/auth/v1/settings',{headers:{apikey:NUVEM.chave},signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0}catch(e){falha();return}
   foraDoAr=false;const {error}=await sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='azure'?{scopes:'email profile'}:{})})||{};if(error)falha()}
-async function sair(){clearTimeout(nuvemT);if(sb&&U)await enviar();U=null;S=novoS();save();auth='fora';if(sb)await sb.auth.signOut();render()}
+// Sair só esvazia o aparelho depois que a conta confirmou a gravação. Sem confirmação em 6 segundos, o jogo explica e oferece
+// sair mantendo o progresso aqui.
+async function sair(){clearTimeout(nuvemT);const subiu=!sairAssim&&await ate(6000,enviar());
+  if(!subiu&&!sairAssim){sairAssim=true;render();toast(t('sairFalha'));const b=document.querySelector('[data-act=sair]');if(b)b.focus();return}
+  clearTimeout(nuvemT);sairAssim=false;U=null;auth='fora';if(subiu)esvaziar();
+  const r=sb&&await sb.auth.signOut().catch(e=>({error:e}));if(r&&r.error)try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){} // sem internet, a biblioteca guardaria a sessão
+  render()}
 const baixarArquivo=(nome,conteudo,tipo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
   const dados={jogo:'Silk.web',exportado:new Date().toISOString(),conta:U?{id:U.id,email:U.email||null,nome:nomeU()||null,provedor:prov||null,criada:U.created_at||null}:null,progresso:S};
@@ -411,7 +457,7 @@ function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
 let apagando=false;
 async function apagarConta(){if(!sb||!U)return;const {error}=await sb.rpc('apagar_minha_conta');if(error){apagando=false;render();toast(t('apagarErro'));return}
   try{Object.keys(localStorage).filter(k=>k.startsWith(KP)||k.startsWith('coral-web-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
-  clearTimeout(nuvemT);await sb.auth.signOut().catch(()=>{});U=null;auth='fora';apagando=false;S=novoS();render();toast(t('apagado'))}
+  clearTimeout(nuvemT);await sb.auth.signOut().catch(()=>{});U=null;auth='fora';apagando=false;esvaziar();render();toast(t('apagado'))}
 const caixaApagar=()=>`<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="apT" aria-describedby="apTx"><div class="mbox"><div class="fala">${guia('silk','hmm')}<h3 id="apT">${t('apagarT')}</h3></div><p id="apTx">${t('apagarTx')}</p><div class="btns"><button class="btn perigo" data-act="apagar-sim">${t('apagarSim')}</button><button class="btn alt" data-act="apagar-nao" autofocus>${t('apagarNao')}</button></div></div></div>`;
 const nomeU=()=>U?(U.user_metadata&&(U.user_metadata.user_name||U.user_metadata.name))||U.email||'':'';
 const norm=s=>String(s).trim().replace(/\s+/g,' ').replace(/^['"](.*)['"]$/,'$1');
@@ -465,7 +511,7 @@ function renderMap(){
     if(m.projeto)h+=`<div class="bairro"><h3><small>${t('projeto')}</small>${esc(tr(m.projeto.titulo))}</h3><ol class="itens">${nodeDz(m.projeto,mundoFeito(w),w,true)}</ol></div>`;
     if(nf)h+=`<button class="btn alt mini" data-act="reforcar" data-w="${w}">${I.estrela}${t('reforcar')}</button>`;
     h+='</div></details>'});
-  h+=`</section><div class="foot"><span>${U?`${t('nuvem')} (${esc(nomeU())}) · <button class="link" data-act="sair">${t('logout')}</button>`:t('salvo')+(podeEntrar()?` · <button class="link" data-act="convite">${t('salvarNuvem')}</button>`:'')}</span><button class="link" data-act="reset">${resetArm?t('resetQ'):t('reset')}</button></div>
+  h+=`</section><div class="foot"><span>${U?`${sairAssim?t('sairFalha'):t('nuvem')} (${esc(nomeU())}) · <button class="link" data-act="sair">${sairAssim?t('sairManter'):t('logout')}</button>`:t('salvo')+(podeEntrar()?` · <button class="link" data-act="convite">${t('salvarNuvem')}</button>`:'')}</span><button class="link" data-act="reset">${resetArm?t('resetQ'):U?t('resetConta'):t('reset')}</button></div>
   <nav class="foot2" aria-label="${t('creditos')}">${U?`<button class="link" data-act="baixar">${t('baixar')}</button><button class="link" data-act="apagar">${t('apagar')}</button>`:''}${usaNuvem?`<span>${t('metricas')}: ${lsGet(KM)==='0'?t('desligadas'):t('ligadas')} · <button class="link" data-act="metricas">${lsGet(KM)==='0'?t('ligar'):t('desligar')}</button></span>`:''}<span>${t('texto')}: <button class="link" data-act="fonte" aria-pressed="${lsGet(KF)==='1'}">${lsGet(KF)==='1'?t('maior'):t('normal')}</button></span><span>${t('movimento')}: <button class="link" data-act="movimento" aria-pressed="${lsGet(KMOV)==='1'}">${lsGet(KMOV)==='1'?t('movCalmo'):t('movNormal')}</button></span><a href="privacidade.html${S.lang==='en'?'#en':''}">${t('privacidade')}</a><a href="termos.html${S.lang==='en'?'#en':''}">${t('termos')}</a><a href="creditos.html${S.lang==='en'?'#en':''}">${t('creditos')}</a><a href="numeros.html">${t('numeros')}</a><a href="/code-fauna/">Code Fauna</a><a href="/coral-py/">${t('pyLink')} ↗</a><a href="https://github.com/YUCAVALCANTE/silk-web">GitHub</a></nav></div></main>`;
   app.innerHTML=h}
 // Caderno de conceitos: os cartões das lições já concluídas, mundo por mundo.
@@ -665,7 +711,7 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   if(a==='lang'){S.lang=b.dataset.v;save();render()}
   else if(a==='open'){const l=ALL[+b.dataset.g];if(!licaoAberta(l))toast(mundoAberto(l.w)?t('lockLicao'):t('travado'));else startLesson(l.g)}
   else if(a==='ir-mundo'){const d=document.getElementById('m'+b.dataset.w);if(d){d.open=true;ABERTO[+b.dataset.w]=true;d.scrollIntoView({block:'start'})}}
-  else if(a==='reset'){if(resetArm){S=novoS();save();resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R&&!DZ)render()}},4000)}render()}
+  else if(a==='reset'){if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R&&!DZ)render()}},4000)}render()}
   else if(a==='quit'||a==='home'||a==='fecha-desafio'||a==='fecha-caderno')voltaMapa();
   else if(a==='main')main();
   else if(a==='pista')darPista();
@@ -735,7 +781,7 @@ document.addEventListener('keydown',e=>{if(convite&&!U&&e.key==='Escape'&&docume
   else if(/^[1-4]$/.test(e.key)&&R.phase==='ask'&&R.q[0].q&&R.q[0].q.k==='mc'&&document.activeElement.id!=='ans'){const oi=R.ord[+e.key-1];if(oi!==undefined&&!R.elim.includes(oi)){R.sel=oi;render()}}});
 
 async function start(d){try{await carregarConteudo()}catch(e){app.innerHTML=`<p class="wrap" style="padding-top:40px">${S.lang==='en'?'Could not load the city. Check your connection and reload the page.':'Não deu para carregar a cidade. Confira a conexão e recarregue a página.'}</p>`;return}
-  let x=d&&d.S;if(!x){try{x=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  let x=d&&d.S;if(!x){try{x=doAparelho()}catch(e){}}
   if(x&&typeof x==='object'){if(!x.dias&&x.last){x.dias=[]}S=Object.assign(S,x);delete S.trilha;delete S.streak;delete S.last}
   S.rev=S.rev||{};S.desafios=S.desafios||{};S.selos=S.selos||{};S.decoOff=S.decoOff||{};S.dias=S.dias||[];
   MUNDOS.forEach(m=>{if(temSelo(m))S.selos[m.id]=true});render();ev('inicio');if(usaNuvem)conectar()}
