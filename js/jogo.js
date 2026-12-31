@@ -47,9 +47,9 @@ texto:'Texto',normal:'normal',maior:'maior',movimento:'Movimento',movNormal:'nor
 reset:'Apagar progresso',resetQ:'Toque de novo para apagar tudo',salvo:'O progresso fica salvo neste navegador.',
 pyLink:'Aprender Python no Coral.py',
 welT:'Learn to weave the web.',welSub:'Aprenda HTML, CSS e JavaScript reconstruindo uma cidade.',welSilk:'Oi, eu sou a Silk, a tecelã de Loom. A rede de fios que ligava a cidade parou: placas sumiram, praças se desorganizaram, faróis apagaram. Cada linha de código que você escrever tece um fio de volta. Sem vidas, sem pressa: errar faz parte.',
-welTx:'Comece agora, sem cadastro: seu progresso fica salvo neste navegador. Se quiser, crie uma conta grátis para guardar tudo e continuar em qualquer aparelho.',
-comecar:'Começar a jornada',semConta:'Jogar sem conta',ouConta:'ou entre para salvar na nuvem:',entrarCurto:'Entrar',
-convT:'Quer guardar seu progresso?',convTx:'Você já fez {n} lições! Se quiser, entre com um clique e seu progresso fica salvo na sua conta, em qualquer aparelho. É grátis e opcional.',convNao:'Agora não',salvarNuvem:'Entrar para salvar na nuvem',withGh:'Entrar com GitHub',withGo:'Entrar com Google',withMs:'Entrar com Microsoft',priv:'Guardamos só o seu progresso no jogo.',
+welTx:'Comece agora: a primeira lição é livre, sem conta. Para continuar, entre com uma conta grátis. O que você já fez vai junto, e o progresso fica salvo em qualquer aparelho.',
+comecar:'Começar a jornada',semConta:'Primeira lição sem conta',ouConta:'ou entre para salvar na nuvem:',entrarCurto:'Entrar',
+convT:'Quer guardar seu progresso?',convTx:'Entre com um clique e o seu progresso fica salvo na sua conta, em qualquer aparelho. É grátis, e o que você já fez aqui vai junto.',convNao:'Agora não',salvarNuvem:'Entrar para salvar na nuvem',withGh:'Entrar com GitHub',withGo:'Entrar com Google',withMs:'Entrar com Microsoft',priv:'Guardamos o seu nome, e-mail, foto do perfil e progresso, só para salvar o seu jogo. Não mandamos e-mails. Dá para baixar ou apagar tudo quando quiser.',pedeT:'Entre para continuar',pedeTx:'A primeira lição é livre. Para continuar, entre com a sua conta: é grátis, e o que você já fez neste aparelho vai junto.',mesmaConta:'Entre sempre com a mesma conta. Com outro e-mail, o jogo abre uma conta separada, sem o seu progresso.',entrarNaoDeu:'Não deu para entrar',contaDenovo:'Tentar de novo',
 carregando:'Carregando a cidade…',nuvem:'Progresso salvo na sua conta',logout:'Sair',offline:'Sem conexão com a conta agora: o progresso fica neste aparelho e sobe quando voltar.',voltar:'Voltar ao mapa',fechar:'Fechar',
 narrativa:'Abertura',
 voltaT:'Que bom te ver de volta!',voltaTx:'Faz {n} dias desde a última visita. Que tal 3 perguntas rápidas de onde você parou, para esquentar antes de seguir?',aquecer:'Aquecer (3 perguntas)',pularAquece:'Seguir direto',aqueceT:'Aquecimento',fimAquece:'Aquecido!',fimAqueceTx:'A memória voltou. Agora é seguir de onde você parou.',continuarL:'Continuar: {l}',
@@ -100,9 +100,9 @@ texto:'Text',normal:'normal',maior:'larger',movimento:'Motion',movNormal:'normal
 reset:'Reset progress',resetQ:'Tap again to erase everything',salvo:'Progress is saved in this browser.',
 pyLink:'Learn Python on Coral.py',
 welT:'Learn to weave the web.',welSub:'Learn HTML, CSS and JavaScript by rebuilding a city.',welSilk:'Hi, I am Silk, the weaver of Loom. The web of threads that tied the city together has stopped: signs vanished, squares fell apart, lighthouses went dark. Every line of code you write weaves a thread back. No lives, no rush: mistakes are part of it.',
-welTx:'Start now, no sign-up: your progress is saved in this browser. If you like, create a free account to keep everything and continue on any device.',
-comecar:'Start the journey',semConta:'Play without an account',ouConta:'or sign in to save to the cloud:',entrarCurto:'Sign in',
-convT:'Want to keep your progress?',convTx:'You have finished {n} lessons! If you like, sign in with one click and your progress is saved to your account, on any device. Free and optional.',convNao:'Not now',salvarNuvem:'Sign in to save to the cloud',withGh:'Sign in with GitHub',withGo:'Sign in with Google',withMs:'Sign in with Microsoft',priv:'We only store your progress in the game.',
+welTx:'Start now: the first lesson is open, no account needed. To continue, sign in with a free account. What you have done comes along, and your progress is saved on any device.',
+comecar:'Start the journey',semConta:'First lesson without an account',ouConta:'or sign in to save to the cloud:',entrarCurto:'Sign in',
+convT:'Want to keep your progress?',convTx:'Sign in with one click and your progress is saved to your account, on any device. It is free, and what you have done here comes along.',convNao:'Not now',salvarNuvem:'Sign in to save to the cloud',withGh:'Sign in with GitHub',withGo:'Sign in with Google',withMs:'Sign in with Microsoft',priv:'We keep your name, e-mail, profile picture and progress, only to save your game. We send no e-mails. You can download or delete everything whenever you like.',pedeT:'Sign in to continue',pedeTx:'The first lesson is open to everyone. To continue, sign in with your account: it is free, and what you have done on this device comes along.',mesmaConta:'Always sign in with the same account. With another e-mail, the game opens a separate account, without your progress.',entrarNaoDeu:'Could not sign in',contaDenovo:'Try again',
 carregando:'Loading the city…',nuvem:'Progress saved to your account',logout:'Sign out',offline:'Cannot reach your account right now: progress stays on this device and syncs when it is back.',voltar:'Back to the map',fechar:'Close',
 narrativa:'Opening',
 voltaT:'Good to see you back!',voltaTx:'It has been {n} days since your last visit. How about 3 quick questions from where you stopped, to warm up before moving on?',aquecer:'Warm up (3 questions)',pularAquece:'Skip ahead',aqueceT:'Warm-up',fimAquece:'Warmed up!',fimAqueceTx:'It is coming back. Now pick up where you left off.',continuarL:'Continue: {l}',
@@ -242,7 +242,7 @@ function cardAjuda(l,q){const cs=cardsOf(l),pal=s=>new Set(String(s||'').match(/
 const JOGO={nome:'Silk.web',mascote:'Silk'};
 const NUVEM={url:'https://mssudkzjvzbbdnlwnxso.supabase.co',chave:'sb_publishable_PSiSjHw3-xnuczAaKUvrOg_B0oe5wuR',provedores:['google','azure','github']};
 const usaNuvem=!!(NUVEM.url&&NUVEM.chave);
-// Login é opcional: quem preferir joga como visitante e o progresso fica no navegador.
+// A primeira lição é livre, sem conta; o progresso fica no navegador até a pessoa entrar.
 const KV=KP+'visitante',KC=KP+'convite',KEY=KP+'v1',KM=KP+'metricas',KF=KP+'fonte',KMOV=KP+'movimento',KR=KP+'rascunho-',KVOLTA=KP+'volta',KMETA=KP+'meta-nao';
 // Quem jogou o Coral Web (o nome anterior deste jogo) continua de onde parou: o progresso é trazido uma vez.
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem('coral-web-v1')){Object.keys(localStorage).filter(k=>k.startsWith('coral-web-')).forEach(k=>{const n=KP+k.slice(10);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k))})}}catch(e){}
@@ -253,7 +253,33 @@ const podeEntrar=()=>usaNuvem&&!!sb&&!U;
 // Convida depois da 2ª lição; se a pessoa disser "agora não", só volta a convidar 5 lições depois.
 const hojeConvida=()=>{if(!podeEntrar())return false;const n=feitas(),x=+(lsGet(KC)||0);return n>=2&&(!x||n>=x+5)};
 const botoesLogin=()=>(ATIVOS&&ATIVOS.length?ATIVOS:NUVEM.provedores.filter(p=>p==='github')).map(p=>p==='github'?`<button class="btn escuro" data-act="entrar" data-v="github">${I.gh}${t('withGh')}</button>`:`<button class="btn alt" data-act="entrar" data-v="${esc(p)}">${p==='google'?I.google+t('withGo'):p==='azure'?I.ms+t('withMs'):esc(p)}</button>`).join('');
-const caixaConvite=modal=>`<div class="${modal?'modal':'conv'}" role="dialog"${modal?' aria-modal="true"':''} aria-label="${t('convT')}"><div class="${modal?'mbox':'cbox'}"><div class="fala">${guia('silk')}<h3>${t('convT')}</h3></div><p>${t('convTx').replace('{n}',feitas())}</p><div class="btns">${botoesLogin()}<button class="btn alt" data-act="conv-nao">${t('convNao')}</button></div><p class="small">${t('priv')} ${t('legal')}</p></div></div>`;
+const caixaConvite=modal=>{const erro=modal&&(erroDaVolta?textoDoErro(erroDaVolta):foraDoAr||auth==='off'?contaFora():''),tit=erro&&!pedir?t('entrarNaoDeu'):modal&&pedir?t('pedeT'):t('convT');
+  const botoes=sb?botoesLogin():auth==='off'?`<button class="btn" data-act="conta-denovo">${t('contaDenovo')}</button>`:`<span class="hint" role="status">${t('carregando')}</span>`;
+  return `<div class="${modal?'modal':'conv'}" role="dialog"${modal?' aria-modal="true"':''} aria-label="${tit}"><div class="${modal?'mbox':'cbox'}"><div class="fala">${guia('silk')}<h3>${tit}</h3></div>${erro?`<p role="alert">${esc(erro)}</p>`:''}${erro&&!pedir?'':`<p>${t(modal&&pedir?'pedeTx':'convTx')}</p>`}<div class="btns">${botoes}<button class="btn alt" data-act="conv-nao">${t('convNao')}</button></div><p class="small">${t('mesmaConta')}</p><p class="small">${t('priv')} ${t('legal')}</p></div></div>`};
+// Se o login volta com erro, o Supabase põe error=... na busca e no # do endereço. Lê e limpa já ao carregar, antes de o
+// jogo usar o # como tela. Do endereço só aproveita o código curto, nunca o texto: um link qualquer poderia trazer texto falso.
+let erroDaVolta = (() => {
+  const busca = new URLSearchParams(location.search), hash = new URLSearchParams(location.hash.slice(1)), le = k => hash.get(k) || busca.get(k);
+  if (!le('error') && !le('error_code')) return null;
+  history.replaceState(history.state, '', location.pathname + (hash.has('error') || hash.has('error_code') ? '' : location.hash));
+  const codigo = [le('error_code'), le('error')].find(c => /^[a-z0-9_]{1,40}$/.test(c || '')) || '';
+  return { cancelou: le('error') === 'access_denied' && !/expired|disabled|banned/.test(codigo), codigo };
+})();
+const voltouComCodigo = /[?&]code=/.test(location.search);
+const textoDoErro = e => e.cancelou
+  ? tr(L('A entrada foi cancelada antes do fim. Se quiser, tente de novo. O seu progresso continua neste aparelho.', 'Sign-in was cancelled before it finished. You can try again. Your progress is still on this device.'))
+  : tr(L('A entrada não foi concluída: o serviço de contas devolveu um erro. Tente de novo ou escolha outra opção. O seu progresso continua neste aparelho.', 'Sign-in did not finish: the account service returned an error. Try again or choose another option. Your progress is still on this device.')) + (e.codigo ? tr(L(` (código: ${e.codigo})`, ` (code: ${e.codigo})`)) : '');
+const contaFora = () => tr(L('O serviço de contas não respondeu. Confira a internet e tente de novo em alguns minutos. O seu progresso continua guardado neste aparelho.', 'The account service did not respond. Check your connection and try again in a few minutes. Your progress is still saved on this device.'));
+// A primeira lição é livre; o resto pede para entrar. O que foi feito sem conta fica no aparelho e vai junto para a conta.
+// No computador de quem desenvolve (localhost) a porta fica aberta, porque o login só funciona no endereço publicado.
+const KPED='silk-web-pedida';
+let pedir=false,foraDoAr=false;
+const portaAberta=()=>!usaNuvem||!!U||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.PORTA_FECHADA)||(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}})();
+// Devolve true quando a ação pede conta: guarda o que a pessoa queria fazer e abre a janela de entrar.
+function porta(acao){if(portaAberta())return false;try{sessionStorage.setItem(KPED,JSON.stringify(acao))}catch(e){}lsSet(KV,'1');R=null;DZ=null;CAD=false;CONC=null;COL=false;META=false;pedir=convite=true;render();focoConvite();return true}
+function abrirPedida(){let x=null;try{x=JSON.parse(sessionStorage.getItem(KPED)||'null');sessionStorage.removeItem(KPED)}catch(e){}
+  if(!x||R||DZ)return;const b=document.createElement('button');Object.assign(b.dataset,x);b.hidden=true;document.body.appendChild(b);b.click();b.remove()}
+const focoConvite=()=>{const b=document.querySelector('.modal .btns .btn');if(b)b.focus({preventScroll:true})};
 // Métricas anônimas: nenhum nome, conta, IP guardado ou identificador; nada de cookies.
 // Respeitam Do Not Track, Global Privacy Control e o botão no rodapé do mapa.
 const aplicarPrefs=()=>{const h=document.documentElement;h.classList.toggle('legivel',lsGet(KF)==='1');h.classList.toggle('calmo',lsGet(KMOV)==='1')};aplicarPrefs();
@@ -363,7 +389,7 @@ const carregarLib=()=>new Promise((ok,no)=>{if(window.supabase)return ok();const
 async function conectar(){
   try{await carregarLib();sb=window.supabase.createClient(NUVEM.url,NUVEM.chave);
     try{const r=await fetch(NUVEM.url+'/auth/v1/settings',{headers:{apikey:NUVEM.chave}});const j=await r.json();ATIVOS=NUVEM.provedores.filter(p=>j.external&&j.external[p])}catch(e){ATIVOS=null}
-    const {data}=await sb.auth.getSession();await entrou(data.session);
+    const {data}=await sb.auth.getSession();if(!data.session&&voltouComCodigo&&!erroDaVolta)erroDaVolta={cancelou:false,codigo:''};if(erroDaVolta&&!data.session){convite=true;lsSet(KV,'1');history.replaceState(null,'',location.pathname+(/access_token|error|code=/.test(location.hash)?'':location.hash))}await entrou(data.session);if(erroDaVolta&&!U)focoConvite();
     sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){U=null;auth='fora';render()}else if(ses&&(!U||U.id!==ses.user.id))entrou(ses)});
   }catch(e){sb=null;auth='off';render();toast(t('offline'))}
 }
@@ -371,9 +397,12 @@ async function entrou(ses){
   if(!ses){U=null;auth='fora';render();return}
   U=ses.user;auth='dentro';lido=false;
   if(await ler())save();else if(U)toast(t('offline'));
-  render();
+  convite=pedir=false;foraDoAr=false;erroDaVolta=null;render();abrirPedida();
 }
-function entrar(p){if(!sb)return;sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='azure'?{scopes:'email'}:{})})}
+// Antes de sair da página, confere se o serviço de contas responde: se não, a pessoa fica no jogo e lê o motivo.
+async function entrar(p){if(!sb)return;const falha=()=>{foraDoAr=true;convite=true;lsSet(KV,'1');render();focoConvite()};
+  try{const r=await fetch(NUVEM.url+'/auth/v1/settings',{headers:{apikey:NUVEM.chave},signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0}catch(e){falha();return}
+  foraDoAr=false;const {error}=await sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='azure'?{scopes:'email profile'}:{})})||{};if(error)falha()}
 async function sair(){clearTimeout(nuvemT);if(sb&&U)await enviar();U=null;S=novoS();save();auth='fora';if(sb)await sb.auth.signOut();render()}
 const baixarArquivo=(nome,conteudo,tipo)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
@@ -626,13 +655,13 @@ function renderDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],js=d.tipo==='js',livre=d.ti
   atualizarPrevia()}
 function render(){PREVIAS.length=0;
   if(DZ)renderDesafio();else if(R)renderLesson();else if(CAD)renderCaderno();else if(!U&&!jaJoga()&&(auth==='carregando'||auth==='fora'))renderBoasVindas();
-  else{renderMap();if(convite&&podeEntrar())app.insertAdjacentHTML('beforeend',caixaConvite(true));if(COL)app.insertAdjacentHTML('beforeend',caixaColecao());if(META){app.insertAdjacentHTML('beforeend',caixaMeta());const b=document.querySelector('.modal [data-act=meta]');if(b)b.focus()}if(certAberto){app.insertAdjacentHTML('beforeend',caixaCert());const f=document.getElementById('certNome');if(f)f.focus()}if(apagando&&U){app.insertAdjacentHTML('beforeend',caixaApagar());const b=document.querySelector('[data-act=apagar-nao]');if(b)b.focus()}}
+  else{renderMap();if(convite&&usaNuvem&&!U)app.insertAdjacentHTML('beforeend',caixaConvite(true));if(COL)app.insertAdjacentHTML('beforeend',caixaColecao());if(META){app.insertAdjacentHTML('beforeend',caixaMeta());const b=document.querySelector('.modal [data-act=meta]');if(b)b.focus()}if(certAberto){app.insertAdjacentHTML('beforeend',caixaCert());const f=document.getElementById('certNome');if(f)f.focus()}if(apagando&&U){app.insertAdjacentHTML('beforeend',caixaApagar());const b=document.querySelector('[data-act=apagar-nao]');if(b)b.focus()}}
   montarPrevias();if(CONC!==null){const b=document.querySelector('[data-act=fecha-conceito]');if(b)b.focus()}document.documentElement.lang=S.lang==='pt'?'pt-BR':'en'}
 let toastT;function toast(m){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2600)}
 function main(){if(!R||R.end)return;const it=R.q[0];if(!it.q||R.phase==='fb')next();else if(canCheck())check()}
 const voltaMapa=()=>{R=null;DZ=null;CAD=false;CONC=null;render();window.scrollTo(0,0)};
 
-document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closest('a[href^="#m"]');if(lk){const d=document.getElementById(lk.getAttribute('href').slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;ABERTO[+d.dataset.w]=true}}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;if(a!=='main'||R&&(!R.q[0].q||R.phase==='fb'))sfx(a==='open'?'go':'tap');
+document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closest('a[href^="#m"]');if(lk){const d=document.getElementById(lk.getAttribute('href').slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;ABERTO[+d.dataset.w]=true}}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;if((a==='open'&&+b.dataset.g>0&&licaoAberta(ALL[+b.dataset.g])||['treinar','aquecer','reforcar','nivel','oficina'].includes(a)||a==='desafio'&&UNITS[+b.dataset.u].ls.every(l=>S.done[l.id])||(a==='missao'||a==='projeto')&&mundoFeito(+b.dataset.u)||a==='transferencia'&&transfAberta(MUNDOS[+b.dataset.u]))&&porta(Object.assign({},b.dataset)))return;if(a!=='main'||R&&(!R.q[0].q||R.phase==='fb'))sfx(a==='open'?'go':'tap');
   if(a==='lang'){S.lang=b.dataset.v;save();render()}
   else if(a==='open'){const l=ALL[+b.dataset.g];if(!licaoAberta(l))toast(mundoAberto(l.w)?t('lockLicao'):t('travado'));else startLesson(l.g)}
   else if(a==='ir-mundo'){const d=document.getElementById('m'+b.dataset.w);if(d){d.open=true;ABERTO[+b.dataset.w]=true;d.scrollIntoView({block:'start'})}}
@@ -684,7 +713,8 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   else if(a==='ver-sol-ok'){DZ.sol=true;render()}
   else if(a==='baixar-pagina')baixarArquivo((DZ.d.id==='oficina'?'oficina':'silk-web-'+(DZ.tema||'projeto'))+'.html',srcIframe(DZ.code),'text/html');
   else if(a==='convite'){convite=true;render()}
-  else if(a==='conv-nao'){lsSet(KC,String(feitas()));convite=false;if(R&&R.end)R.end.conv=false;render()}
+  else if(a==='conta-denovo'){auth='fora';foraDoAr=false;render();conectar()}
+  else if(a==='conv-nao'){lsSet(KC,String(feitas()));convite=pedir=foraDoAr=false;erroDaVolta=null;try{sessionStorage.removeItem(KPED)}catch(e){}if(R&&R.end)R.end.conv=false;render()}
   else if(a==='sair')sair();
   else if(a==='opt'){R.sel=i;render()}
   else if(a==='bank'){const q=R.q[0].q;if(!(q.k==='gap'&&R.built.length>=q.gaps.length))R.built.push(i);render()}
@@ -694,7 +724,7 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('mundo'))ABERTO[+d.dataset.w]=d.open},true);
 document.addEventListener('input',e=>{if(e.target.id==='cod'&&DZ){DZ.code=e.target.value;lsSet(KR+DZ.d.id,DZ.code);clearTimeout(pvT);pvT=setTimeout(atualizarPrevia,temScript(DZ.d)?500:150);return}if(e.target.id==='prev'&&DZ){DZ.prev=e.target.value;return}if(e.target.id==='ans'&&R){R.txt=e.target.value;const g=document.getElementById('go');if(g)g.disabled=!canCheck()}});
 let escEditor=false;
-document.addEventListener('keydown',e=>{if(CONC!==null&&e.key==='Escape'){CONC=null;render();return}if(COL&&e.key==='Escape'){COL=false;render();return}if(META&&e.key==='Escape'){META=false;render();return}if(certAberto&&e.key==='Escape'){certAberto=null;CE=null;render();return}if(certAberto&&e.key==='Enter'&&e.target.id==='certNome'){baixarCert(false);return}if(apagando&&e.key==='Escape'){apagando=false;render();return}if(convite&&e.key==='Escape'){convite=false;render();return}
+document.addEventListener('keydown',e=>{if(convite&&!U&&e.key==='Escape'&&document.querySelector('.modal [data-act=conv-nao]')){document.querySelector('.modal [data-act=conv-nao]').click();return}if(CONC!==null&&e.key==='Escape'){CONC=null;render();return}if(COL&&e.key==='Escape'){COL=false;render();return}if(META&&e.key==='Escape'){META=false;render();return}if(certAberto&&e.key==='Escape'){certAberto=null;CE=null;render();return}if(certAberto&&e.key==='Enter'&&e.target.id==='certNome'){baixarCert(false);return}if(apagando&&e.key==='Escape'){apagando=false;render();return}if(convite&&e.key==='Escape'){convite=false;render();return}
   if(DZ){const ed=e.target.id==='cod';
     if(ed&&e.key==='Tab'&&!e.shiftKey&&!escEditor){e.preventDefault();e.target.setRangeText('  ',e.target.selectionStart,e.target.selectionEnd,'end');DZ.code=e.target.value;return}
     escEditor=ed&&e.key==='Escape';if(ed&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();acaoRodar(DZ.d.tipo!=='js')}
