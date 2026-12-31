@@ -38,7 +38,7 @@ São 10 mundos, 35 bairros, 82 lições, 410 exercícios, 35 desafios, 4 missõe
 - **Revisar** (revisão espaçada, com as perguntas que mais confundiram primeiro), **reforçar um mundo**, **diagnóstico** opcional para pular o que já sabe, **caderno de conceitos** e **oficina livre** (HTML, CSS e JS, sem conferência) sempre à mão.
 - Ritmo de estudo opcional: dias estudados na semana, sem "perder a sequência".
 - Acessível: teclado em tudo, foco visível, fonte maior, movimento reduzido, som opcional e o mapa também como lista.
-- Jogue sem conta, ou entre com Google, Microsoft ou GitHub para guardar o progresso na nuvem (a conta é a mesma do Coral.py).
+- A primeira lição é livre, sem conta. Para continuar, entre com Google, Microsoft ou GitHub: é grátis, e o progresso fica salvo na nuvem (a conta é a mesma do Coral.py).
 - Funciona offline depois da primeira visita. Certificados de HTML & CSS (mundos 1 a 5) e completo. O completo, emitido com a conta aberta, tem código de validação e QR code, conferidos no [validador da Code Fauna](https://yucavalcante.com/code-fauna/validar/).
 
 ## Como está organizado
@@ -71,7 +71,7 @@ O projeto final e a oficina livre rodam a página num `iframe` com `sandbox="all
 python -m http.server 8000
 ```
 
-e abra http://localhost:8000/. O login só funciona no endereço publicado; jogar sem conta funciona em qualquer lugar.
+e abra http://localhost:8000/. O login só funciona no endereço publicado; no `localhost`, todas as lições ficam abertas sem conta.
 
 ## Testes
 

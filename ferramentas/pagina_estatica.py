@@ -34,7 +34,7 @@ estatico = f"""<!-- estatico:inicio -->
   <h1>Curso de HTML, CSS e JavaScript grátis, jogando</h1>
   <p class="lema">Silk.web · Learn to weave the web.</p>
   <p>Aprenda HTML, CSS e JavaScript do zero reconstruindo Loom, uma cidade que perdeu os fios. Cada lição tem uma ideia nova, exemplos e exercícios curtos; cada bairro termina num desafio com prévia ao vivo, e o curso fecha com um projeto: uma página sua, do seu jeito.</p>
-  <p>São {len(mundos)} mundos, {licoes} lições e {exercicios} exercícios, em português e inglês. É grátis, open source, sem cadastro obrigatório, sem vidas e sem pressa. Feito para quem nunca programou e para quem quer revisar o básico de front-end.</p>
+  <p>São {len(mundos)} mundos, {licoes} lições e {exercicios} exercícios, em português e inglês. É grátis, open source, com a primeira lição sem conta, sem vidas e sem pressa. Feito para quem nunca programou e para quem quer revisar o básico de front-end.</p>
   <h2>O que você vai aprender</h2>
   <ol class="estatico-mundos">
 {itens}
