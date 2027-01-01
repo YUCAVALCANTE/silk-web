@@ -399,3 +399,11 @@ html.calmo *{animation:none!important;transition:none!important}
 .marco-anda .guia{width:100%}
 .anda-corpo{display:block}
 @media(max-width:600px){.marco-anda{width:46px;right:-4px;top:-14px}}
+
+/* o selo do mundo desce preso num fio de seda, balança e para; uma vez só */
+.selo-fio { display: inline-block; vertical-align: middle; transform-origin: 50% -60%; color: var(--ouro, #b8862f); }
+.selo-fio svg { display: block; width: 46px; height: 46px; }
+.selo-fio.novo { animation: selo-fio 1.3s ease-in-out .35s both; }
+@keyframes selo-fio { 0% { opacity: 0; transform: translateY(-38px) rotate(0); } 32% { opacity: 1; transform: translateY(0) rotate(15deg); } 54% { transform: rotate(-10deg); } 74% { transform: rotate(5deg); } 88% { transform: rotate(-2deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .selo-fio.novo { animation: none; } }
+html.calmo .selo-fio.novo { animation: none; }
