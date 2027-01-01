@@ -658,15 +658,15 @@ function metasPagina(){const el=document.querySelector('.pv[data-checa]');if(!el
 const metasTela=()=>{const ms=metasPagina();return DZ.d.interacoes?ms.concat(DZ.metasI||DZ.d.interacoes.map(()=>false)):ms};
 function ganhouDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],tinha=temSelo(m),antes=S.desafios[d.id];ev('desafio_ok',{licao:d.id});
   if(!antes)S.xp+=10;if(antes!==true)S.desafios[d.id]=DZ.usouSol?'apoio':true;
-  if(!tinha&&temSelo(m)&&!S.selos[m.id]){S.selos[m.id]=true;S.xp+=30;DZ.selo=m.w;sfx('up')}else sfx('win');
+  if(!tinha&&temSelo(m)&&!S.selos[m.id]){S.selos[m.id]=true;S.xp+=30;DZ.selo=m.w;DZ.seloEm=performance.now();sfx('up')}else sfx('win');
   marcarDia();save();festa()}
 async function acaoRodar(conferir){if(DZ.running)return;const el=document.getElementById('cod');if(el)DZ.code=el.value;
   if(DZ.d.tipo!=='js'){if(DZ.d.tipo==='livre')return;pintarChecagem();DZ.metas=metasPagina();
-    if(DZ.d.interacoes){DZ.running=true;DZ.msg=t('testando');render();const r=await testarInterativo(DZ.d,DZ.code);if(!DZ)return;DZ.running=false;DZ.msg='';DZ.metasI=r;pintarChecagem();DZ.metas=metasPagina().concat(r)}
+    if(DZ.d.interacoes){DZ.running=true;DZ.msg=t('testando');render();const r=await trabalhando(testarInterativo(DZ.d,DZ.code),'.silkdiz .guia');if(!DZ)return;DZ.running=false;DZ.msg='';DZ.metasI=r;pintarChecagem();DZ.metas=metasPagina().concat(r)}
     const falta=DZ.metas.filter(x=>!x).length;DZ.status=falta?'quase':'ok';
     if(falta){DZ.tries++;sfx('bad')}else ganhouDesafio();render();const b=document.querySelector('[data-act=conferir]');if(b)b.focus();return}
   DZ.running=true;DZ.status='';DZ.msg=t('rodando');DZ.out='';render();
-  const r=await rodarJs(DZ.code);if(!DZ)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
+  const r=await trabalhando(rodarJs(DZ.code),'.silkdiz .guia');if(!DZ)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
   const esp=normSaida(DZ.d.saida).split('\n'),got=normSaida(r.out).split('\n');DZ.outLinhas=esp.map((x,i)=>r.ok&&got[i]===x);
   if(conferir){const ok=r.ok&&normSaida(r.out)===normSaida(DZ.d.saida);DZ.status=ok?'ok':'quase';
     if(ok)ganhouDesafio();else{DZ.tries++;sfx('bad')}}
@@ -705,7 +705,7 @@ function renderDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],js=d.tipo==='js',livre=d.ti
   const ms=DZ.metas,oks=d.checagens?(ms||todasMetas(d).map(()=>false)):js?(DZ.outLinhas||normSaida(d.saida).split('\n').map(()=>false)).slice(0,8):[];
   const metas=d.checagens?`<h3 class="ch">${t('metas')}</h3><ul class="metas">${todasMetas(d).map((x,i)=>{const ok=ms&&ms[i];return `<li class="${ok?'ok':''}"><span class="mk" aria-hidden="true">${I.check}</span>${esc(tr(x.descricao))}<span class="sr">: ${ok?t('metaOk'):t('metaNao')}</span></li>`}).join('')}</ul>`:'';
   let msg=livre?tr(d.enunciado):DZ.status==='ok'?`<b>${t('dzOk')}</b> ${t('dzOkTx')}`:DZ.status==='quase'?(js?t('dzQuaseJs'):t('dzQuase').replace('{n}',(ms||[]).filter(x=>!x).length)):DZ.msg||(d.transf?t('transfInicio'):d.missao?t('missaoInicio'):js?t('dzInicioJs'):t('dzInicio'));
-  if(DZ.selo!==null)msg+=` <b>${t('seloNovo').replace('{m}',esc(tr(MUNDOS[DZ.selo].t)))}</b>`;else if(DZ.status==='ok'&&S.desafios[d.id]==='apoio')msg+=' '+t('seloApoio');
+  if(DZ.selo!==null)msg+=` <span class="selo-fio${performance.now()-DZ.seloEm<1500?' novo':''}">${I.selo}</span> <b>${t('seloNovo').replace('{m}',esc(tr(MUNDOS[DZ.selo].t)))}</b>`;else if(DZ.status==='ok'&&S.desafios[d.id]==='apoio')msg+=' '+t('seloApoio');
   if(DZ.status==='quase'&&DZ.tries>=3&&!proj&&!livre)msg+=`</p><p>${t('travou')}`;
   if(DZ.status==='ok'&&d.explicacao)msg+=`</p><p><b>${t('porqueFunciona')}</b> ${esc(tr(d.explicacao))}`;
   if(DZ.status==='ok'&&!js&&DZ.prev)msg+=`</p><p><b>${t('voceprevia')}</b> ${esc(DZ.prev)}`;
