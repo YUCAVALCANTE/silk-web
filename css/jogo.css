@@ -392,3 +392,10 @@ html.calmo *{animation:none!important;transition:none!important}
 .guia.acena .s-pd{animation:s-acena .7s ease-in-out 2}
 /* celular: o botão de começar cabe na primeira tela; a fala da Silk vem logo depois dele */
 @media(max-width:640px){.boas .painel .btns{order:1}.boas .painel .fala{order:2}.boas .painel>.small{order:3}}
+/* a Silk anda pela rua até a casa da vez; clicar nela faz ela falar */
+.guia{cursor:pointer}
+.item{position:relative}
+.marco-anda{position:absolute;z-index:2;right:-6px;top:-8px;width:62px}
+.marco-anda .guia{width:100%}
+.anda-corpo{display:block}
+@media(max-width:600px){.marco-anda{width:46px;right:-4px;top:-14px}}
