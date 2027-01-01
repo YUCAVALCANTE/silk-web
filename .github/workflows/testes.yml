@@ -55,6 +55,8 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://localhost:8000/ >/dev/null && break; sleep 0.5; done
       - name: Desafios de página
         run: node testes/desafios-ci.mjs http://localhost:8000/
+      - name: Prévia isolada (o código da pessoa não alcança o jogo nem a conta)
+        run: node testes/previa.mjs http://localhost:8000/
       - name: Acessibilidade
         run: node testes/acessibilidade.mjs http://localhost:8000/
       - name: Certificado com código de validação (Supabase falso)

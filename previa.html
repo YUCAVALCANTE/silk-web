@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Página da prévia: só abre dentro do jogo, num iframe isolado (sandbox sem allow-same-origin). É a única que aceita
+     script em linha, porque mostra o código da pessoa; por isso fica sem conexão com a rede e longe da conta. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://yucavalcante.com/silk-web/js/ 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Prévia · Silk.web</title>
+<script src="js/previa.js"></script>
+</head>
+<body></body>
+</html>

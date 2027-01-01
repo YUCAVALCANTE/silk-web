@@ -667,6 +667,11 @@ async function acaoRodar(conferir){if(DZ.running)return;const el=document.getEle
 let pvT=null;
 function pintarChecagem(){const el=document.querySelector('.pv[data-checa]');if(el)pintarPrevia(el,DZ.code)}
 function srcIframe(code,teste){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>'+code+(teste?TESTE_IFRAME:'')+'</body></html>'}
+// A página da pessoa aparece em previa.html, que tem regras de segurança próprias e só roda isolada. Ela avisa que abriu e recebe o código.
+const PAGINAS=new WeakMap();
+addEventListener('message',e=>{if(!e.data||e.data.silkPrevia!==1)return;const f=[...document.querySelectorAll('iframe[sandbox]')].find(x=>x.contentWindow===e.source);
+  if(f&&PAGINAS.has(f)){const pagina=PAGINAS.get(f);PAGINAS.delete(f);e.source.postMessage({silkPagina:pagina},'*')}});
+function abrirPrevia(f,pagina){PAGINAS.set(f,pagina);f.src='previa.html'}
 // Metas de interação: o código de teste entra no fim da página, num iframe escondido. Cada meta pode clicar em
 // seletores e depois confere um atributo ou um texto. As metas rodam em ordem, na mesma página, como uma pessoa faria.
 const TESTE_IFRAME='<script>addEventListener("message",function(e){var q=e.data;if(!q||q.silkTeste!==1)return;var n=function(v){return String(v==null?"":v).toLowerCase().replace(/\\s+/g," ").trim()};var r=q.metas.map(function(m){try{(m.clicar||[]).forEach(function(s){var el=document.querySelector(s);if(el)el.click()});var els=[].slice.call(document.querySelectorAll(m.sel)),ok;if(!els.length)ok=false;else if(m.attr)ok=Object.keys(m.attr).every(function(k){var v=m.attr[k];return els.some(function(el){return el.hasAttribute(k)&&(v===true||n(el.getAttribute(k)).indexOf(n(v))>=0)})});else if(m.texto!==undefined)ok=els.some(function(el){return n(el.textContent).indexOf(n(m.texto))>=0});else ok=true;return m.nao?!ok:ok}catch(x){return false}});parent.postMessage({silkTeste:1,id:q.id,r:r},"*")});<\/script>';
@@ -677,9 +682,9 @@ function testarInterativo(d,code){return new Promise(fim=>{if(!d.interacoes||!d.
   const ouvir=e=>{if(e.source===f.contentWindow&&e.data&&e.data.silkTeste===1&&e.data.id===id)acabar(e.data.r)};
   const tm=setTimeout(()=>acabar(d.interacoes.map(()=>false)),3000);
   addEventListener('message',ouvir);f.onload=()=>setTimeout(()=>{try{f.contentWindow.postMessage({silkTeste:1,id,metas:d.interacoes.map(m=>({clicar:m.clicar,sel:m.sel,attr:m.attr,texto:m.texto,nao:m.nao}))},'*')}catch(x){acabar(d.interacoes.map(()=>false))}},60);
-  f.srcdoc=srcIframe(code,true);document.body.appendChild(f)})}
+  abrirPrevia(f,srcIframe(code,true));document.body.appendChild(f)})}
 function atualizarPrevia(){if(!DZ)return;const d=DZ.d;
-  if(temScript(d)){const f=document.getElementById('pvframe');if(f)f.srcdoc=srcIframe(DZ.code)}
+  if(temScript(d)){const f=document.getElementById('pvframe');if(f)abrirPrevia(f,srcIframe(DZ.code))}
   if(d.tipo==='pagina'){const el=document.querySelector('.pv[data-desafio]');if(el)pintarPrevia(el,DZ.code)}
   if(d.checagens){pintarChecagem();const ms=metasTela();document.querySelectorAll('.metas li').forEach((li,i)=>{li.classList.toggle('ok',!!ms[i]);const s=li.querySelector('.sr');if(s)s.textContent=': '+(ms[i]?t('metaOk'):t('metaNao'))});const c=document.querySelector('.cena-box');if(c)c.innerHTML=cenaSvg(ms,MUNDOS[DZ.w].c)}}
 function dzPista(){const d=DZ.d;if(DZ.pista>=3)return;DZ.pista++;render();const p=document.getElementById('pista');if(p)p.focus()}
