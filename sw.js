@@ -1,7 +1,7 @@
 // Deixa o Silk.web jogável sem internet depois da primeira visita.
 // Arquivos do próprio jogo: tenta a rede primeiro (para as atualizações chegarem) e usa a cópia guardada se estiver offline.
-// Fontes e bibliotecas do jsDelivr: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
-const VERSAO = 'silk-web-v4';
+// Fontes do Google: usa a cópia guardada e atualiza por trás. O banco (Supabase) nunca é guardado.
+const VERSAO = 'silk-web-v5';
 const BASICO = [
   "./",
   "index.html",
@@ -10,6 +10,8 @@ const BASICO = [
   "js/cidade.js",
   "js/espera.js",
   "js/js-worker.js",
+  "js/previa.js",
+  "previa.html",
   "manifest.webmanifest",
   "img/icone.svg",
   "img/icone-192.png",
@@ -78,7 +80,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
     return;
   }
-  const externo = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/.test(url.hostname);
+  const externo = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname);
   if (!externo) return;
   e.respondWith(caches.match(req).then(guardado => {
     const rede = fetch(req).then(r => guardar(req, r)).catch(() => guardado);
