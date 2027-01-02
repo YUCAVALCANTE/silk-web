@@ -37,6 +37,7 @@ const FAKE = `window.supabase={createClient(){const db=window.__db;return{
   rpc:async(fn,a)=>{if(fn!=='emitir_certificado')return{data:null,error:null};db.pedidos.push({jogo:a.p_jogo,nome:a.p_nome,enviosAntes:db.envios});
     if(!db.sessao)return{data:null,error:{message:'precisa_entrar'}};
     const nome=String(a.p_nome).trim();if(nome.length<2)return{data:null,error:{message:'nome_invalido'}};
+    if(db.espera)return{data:null,error:{message:'tempo_minimo',details:JSON.stringify({minutos:60,falta_segundos:1800})}};
     const feitos=Object.keys((db.linha&&db.linha.dados&&db.linha.dados.done)||{}).length;
     if(feitos<db.minimo)return{data:null,error:{message:'curso_incompleto',details:JSON.stringify({feitos,minimo:db.minimo})}};
     const codigo='CF-SWB-7K3M-Q9TX';
@@ -127,6 +128,20 @@ async function abrir({ sessao, minimo = 82 }) {
   const dl = page.waitForEvent('download');
   await page.click('[data-act=cert-local]');
   ok((await dl).suggestedFilename() === 'certificado-silk-web-completo.png', 'dá para baixar o certificado local, sem código');
+  await ctx.close();
+}
+
+// 3b: falta o tempo mínimo de estudo. O ajudante abre a janela dele; depois dela, a tela repete a explicação.
+{
+  const { ctx, page } = await abrir({ sessao: true });
+  await page.waitForFunction(() => /Ana Teste/.test((document.querySelector('.foot') || {}).textContent || ''));
+  await page.evaluate(() => { window.__db.espera = true; });
+  await page.click('[data-act=cert][data-v=completo]');
+  await page.click('[data-act=cert-baixar]');
+  await page.getByRole('button', { name: 'Entendi' }).click();
+  await page.locator('.cert-msg').waitFor();
+  const msg = await page.locator('.cert-msg').textContent();
+  ok(/minuto/.test(msg) && !/Não deu para emitir agora/.test(msg), `tempo mínimo: a tela explica quanto falta ("${msg.trim()}")`);
   await ctx.close();
 }
 
