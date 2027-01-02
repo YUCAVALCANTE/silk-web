@@ -309,7 +309,7 @@ async function emitirCert(nome){const C=window.CodeFaunaCertificado;if(!C){CE={s
   // O banco confere o progresso salvo na conta: primeiro termina o envio.
   clearTimeout(nuvemT);try{await enviar()}catch(e){}
   try{const cert=await C.emitir(sb,CERT_JOGO,nome);CE={st:'ok',cert};lsSet(KP+'cert-validado',JSON.stringify({u:U&&U.id,cert}));return cert}
-  catch(e){const m=e&&e.motivo;CE={st:'erro',msg:m==='precisa_entrar'?t('certErroEntrar'):m==='curso_incompleto'?t('certErroFalta').replace('{f}',e.feitos!=null?e.feitos:'?').replace('{m}',e.minimo!=null?e.minimo:ALL.length):m==='nome_invalido'?t('certErroNome'):t('certErroRede')};return null}}
+  catch(e){const m=e&&e.motivo;CE={st:'erro',msg:e&&e.texto?e.texto:m==='precisa_entrar'?t('certErroEntrar'):m==='curso_incompleto'?t('certErroFalta').replace('{f}',e.feitos!=null?e.feitos:'?').replace('{m}',e.minimo!=null?e.minimo:ALL.length):m==='nome_invalido'?t('certErroNome'):t('certErroRede')};return null}}
 const certGuardado=()=>{try{const g=JSON.parse(lsGet(KP+'cert-validado')||'null');return g&&U&&g.u===U.id?g.cert:null}catch(e){return null}};
 async function baixarCert(local){const campo=document.getElementById('certNome');let nome=(campo.value||'').trim().replace(/\s+/g,' ').slice(0,60);if(!nome){campo.focus();return}lsSet(KP+'cert-nome',nome);const tipo=certAberto;let cert=null;
   if(!local&&certValidavel()){cert=await emitirCert(nome);render();if(!cert)return;nome=cert.nome}
