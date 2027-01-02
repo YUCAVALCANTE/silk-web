@@ -139,7 +139,7 @@ async function abrir({ sessao, minimo = 82 }) {
   await page.click('[data-act=cert][data-v=completo]');
   await page.click('[data-act=cert-baixar]');
   await page.getByRole('button', { name: 'Entendi' }).click();
-  await page.locator('.cert-msg').waitFor();
+  await page.locator('.cert-msg', { hasNotText: 'Emitindo' }).waitFor(); // espera a resposta, não o aviso de que está emitindo
   const msg = await page.locator('.cert-msg').textContent();
   ok(/minuto/.test(msg) && !/Não deu para emitir agora/.test(msg), `tempo mínimo: a tela explica quanto falta ("${msg.trim()}")`);
   await ctx.close();

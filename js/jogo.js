@@ -465,6 +465,9 @@ function baixarDados(){const prov=U&&U.app_metadata&&U.app_metadata.provider;
   const dados={jogo:'Silk.web',exportado:new Date().toISOString(),conta:U?{id:U.id,email:U.email||null,nome:nomeU()||null,provedor:prov||null,criada:U.created_at||null}:null,progresso:S};
   baixarArquivo('silk-web-meus-dados.json',JSON.stringify(dados,null,2),'application/json')}
 let apagando=false;
+// Ação sem volta pede dois cliques separados: duplo clique, toque duplo e tecla segurada contam como um clique só.
+let ultimoClique=-1e9;
+const separado=e=>{const colado=e.detail>1||e.timeStamp-ultimoClique<600;ultimoClique=e.timeStamp;return !colado};
 async function apagarConta(){if(!sb||!U)return;const {error}=await sb.rpc('apagar_minha_conta');if(error){apagando=false;render();toast(t('apagarErro'));return}
   try{Object.keys(localStorage).filter(k=>k.startsWith(KP)||k.startsWith('coral-web-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
   clearTimeout(nuvemT);await sb.auth.signOut().catch(()=>{});U=null;auth='fora';apagando=false;esvaziar();render();toast(t('apagado'))}
@@ -736,7 +739,7 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   if(a==='lang'){S.lang=b.dataset.v;save();render()}
   else if(a==='open'){const l=ALL[+b.dataset.g];if(!licaoAberta(l))toast(mundoAberto(l.w)?t('lockLicao'):t('travado'));else startLesson(l.g)}
   else if(a==='ir-mundo'){const d=document.getElementById('m'+b.dataset.w);if(d){d.open=true;ABERTO[+b.dataset.w]=true;d.scrollIntoView({block:'start'})}}
-  else if(a==='reset'){if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R&&!DZ)render()}},4000)}render()}
+  else if(a==='reset'){if(!separado(e))return;if(resetArm){esvaziar(U&&U.id);resetArm=false}else{resetArm=true;setTimeout(()=>{if(resetArm){resetArm=false;if(!R&&!DZ)render()}},4000)}render()}
   else if(a==='quit'||a==='home'||a==='fecha-desafio'||a==='fecha-caderno')voltaMapa();
   else if(a==='main')main();
   else if(a==='pista')darPista();
@@ -766,9 +769,9 @@ document.addEventListener('click',e=>{const lk=e.target.closest&&e.target.closes
   else if(a==='cert-fechar'){certAberto=null;CE=null;render()}
   else if(a==='cert-baixar')baixarCert(false);
   else if(a==='cert-local')baixarCert(true);
-  else if(a==='apagar'){apagando=true;render()}
+  else if(a==='apagar'){separado(e);apagando=true;render()}
   else if(a==='apagar-nao'){apagando=false;render()}
-  else if(a==='apagar-sim'){b.disabled=true;apagarConta()}
+  else if(a==='apagar-sim'){if(!separado(e))return;b.disabled=true;apagarConta()}
   else if(a==='metricas'){lsSet(KM,lsGet(KM)==='0'?'1':'0');if(lsGet(KM)==='0')filaEv=[];render()}
   else if(a==='nivel'){lsSet(KV,'1');startNivel()}
   else if(a==='desafio'){const u=UNITS[+b.dataset.u];if(u.ls.every(l=>S.done[l.id]))abrirDz(u.desafio,u.ui,u.w);else toast(t('desafioLock'))}
