@@ -399,7 +399,7 @@ function doAparelho(){const b=localStorage.getItem(KEY);if(!b||b===gravado)retur
 // Duas abas gravam no mesmo lugar: antes de gravar, o que a outra aba escreveu é lido e juntado.
 function juntarAparelho(){const d=doAparelho();if(!d)return false;if((d.limpo||0)>(S.limpo||0)){d.lang=S.lang;S=d;return true}if((d.limpo||0)<(S.limpo||0))return false;
   const zero=Math.max(S.zero||0,d.zero||0),dono=S.dono||d.dono;S=juntar(S,d);S.zero=zero;S.dono=dono;return true}
-function gravar(){try{juntarAparelho();const x=JSON.stringify(S);localStorage.setItem(KEY,x);gravado=x}catch(e){}}
+function gravar(){try{juntarAparelho();const x=JSON.stringify(S);localStorage.setItem(KEY,x);gravado=x}catch(e){dispatchEvent(new Event('sem-guardar'))}}
 const agendar=ms=>{clearTimeout(nuvemT);nuvemT=setTimeout(enviar,ms)};
 const save=()=>{carimbar(S,Date.now());gravar();if(sb&&U)agendar(600)};
 // Esvazia o aparelho. Com dono (quem está na conta), marca também a conta, e o vazio vale por cima do que está lá.
@@ -630,7 +630,9 @@ function renderBoasVindas(){
 // O projeto final e a oficina livre rodam scripts num iframe isolado (sandbox sem allow-same-origin).
 let JW=null,jwSeq=0;const jwEsp={};
 function jsWorker(){if(!JW){JW=new Worker('js/js-worker.js');JW.onmessage=e=>{const f=jwEsp[e.data.id];if(f)f(e.data)}}return JW}
-function rodarJs(code){return new Promise(fim=>{const id=++jwSeq;
+// Um código que ficou rodando na tela anterior para aqui, para não prender o novo.
+function rodarJs(code){const velhos=Object.values(jwEsp);if(velhos.length){JW.terminate();JW=null;velhos.forEach(f=>f({ok:false,out:''}))}
+  return new Promise(fim=>{const id=++jwSeq;
   const tm=setTimeout(()=>{delete jwEsp[id];if(JW){JW.terminate();JW=null}fim({ok:false,out:t('tempo')})},3000);
   jwEsp[id]=d=>{clearTimeout(tm);delete jwEsp[id];fim(d)};jsWorker().postMessage({id,code})})}
 const normSaida=s=>String(s).replace(/\r/g,'').replace(/[  ]/g,' ').trim().split('\n').map(l=>l.trimEnd()).join('\n');
@@ -665,11 +667,11 @@ function ganhouDesafio(){const d=DZ.d,m=MUNDOS[DZ.w],tinha=temSelo(m),antes=S.de
   marcarDia();save();festa()}
 async function acaoRodar(conferir){if(DZ.running)return;const el=document.getElementById('cod');if(el)DZ.code=el.value;
   if(DZ.d.tipo!=='js'){if(DZ.d.tipo==='livre')return;pintarChecagem();DZ.metas=metasPagina();
-    if(DZ.d.interacoes){DZ.running=true;DZ.msg=t('testando');render();const r=await trabalhando(testarInterativo(DZ.d,DZ.code),'.silkdiz .guia');if(!DZ)return;DZ.running=false;DZ.msg='';DZ.metasI=r;pintarChecagem();DZ.metas=metasPagina().concat(r)}
+    if(DZ.d.interacoes){DZ.running=true;DZ.msg=t('testando');render();const eu=DZ,r=await trabalhando(testarInterativo(DZ.d,DZ.code),'.silkdiz .guia');if(DZ!==eu)return;DZ.running=false;DZ.msg='';DZ.metasI=r;pintarChecagem();DZ.metas=metasPagina().concat(r)}
     const falta=DZ.metas.filter(x=>!x).length;DZ.status=falta?'quase':'ok';
     if(falta){DZ.tries++;sfx('bad')}else ganhouDesafio();render();const b=document.querySelector('[data-act=conferir]');if(b)b.focus();return}
   DZ.running=true;DZ.status='';DZ.msg=t('rodando');DZ.out='';render();
-  const r=await trabalhando(rodarJs(DZ.code),'.silkdiz .guia');if(!DZ)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
+  const eu=DZ,r=await trabalhando(rodarJs(DZ.code),'.silkdiz .guia');if(DZ!==eu)return;DZ.running=false;DZ.msg='';DZ.out=r.out.replace(/\n$/,'');
   const esp=normSaida(DZ.d.saida).split('\n'),got=normSaida(r.out).split('\n');DZ.outLinhas=esp.map((x,i)=>r.ok&&got[i]===x);
   if(conferir){const ok=r.ok&&normSaida(r.out)===normSaida(DZ.d.saida);DZ.status=ok?'ok':'quase';
     if(ok)ganhouDesafio();else{DZ.tries++;sfx('bad')}}
